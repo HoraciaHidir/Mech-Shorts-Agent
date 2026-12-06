@@ -1,0 +1,105 @@
+{
+  "slug": "cift-kutleli-volant-takirti",
+  "title": "Çift Kütleli Volant Neden Takırtı Yapar? Yaylı Sönümleme Gerçeği",
+  "youtube_title": "Rölantide Takırtı Debriyaja Basınca Kesiliyorsa Sebebi Ne! Çift Kütleli Volant Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "DualMassFlywheelScene",
+  "thumbnail": {
+    "frame": 960,
+    "headline": "RÖLANTİDE TAKIRTI GELİYORSA!",
+    "badge": "40° KAVİSLİ YAY • VOLANT GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "İki Kütleli Volan Kavisli Yay Sönümlemesi ve Boşluk Vuruntusu",
+    "flex_angle_deg": 40,
+    "wear_km": 150000,
+    "warning": "Rölantide Takırtı ve Stopta Sarsıntı"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // RÖLANTİDE GELEN TAKIRTI",
+      "callout": "VOLANT MI DAĞILDI?",
+      "callout_tone": "cyan",
+      "stat_badge": "DEBRİYAJDA SES KESİLİR",
+      "sfx": "lock",
+      "display_text": "Arabanız rölantide tak tak ses yapıp debriyaja basınca kesiliyorsa... sorun şanzıman değil mi?",
+      "cues": [
+        {
+          "phrase": "mi?",
+          "cue": "dmf_hook_rattle",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "arc_springs",
+      "phase": "mechanism",
+      "hud_label": "02 // 40° KAVİSLİ YAY SÖNÜMLEMESİ",
+      "callout": "YAYLAR DARBEYİ YUTAR!",
+      "callout_tone": "green",
+      "stat_badge": "40° ESNEME PAYI",
+      "sfx": "whoosh_mech",
+      "display_text": "İçeride bağımsız dönen iki çelik kütle ve aralarında kırk derece esneyen kavisli yaylar darbeyi yutar!",
+      "cues": [
+        {
+          "phrase": "yutar!",
+          "cue": "dmf_arc_springs_damp",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "spring_wear",
+      "phase": "mechanism",
+      "hud_label": "03 // 150 BİN KM YAY YORULMASI",
+      "callout": "KÜTLELER ÇARPIŞIR!",
+      "callout_tone": "danger",
+      "stat_badge": "GRES KURUR · BOŞLUK AÇILIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Yüz elli bin kilometrede bu yaylar zayıflar — gres kuruyunca iki kütle boşlukta birbirine çarpışır!",
+      "cues": [
+        {
+          "phrase": "çarpışır!",
+          "cue": "dmf_metal_clash",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // STOPTA SERT SARSINTI UYARISI",
+      "callout": "BEKLETME DEĞİŞTİR!",
+      "callout_tone": "amber",
+      "stat_badge": "MİL VE KEÇE RİSKİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Stop ederken motor sert sarsılıyorsa geç kalma! Yoksa şanzıman giriş mili ve krank keçesi dağılır!",
+      "cues": [
+        {
+          "phrase": "dağılır!",
+          "cue": "dmf_replace_warn",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Rölantide Takırtı Debriyaja Basınca Kesiliyorsa Sebebi Ne! Çift Kütleli Volant Gerçeği",
+      "Çift Kütleli Volant Neden Takırtı Yapar? 40 Derece Yaylı Sönümleme",
+      "Stop Ederken Motor Sarsılıyorsa Dikkat! Volant Boşluğu"
+    ],
+    "description": "Dizel ve yüksek torklu araçlarda rölantide metalik takırtı duyulup debriyaja basınca ses azalıyorsa sebebi çoğu zaman çift kütleli volantın (DMF) içindeki kavisli yaylardır. Yaklaşık 40 derece esneyerek krank darbesini yutan bu yaylar 150.000 km civarında zayıflar ve iç gresi kurur; iki kütle boşlukta çarpışmaya başlar. Motoru stop ederken sert sarsıntı hissediyorsanız şanzıman giriş mili ve krank keçesi zarar görmeden volantı kontrol ettirin.",
+    "tags": [
+      "#volant",
+      "#çiftkütlelivolant",
+      "#debriyaj",
+      "#şanzıman",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "tekerlek-rot-balans-titremesi",
+  "title": "Direksiyon 100 KM Hızda Neden Titrer?",
+  "youtube_title": "Direksiyon 100 km Hızda Neden Titrer! 20 Gram Balans Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "WheelBalanceScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "100 KM HIZDA DİREKSİYON NEDEN TİTRER?",
+    "badge": "20 GRAM FARK = 14 DARBE/SN • BALANS GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Dönme Hızının Karesiyle Artan Merkezkaç Dengesizlik Kuvveti",
+    "imbalance_g": 20,
+    "vibration_hz": 14,
+    "warning": "Jant Eğriliği ve Rot Boşluğu"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // SADECE OTOBANDA TİTREME",
+      "callout": "100 KM'DE NEDEN TİTRER?",
+      "callout_tone": "cyan",
+      "stat_badge": "DİREKSİYON TİTREŞİMİ",
+      "sfx": "lock",
+      "display_text": "Şehir içinde hiç titremeyen direksiyon yüz kilometre hıza çıkınca neden zangır zangır sallanır?",
+      "cues": [
+        {
+          "phrase": "sallanır?",
+          "cue": "balance_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "weight_imbalance",
+      "phase": "mechanism",
+      "hud_label": "02 // SADECE 20 GRAM FARK",
+      "callout": "20 GRAM AĞIRLIK FARKI!",
+      "callout_tone": "amber",
+      "stat_badge": "YAVAŞKEN HİSSEDİLMEZ",
+      "sfx": "whoosh_mech",
+      "display_text": "Janttaki sadece 20 gram kurşun eksikliği yavaş hızda hiç hissedilmez!",
+      "cues": [
+        {
+          "phrase": "20",
+          "cue": "imbalance_20g",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "centrifugal_14hz",
+      "phase": "mechanism",
+      "hud_label": "03 // SANİYEDE 14 DARBE",
+      "callout": "SANİYEDE 14 DARBE!",
+      "callout_tone": "danger",
+      "stat_badge": "MERKEZKAÇ KATLANIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Ama teker hızlanınca merkezkaç kuvveti katlanır — saniyede 14 kez rot kolunu sallar!",
+      "cues": [
+        {
+          "phrase": "14",
+          "cue": "centrifugal_14hz",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // BALANS VE JANT KONTROLÜ",
+      "callout": "BALANS AYARI YAPTIR!",
+      "callout_tone": "green",
+      "stat_badge": "JANT EĞRİLİĞİNİ ÖLÇTÜR",
+      "sfx": "whoosh_mech",
+      "display_text": "Lastik değişiminden sonra balans yaptır! Titreme devam ederse jant yamulması ve rot boşluğu baktır!",
+      "cues": [
+        {
+          "phrase": "baktır!",
+          "cue": "balance_check_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Direksiyon 100 km Hızda Neden Titrer! 20 Gram Balans Gerçeği",
+      "Araba Neden 100 ile 120 Arasında Titreşim Yapar? Merkezkaç Fiziği",
+      "20 Gram Kurşun Ağırlığı Direksiyonu Nasıl Sallar?"
+    ],
+    "description": "Şehir içi hızlarda hiç sorun çıkarmayan bir tekerleğin 90-120 km/s aralığında direksiyonu şiddetle titretmesinin sebebi dinamik balans bozukluğudur. Janttaki yalnızca 20 gramlık ağırlık farkı düşük hızda fark edilmez; ancak hız arttıkça merkezkaç kuvveti hızın karesiyle büyür ve tekerlek her dönüşünde saniyede yaklaşık 14 kez direksiyon kutusuna darbe iletir. Lastikçide balans kurşunu çaktırın; düzelmezse jant eğriliği ve rot başlarını kontrol ettirin.",
+    "tags": [
+      "#rotbalans",
+      "#direksiyontitremesi",
+      "#balans",
+      "#lastik",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

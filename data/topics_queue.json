@@ -1,0 +1,28 @@
+{
+  "queue": [
+    {
+      "order": 1,
+      "slug": "venturi-etkisi",
+      "title": "Venturi Etkisi: Daralan Boruda Basınç Neden Düşer?",
+      "category": "Akışkanlar Mekaniği & Karbüratör",
+      "status": "pending_voice",
+      "folder": "output/2026-11-28_venturi-etkisi"
+    },
+    {
+      "order": 2,
+      "slug": "senkromec-vites-mekanigi",
+      "title": "Senkromeç Vites Geçişinde Dişlileri Nasıl Eşitler?",
+      "category": "Otomotiv Şanzıman & Kinematik",
+      "status": "pending_voice",
+      "folder": "output/2026-11-28_senkromec-vites-mekanigi"
+    },
+    {
+      "order": 3,
+      "slug": "planet-disli-seti",
+      "title": "Planet Dişli Seti: Tek Kutudan Nasıl 4 Farklı Vites Çıkar?",
+      "category": "Episiklik Dişliler & Güç Aktarımı",
+      "status": "pending_voice",
+      "folder": "output/2026-11-28_planet-disli-seti"
+    }
+  ]
+}

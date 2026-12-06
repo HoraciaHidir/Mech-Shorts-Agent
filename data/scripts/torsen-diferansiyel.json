@@ -1,0 +1,65 @@
+{
+  "slug": "torsen-diferansiyel",
+  "title": "Torsen Diferansiyel Gücü Kaymayan Tekere Nasıl Aktarır?",
+  "code": "MECH-001 // TORSEN TYPE-A",
+  "subtitle": "HELİSEL SONSUZ DİŞLİ TORK DAĞITIMI",
+  "scenes": [
+    {
+      "id": "hook",
+      "act": "hook",
+      "label": "KANCA // ÇEKİŞ PARADOKSU",
+      "display_text": "Bir tekerlek buzda, diğeri kuru asfaltta. Torsen tek bir sensör olmadan aracı nasıl ileri fırlatır?",
+      "tts_text": "Bir tekerlek buzda, diğeri kuru asfaltta. Torsın tek bir sensör olmadan aracı nasıl ileri fırlatır?"
+    },
+    {
+      "id": "open_diff_limit",
+      "act": "mechanism",
+      "label": "MEKANİZMA // AÇIK DİFERANSİYEL LİMİTİ",
+      "display_text": "Açık diferansiyel torku daima %50-%50 böler. Buzdaki tekerlek 100 Nm tutuyorsa asfalta da 100 Nm gider, güç boşa döner.",
+      "tts_text": "Açık diferansiyel torku daima yüzde elli yüzde elli böler. Buzdaki tekerlek yüz Newton metre tutuyorsa asfalta da yüz Newton metre gider, güç boşa döner."
+    },
+    {
+      "id": "worm_gear_geometry",
+      "act": "mechanism",
+      "label": "MEKANİZMA // SONSUZ DİŞLİ GEOMETRİSİ",
+      "display_text": "Torsen Type-A içindeki helisel sonsuz ve element dişliler tek yönlü direnç kurar. Tekerlek dişliyi çevirir ama patinajda sürtünme kilitlenir.",
+      "tts_text": "Torsın Tip A içindeki helisel sonsuz ve element dişliler tek yönlü direnç kurar. Tekerlek dişliyi çevirir ama patinajda sürtünme kilitlenir."
+    },
+    {
+      "id": "torque_bias_ratio",
+      "act": "mechanism",
+      "label": "MEKANİZMA // TBR TORK SAPTIRMA ORANI",
+      "display_text": "Bu sürtünme 3:1 ile 4:1 arası TBR yaratır. Buzdaki tekerlek 100 Nm tutarken 0 ms gecikmeyle tutunan tekere 300-400 Nm yani %75-%80 tork aktarılır.",
+      "tts_text": "Bu sürtünme üçe bir ile dörde bir arası Ti Bi Ar yaratır. Buzdaki tekerlek yüz Newton metre tutarken sıfır milisaniye gecikmeyle tutunan tekere üç yüz ila dört yüz Newton metre yani yüzde yetmiş beş ila seksen tork aktarılır."
+    },
+    {
+      "id": "tradeoff",
+      "act": "tradeoff",
+      "label": "MÜHENDİSLİK BEDELİ // NEDEN HER ARAÇTA YOK?",
+      "display_text": "Peki neden her araçta yok? Tekerlek havadaysa 0 x 3 = 0 ile tork sıfırlanır. Ayrıca helisel imalat maliyeti, ağırlığı ve sürtünme ısısı yüksektir.",
+      "tts_text": "Peki neden her araçta yok? Tekerlek havadaysa sıfır çarpı üç eşittir sıfır ile tork sıfırlanır. Ayrıca helisel imalat maliyeti, ağırlığı ve sürtünme ısısı yüksektir."
+    }
+  ],
+  "closing_hook": {
+    "display_text": "Sorunsuzluk mu, saf mekanik his mi?",
+    "tts_text": "Sorunsuzluk mu ... saf mekanik his mi?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Tek Bir Sensör Olmadan Buzda Bile İleri Fırlatan Dişli: Torsen Diferansiyel",
+      "Açık Diferansiyel Neden Buzda Kalır? Torsen'in 4:1 Mekanik Sırrı",
+      "0 Milisaniyede Tork Aktaran Mühendislik Harikası: Torsen Type-A Nasıl Çalışır?"
+    ],
+    "description": "Bir tekerlek buzdayken standart açık diferansiyel torku 50/50 böldüğü için araç patinajda kalır. Torsen Type-A diferansiyel ise helisel sonsuz dişlilerin (worm gear) tek yönlü sürtünme geometrisi sayesinde elektronik sensör veya debriyaj kullanmadan 0 ms gecikmeyle 3:1 – 4:1 Tork Saptırma Oranı (TBR) üretir. Peki 0 x 3 = 0 açığı ve imalat maliyeti yüzünden neden her otomobilde kullanılmaz?",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#Torsen",
+      "#Diferansiyel",
+      "#OtomotivMühendisliği",
+      "#MekanikTasarım",
+      "#Kinematik",
+      "#Shorts"
+    ],
+    "pinned_comment": "4 tekerlekten çekişte elektronik tork yönlendirme mi, yoksa gecikmesiz saf mekanik Torsen dişlisi mi? Kışın buzda hangisine güvenirsiniz?"
+  }
+}

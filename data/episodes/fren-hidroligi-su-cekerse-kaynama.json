@@ -1,0 +1,117 @@
+{
+  "slug": "fren-hidroligi-su-cekerse-kaynama",
+  "title": "Fren Pedalı Neden Bir Anda Boşa Düşer?",
+  "youtube_title": "Fren Pedalı Neden Bir Anda Boşa Düşer! Hidrolik Kaynama Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "BrakeFluidBoilScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "FREN PEDALI NEDEN BOŞA DÜŞER?",
+    "badge": "140°C BUHAR KİLİDİ • HİDROLİK GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Higroskopik Fren Hidroliği ve Buhar Kilidi (Vapor Lock)",
+    "dry_boiling_c": 230,
+    "wet_boiling_c": 140,
+    "warning": "Süngerleşen Pedal ve Fren Kaybı"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // PEDAL BOŞA DÜŞTÜ MÜ?",
+      "callout": "FREN NEDEN TUTMADI?",
+      "callout_tone": "cyan",
+      "stat_badge": "SÜNGER PEDAL",
+      "sfx": "lock",
+      "display_text": "Uzun bir yokuş inerken fren pedalı ayağının altında sünger gibi dibe çöktü mü?",
+      "cues": [
+        {
+          "phrase": "mü?",
+          "cue": "pedal_sink_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "water_absorption",
+      "phase": "mechanism",
+      "hud_label": "02 // HİDROLİK NEM ÇEKER",
+      "callout": "HİDROLİK SU ÇEKER!",
+      "callout_tone": "amber",
+      "stat_badge": "%3 SU = BÜYÜK RİSK",
+      "sfx": "whoosh_mech",
+      "display_text": "Fren hidroliği zamanla havadan nem çeker... içinde yüzde üç su bile tehlikelidir!",
+      "cues": [
+        {
+          "phrase": "tehlikelidir!",
+          "cue": "moisture_contaminated",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "vapor_lock",
+      "phase": "mechanism",
+      "hud_label": "03 // 140°C BUHAR KİLİDİ",
+      "callout": "140°C'DE KAYNAR!",
+      "callout_tone": "danger",
+      "stat_badge": "BUHAR SIKIŞIR, FREN TUTMAZ",
+      "sfx": "whoosh_mech",
+      "display_text": "Sıcak disk yağı 140 derecede kaynatır — boruda gaz kabarcığı sıkışır, fren tutmaz!",
+      "cues": [
+        {
+          "phrase": "140",
+          "cue": "fluid_boils_140",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "tutmaz!",
+          "cue": "vapor_bubbles_compress",
+          "sfx": "lock",
+          "callout": "GAZ KABARCIĞI = FREN YOK!",
+          "callout_tone": "danger"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // 2 YILDA BİR DEĞİŞİM",
+      "callout": "2 YILDA BİR DEĞİŞTİR!",
+      "callout_tone": "green",
+      "stat_badge": "MOTOR FRENİYLE İN",
+      "sfx": "whoosh_mech",
+      "display_text": "Yolda motor freniyle in, iki yılda bir hidroliği tamamen değiştir! Pedal yumuşuyorsa vakit kaybetmeden servise git!",
+      "cues": [
+        {
+          "phrase": "değiştir!",
+          "cue": "flush_fluid_2yr",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "git!",
+          "cue": "brake_service_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Fren Pedalı Neden Bir Anda Boşa Düşer! Hidrolik Kaynama Gerçeği",
+      "Fren Hidroliği Değişmezse Ne Olur! 140 Derece Buhar Kilidi",
+      "Dağ İnişinde Fren Neden Şişer ve Tutmaz?"
+    ],
+    "description": "Fren hidroliği zamanla havadan nem emerek bünyesinde su biriktirir. Taze bir DOT4 hidrolik yaklaşık 230°C'de kaynarken, içinde sadece %3 su birikmiş eski hidrolik 140°C civarında kaynamaya başlar. Uzun yokuş inişlerinde kaliperdeki aşırı ısı yağı kaynattığında borularda buhar kabarcıkları oluşur; gaz sıkıştığı için pedala bassanız da kaliperlere basınç gitmez ve pedal dibe çöker. Hidroliği iki yılda bir değiştirtin ve pedalda yumuşama varsa gecikmeden servise gidin.",
+    "tags": [
+      "#frenhidroliği",
+      "#fren",
+      "#buharkilidi",
+      "#arababakımı",
+      "#güvenlisürüş",
+      "#otomobil",
+      "#shorts"
+    ]
+  }
+}

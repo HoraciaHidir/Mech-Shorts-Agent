@@ -1,0 +1,77 @@
+{
+  "slug": "senkromec-vites-mekanigi",
+  "title": "Senkromeç Vites Geçişinde Dişlileri Nasıl Eşitler?",
+  "code": "MECH-012 // SYNCHROMESH",
+  "subtitle": "PİRİNÇ SÜRTÜNME KONİSİ VE KİLİTLEME MANŞONU",
+  "require_human_audio": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "sceneCode": "S01",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Farklı hızda dönen iki vites dişlisi kırılmadan nasıl kilitlenir?",
+      "tts_text": "Farklı hızda dönen iki vites dişlisi ... kırılmadan nasıl kilitlenir?",
+      "reading_text": "Farklı hızda dönen **iki vites dişlisi** // **kırılmadan** nasıl kilitlenir?"
+    },
+    {
+      "id": "speed_mismatch",
+      "sceneCode": "S02",
+      "act": "mechanism",
+      "label": "DEVİR FARKI",
+      "display_text": "Vites koluna bastığında dişli 2.400 devirde, çıkış miliyse bambaşka hızda döner.",
+      "tts_text": "Vites koluna bastığında dişli iki bin dört yüz devirde ... çıkış miliyse bambaşka hızda döner.",
+      "reading_text": "Vites koluna bastığında dişli **iki bin dört yüz** devirde // **çıkış miliyse** bambaşka hızda döner."
+    },
+    {
+      "id": "brass_cone_friction",
+      "sceneCode": "S03",
+      "act": "mechanism",
+      "label": "KONİK SÜRTÜNME",
+      "display_text": "Aradaki pirinç senkromeç halkası önce konik yüzeye sürter ve devirleri eşitler.",
+      "tts_text": "Aradaki pirinç senkromeç halkası ... önce konik yüzeye sürter ve devirleri eşitler.",
+      "reading_text": "Aradaki **pirinç senkromeç halkası** // önce **konik yüzeye** sürter ve **devirleri** eşitler."
+    },
+    {
+      "id": "sleeve_lock",
+      "sceneCode": "S04",
+      "act": "mechanism",
+      "label": "MANŞON KİLİTLER",
+      "display_text": "Hızlar eşitlenince bloklama dişleri yol verir; kayar manşon geçip vitesi sessizce kilitler.",
+      "tts_text": "Hızlar eşitlenince bloklama dişleri yol verir ... kayar manşon geçip vitesi sessizce kilitler.",
+      "reading_text": "**Hızlar** eşitlenince **bloklama dişleri** yol verir; // **kayar manşon** geçip vitesi sessizce kilitler."
+    },
+    {
+      "id": "tradeoff",
+      "sceneCode": "S05",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden vites cırtlar? Sert kullanımla pirinç koni aşınır ve devir eşitleme gücü düşer.",
+      "tts_text": "Peki neden vites cırtlar? Sert kullanımla pirinç koni aşınır ... ve devir eşitleme gücü düşer.",
+      "reading_text": "Peki neden **vites cırtlar**? / Sert kullanımla **pirinç koni** aşınır // ve **devir eşitleme** gücü düşer."
+    }
+  ],
+  "closing_hook": {
+    "sceneCode": "S06",
+    "display_text": "Pürüzsüz günlük senkromeç mi, sert yarış dişlisi mi?",
+    "tts_text": "Pürüzsüz günlük senkromeç mi ... sert yarış dişlisi mi?",
+    "reading_text": "Pürüzsüz **günlük senkromeç** mi // **sert yarış dişlisi** mi?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Vites Atarken Dişliler Neden Kırılmaz? Senkromeç Mekaniği",
+      "Manuel Şanzımandaki Gizli Debriyaj: Pirinç Senkromeç Halkası",
+      "Vites Geçişi Neden Bazen Cırtlar? Senkromeç Aşınma Fiziği"
+    ],
+    "description": "Manuel şanzımanda tüm ileri vites dişlileri sürekli döner; vites seçimi kayar manşonun ilgili dişliyi mile kilitlemesiyle yapılır. Aradaki sarı pirinç senkromeç halkası önce konik sürtünmeyle mil ve dişlinin devrini eşitler, ardından manşonun dişlilere çarpmadan geçmesine izin verir.",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#Senkromeç",
+      "#ManuelŞanzıman",
+      "#OtomotivMühendisliği",
+      "#DişliMekaniği",
+      "#Shorts"
+    ],
+    "pinned_comment": "Günlük sürüşte yumuşacık vites geçiren klasik senkromeç mi, yoksa devir eşitleyerek vurulan düz dişli yarış şanzımanı mı?"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "vtec-degisken-kam-profili",
+  "title": "VTEC Kilitleme Pimi ve Değişken Kam Profili",
+  "code": "MECH-005 // HONDA VTEC",
+  "subtitle": "HİDROLİK KİLİTLEME PİMİ VE ÇİFT KAM PROFİLİ",
+  "scenes": [
+    {
+      "id": "hook",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Honda motorları 5.500 RPM'i geçince neden aniden çıldırmış gibi devir çevirir?",
+      "tts_text": "Honda motorları beş bin beş yüz deviri geçince ... neden aniden çıldırmış gibi devir çevirir?"
+    },
+    {
+      "id": "three_cam_lobes",
+      "act": "mechanism",
+      "label": "ÜÇ KAM LOBU",
+      "display_text": "Sırrı tek supap için üç farklı kam lobudur. Düşük devirde küçük kamlar çalışır, yakıt tasarrufu yapar.",
+      "tts_text": "Sırrı tek supap için üç farklı kam lobudur. Düşük devirde küçük kamlar çalışır ... yakıt tasarrufu yapar."
+    },
+    {
+      "id": "hydraulic_locking_pin",
+      "act": "mechanism",
+      "label": "KİLİTLEME PİMİ",
+      "display_text": "5.500 RPM'de yağ basıncı çelik pimi yana iter. Üç külbütör kilitlenir ve ortadaki dev VTEC kamına bağlanır.",
+      "tts_text": "Beş bin beş yüz devirde yağ basıncı çelik pimi yana iter. Üç külbütör kilitlenir ... ve ortadaki dev Vitek kamına bağlanır."
+    },
+    {
+      "id": "high_lift_airflow",
+      "act": "mechanism",
+      "label": "YÜKSEK LİFT",
+      "display_text": "Artık supaplar 12 mm daha derin açılır. Silindire dolan hava 8.500 RPM'de patlayıcı güç üretir.",
+      "tts_text": "Artık supaplar on iki milimetre daha derin açılır. Silindire dolan hava ... sekiz bin beş yüz devirde patlayıcı güç üretir."
+    },
+    {
+      "id": "tradeoff",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden her araçta yok? Geçiş devrinde ani tork sıçraması yapar, ek kam ve yağ valfi maliyeti artırır.",
+      "tts_text": "Peki neden her araçta yok? Geçiş devrinde ani tork sıçraması yapar ... ek kam ve yağ valfi maliyeti artırır."
+    }
+  ],
+  "closing_hook": {
+    "display_text": "5.500 devir sıçraması mı, doğrusal güç mü?",
+    "tts_text": "Beş bin beş yüz devir sıçraması mı ... doğrusal güç mü?"
+  },
+  "publish_meta": {
+    "titles": [
+      "5.500 RPM'de Motoru Delirten Çelik Pim: VTEC Nasıl Çalışır?",
+      "Tek Supaba 3 Ayrı Kam! Honda VTEC Mekanik Sırrı",
+      "Yağ Basıncıyla Devreye Giren Yarış Profili: VTEC Kilitleme Pimi"
+    ],
+    "description": "Honda VTEC sistemi, her supap çifti için iki düşük devirli ekonomi kamı ile ortada bir adet yüksek devirli agresif kam lobu kullanır. 5.500 RPM eşiğinde motor yağ basıncı solenoid valf üzerinden kilitleme pimlerini iterek üç külbütörü tek bir rijit blok haline getirir ve supap liftini artırır.",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#VTEC",
+      "#Honda",
+      "#KamMili",
+      "#Kinematik",
+      "#OtomotivMühendisliği",
+      "#Shorts"
+    ],
+    "pinned_comment": "5.500 RPM sonrası gelen o ani VTEC sıçraması ve mekanik ses mi, yoksa alt devirden itibaren doğrusal güç veren turbo motor mu?"
+  }
+}

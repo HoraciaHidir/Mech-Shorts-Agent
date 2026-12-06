@@ -1,0 +1,105 @@
+{
+  "slug": "yanlis-lastik-basinci-ortadan-erime",
+  "title": "Lastik Kenardan Mı Ortadan Mı Erir? Basınç Gerçeği",
+  "youtube_title": "Lastik Kenardan Mı Ortadan Mı Erir! Basınç Ayarı Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "TireWearProfileScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "LASTİĞİN ORTASI MI KENARI MI ERİDİ?",
+    "badge": "YANLIŞ BASINÇ PROFİLİ • %20 TEMAS KAYBI"
+  },
+  "specs": {
+    "mechanism": "Aşırı Basınçta Merkez Aşınması vs Düşük Basınçta Omuz Aşınması",
+    "contact_loss_pct": 20,
+    "reference": "Sürücü Kapı İçi Soğuk Basınç Etiketi",
+    "warning": "Tek Taraflı Silinme = Rot Bozukluğu"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // LASTİK NEDEN DENGESİZ ERİR?",
+      "callout": "ORTASI MI KENARI MI?",
+      "callout_tone": "cyan",
+      "stat_badge": "AŞINMA İZİ OKUMA",
+      "sfx": "lock",
+      "display_text": "Araba lastiğinin bazen sadece ortadan bazen de iki kenardan erimesinin gerçek sebebi ne?",
+      "cues": [
+        {
+          "phrase": "ne?",
+          "cue": "tire_wear_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "over_under",
+      "phase": "mechanism",
+      "hud_label": "02 // FAZLA HAVA = ORTA ERİR",
+      "callout": "FAZLA HAVA ORTAYI YER!",
+      "callout_tone": "amber",
+      "stat_badge": "TEMAS %20 DARALIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Tavsiyeden fazla hava basarsan lastiğin orta sırtı şişer — tüm ağırlık merkeze biner, ortası kel kalır!",
+      "cues": [
+        {
+          "phrase": "kalır!",
+          "cue": "overinflated_center",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "shoulder_wear",
+      "phase": "mechanism",
+      "hud_label": "03 // AZ HAVA = KENARLAR ERİR",
+      "callout": "AZ HAVA KENARI YER!",
+      "callout_tone": "danger",
+      "stat_badge": "YANAKLAR ISINIP ÇATLAR",
+      "sfx": "whoosh_mech",
+      "display_text": "Düşük havada ise yanaklar yere çöker... lastik omuzları aşırı ısınır ve kenardan parçalanır!",
+      "cues": [
+        {
+          "phrase": "parçalanır!",
+          "cue": "underinflated_edges",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // KAPI ETİKETİNE GÖRE AYARLA",
+      "callout": "KAPI ETİKETİNE GÖRE BAS!",
+      "callout_tone": "green",
+      "stat_badge": "TEK YANSA ROT AYARI",
+      "sfx": "whoosh_mech",
+      "display_text": "Kapı içindeki etikette yazan soğuk basınca göre bas! Dengesiz aşınma görürsen rot ayarına gir!",
+      "cues": [
+        {
+          "phrase": "gir!",
+          "cue": "alignment_check_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Lastik Kenardan Mı Ortadan Mı Erir! Basınç Ayarı Gerçeği",
+      "Lastik Aşınmasına Bakarak Arıza Nasıl Anlaşılır?",
+      "Lastiklerin Ömrünü %30 Uzatan Basınç Kuralı!"
+    ],
+    "description": "Lastiğinizin diş profili yanlış basınç ayarı hakkında doğrudan bilgi verir. Tavsiye edilenden fazla hava basıldığında lastik sırtı dışa bombelenir, yol teması %20 daralır ve sadece orta kısım erken silinir. Eksik havada ise orta kısım içeri çöker; yük iki omuz kenarına biner, yanaklar ısınıp çatlar. Ayda bir lastikler soğukken kapı etiketine göre kontrol edin; tek taraflı erime varsa rot ayarı yaptırın.",
+    "tags": [
+      "#lastik",
+      "#lastikbasıncı",
+      "#rotayarı",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

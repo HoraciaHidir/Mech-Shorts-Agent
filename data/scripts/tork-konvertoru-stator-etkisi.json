@@ -1,0 +1,65 @@
+{
+  "slug": "tork-konvertoru-stator-etkisi",
+  "title": "Tork Konvertörü ve Stator Tork Çoğaltma Etkisi",
+  "code": "MECH-008 // TORQUE CONVERTER",
+  "subtitle": "HİDRODİNAMİK AKIŞ VE STATOR TORK ÇOĞALTMASI",
+  "scenes": [
+    {
+      "id": "hook",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Metal teması olmadan çalışan bir sıvı kavrama, torku nasıl iki katına çıkarır?",
+      "tts_text": "Metal teması olmadan çalışan bir sıvı kavrama ... torku nasıl iki katına çıkarır?"
+    },
+    {
+      "id": "impeller_turbine_fluid",
+      "act": "mechanism",
+      "label": "SIVI AKTARIMI",
+      "display_text": "Motor pompayı döndürür, şanzıman yağı karşıdaki türbini iter. İki çark arasında mekanik bağlantı yoktur.",
+      "tts_text": "Motor pompayı döndürür, şanzıman yağı karşıdaki türbini iter. İki çark arasında ... mekanik bağlantı yoktur."
+    },
+    {
+      "id": "stator_redirection",
+      "act": "mechanism",
+      "label": "STATOR YÖNLENDİRMESİ",
+      "display_text": "Kalkışta türbinden seken yağ ters akar. Ortadaki stator bu yağı büküp pompaya destek yönüne çevirir.",
+      "tts_text": "Kalkışta türbinden seken yağ ters akar. Ortadaki stator ... bu yağı büküp pompaya destek yönüne çevirir."
+    },
+    {
+      "id": "torque_multiplication",
+      "act": "mechanism",
+      "label": "TORK ÇOĞALTMA",
+      "display_text": "Tek yönlü kavrama statoru kilitler; dönüşen akış kalkış torkunu 2.2 katına kadar çoğaltır.",
+      "tts_text": "Tek yönlü kavrama statoru kilitler; dönüşen akış ... kalkış torkunu iki nokta iki katına kadar çoğaltır."
+    },
+    {
+      "id": "tradeoff",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden kilit kavraması gerekir? Yüksek hızda sıvı kayması ısı üretir ve yakıt tüketimini artırır.",
+      "tts_text": "Peki neden kilit kavraması gerekir? Yüksek hızda sıvı kayması ısı üretir ... ve yakıt tüketimini artırır."
+    }
+  ],
+  "closing_hook": {
+    "display_text": "Kalkış dayanıklılığı mı, doğrudan mekanik aktarım mı?",
+    "tts_text": "Kalkış dayanıklılığı mı ... doğrudan mekanik aktarım mı?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Temas Etmeden Torku 2.2 Katına Çıkaran Sıvı: Tork Konvertörü",
+      "Otomatik Şanzımandaki Gizli Çark: Stator Torku Nasıl Çoğaltır?",
+      "Tork Konvertörü Neden Kilit Kavramasına İhtiyaç Duyar?"
+    ],
+    "description": "Tam otomatik şanzımanlardaki tork konvertörü, motorun döndürdüğü pompa ile şanzımana bağlı türbin arasında şanzıman yağıyla güç iletir. Kalkış anında türbinden ters seken yağı tek yönlü kavramayla kilitlenen stator kanatçıkları tekrar pompaya yönlendirerek kalkış torkunu 2.2 kata kadar çoğaltır.",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#TorkKonvertörü",
+      "#OtomatikŞanzıman",
+      "#AkışkanlarMekaniği",
+      "#OtomotivMühendisliği",
+      "#Stator",
+      "#Shorts"
+    ],
+    "pinned_comment": "Ağır yükte ve dur-kalk trafikte ısınmayan tork konvertörü mü, yoksa kayıpsız mekanik bağ kuran çift kavrama mı?"
+  }
+}

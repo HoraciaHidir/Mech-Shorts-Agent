@@ -1,0 +1,77 @@
+{
+  "slug": "balmumu-termostat-valfi",
+  "title": "Balmumu (Wax-Pellet) Termostat Valfi Mekaniği",
+  "code": "MECH-010 // WAX THERMOSTAT",
+  "subtitle": "FAZ DEĞİŞİMLİ BALMUMU GENLEŞMESİ VE OTOMATİK VALF",
+  "scenes": [
+    {
+      "id": "hook",
+      "sceneCode": "S01",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Elektrik kablosu olmadan bu valf 90°C suyu nasıl hissedip yol açar?",
+      "tts_text": "Elektrik kablosu olmadan bu valf ... doksan derece suyu nasıl hissedip yol açar?",
+      "reading_text": "**Elektrik kablosu** olmadan / bu valf // **doksan derece** suyu nasıl hissedip yol açar?"
+    },
+    {
+      "id": "cold_bypass_closed",
+      "sceneCode": "S02",
+      "act": "mechanism",
+      "label": "SOĞUKTA KAPALI",
+      "display_text": "Motor soğukken valf kapalı kalır. Soğutma suyu radyatöre gitmez; yalnızca blok içinde hızla ısınır.",
+      "tts_text": "Motor soğukken valf kapalı kalır. Soğutma suyu radyatöre gitmez; yalnızca ... blok içinde hızla ısınır.",
+      "reading_text": "Motor **soğukken** valf kapalı kalır. / Soğutma suyu radyatöre gitmez; / yalnızca **blok** içinde hızla ısınır."
+    },
+    {
+      "id": "wax_phase_expansion",
+      "sceneCode": "S03",
+      "act": "mechanism",
+      "label": "BALMUMU ERİMESİ",
+      "display_text": "Alt haznede özel balmumu kapsülü vardır. Su 88°C'ye çıkınca mum erir ve hacmi aniden büyür.",
+      "tts_text": "Alt haznede özel balmumu kapsülü vardır. Su seksen sekiz dereceye çıkınca mum erir ... ve hacmi aniden büyür.",
+      "reading_text": "Alt haznede özel **balmumu kapsülü** vardır. / Su **seksen sekiz** dereceye çıkınca mum erir // ve **hacmi** aniden büyür."
+    },
+    {
+      "id": "piston_opens_radiator",
+      "sceneCode": "S04",
+      "act": "mechanism",
+      "label": "PİSTON YOL AÇAR",
+      "display_text": "Genleşen mum kauçuk manşonu sıkar ve pimi dışarı iter. Ana valf açılır, sıcak su radyatöre akar.",
+      "tts_text": "Genleşen mum kauçuk manşonu sıkar ve pimi dışarı iter. Ana valf açılır ... sıcak su radyatöre akar.",
+      "reading_text": "Genleşen mum **kauçuk manşonu** sıkar / ve **pimi** dışarı iter. / Ana valf açılır // **sıcak su** radyatöre akar."
+    },
+    {
+      "id": "tradeoff",
+      "sceneCode": "S05",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden modern motorda elektronik valf var? Mekanik mum hep sabit sıcaklıkta açılır; anlık yüke tepki veremez.",
+      "tts_text": "Peki neden modern motorda elektronik valf var? Mekanik mum hep sabit sıcaklıkta açılır ... anlık yüke tepki veremez.",
+      "reading_text": "Peki neden modern motorda **elektronik valf** var? / Mekanik mum hep **sabit sıcaklıkta** açılır // **anlık yüke** tepki veremez."
+    }
+  ],
+  "closing_hook": {
+    "sceneCode": "S06",
+    "display_text": "Sade mekanik güvenilirlik mi, akıllı termal kontrol mü?",
+    "tts_text": "Sade mekanik güvenilirlik mi ... akıllı termal kontrol mü?",
+    "reading_text": "Sade **mekanik güvenilirlik** mi // akıllı **termal kontrol** mü?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Elektriksiz Çalışan Akıllı Valf: Balmumu Termostat Nasıl Açılır?",
+      "Motor Suyu 88 °C Olunca Devreye Giren Fizik: Wax-Pellet Termostat",
+      "Balmumu Termostat Neden Yerini Elektronik Haritalı Valfere Bırakıyor?"
+    ],
+    "description": "Klasik motor termostatlarının içinde sensör veya motor yoktur; çalışma prensibi faz değişimine dayanır. Soğutma sıvısı yaklaşık 88 °C eşiğine ulaştığında bakır kapsül içindeki özel balmumu eriyerek genleşir, kauçuk manşonu sıkarak paslanmaz pimi iter ve yayı sıkıştırıp radyatör yolunu açar.",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#Termostat",
+      "#Termodinamik",
+      "#OtomotivMühendisliği",
+      "#SoğutmaSistemi",
+      "#MekanikTasarım",
+      "#Shorts"
+    ],
+    "pinned_comment": "Sensörsüz ve arızaya dayanıklı klasik balmumu termostat mı, yoksa sürüş yüküne göre harita değiştiren elektronik kontrollü termostat mı?"
+  }
+}

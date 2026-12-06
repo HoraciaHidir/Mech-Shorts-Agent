@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "description": "Evergreen mechanical engineering topics registry to prevent duplicate video production.",
+  "covered_topics": [],
+  "backlog_topics": [
+    {
+      "slug": "torsen-diferansiyel",
+      "title": "Torsen Diferansiyel Gücü Kaymayan Tekere Nasıl Aktarır?",
+      "category": "Otomotiv Mekanizmaları",
+      "status": "pending"
+    },
+    {
+      "slug": "turbo-hemen-stop-etmek",
+      "title": "Turbo Motorlu Arabayı Yüksek Devirden Sonra Hemen Stop Edersen Ne Olur?",
+      "category": "Sürücü Merakı ve Mekanik Gerçek",
+      "status": "pending"
+    }
+  ]
+}

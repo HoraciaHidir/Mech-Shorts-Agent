@@ -1,0 +1,104 @@
+{
+  "slug": "akslu-arac-virajda-tikirti",
+  "title": "Dönüşlerde Tak Tak Ses Geliyorsa Sebebi Ne? Aks Körüğü",
+  "youtube_title": "Dönüşlerde Tak Tak Ses Geliyorsa Yolda Kalabilirsin! Aks Körüğü Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "CvJointBootScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "VİRAJDA TAK TAK SESİ GELİYORSA!",
+    "badge": "AKS KÖRÜĞÜ YIRTILDI • BİLYE KURUMASI"
+  },
+  "specs": {
+    "mechanism": "Sabit Hızlı Aks Kafası (CV Joint), Gres Kaybı ve 45 Derece Kırılma Yükü",
+    "turn_angle_deg": 45,
+    "warning": "Tam Tur Dönüşlerde Ritmik Kütürtü Sesi"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // DÖNERKEN TAK TAK SESİ",
+      "callout": "AKS KAFASI MI BOZUK?",
+      "callout_tone": "cyan",
+      "stat_badge": "VİRAJ TIKIRTISI",
+      "sfx": "lock",
+      "display_text": "Direksiyonu tam kırıp dönerken tekerden tak tak diye ritmik ses geliyorsa sebep ne?",
+      "cues": [
+        {
+          "phrase": "ne?",
+          "cue": "cv_hook_click",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "boot_tear",
+      "phase": "mechanism",
+      "hud_label": "02 // KÜÇÜK KÖRÜK YIRTILIR",
+      "callout": "GRES YAĞI DIŞARI FIRLAR!",
+      "callout_tone": "amber",
+      "stat_badge": "JANT İÇİNDE SİYAH YAĞ",
+      "sfx": "whoosh_mech",
+      "display_text": "Dış aksın lastik körüğü yırtıldığında içindeki özel gres yağı dönme hızıyla dışarı fırlar!",
+      "cues": [
+        {
+          "phrase": "fırlar!",
+          "cue": "grease_flies_out",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "dry_balls",
+      "phase": "mechanism",
+      "hud_label": "03 // KUM GİRER, BİLYE OYULUR",
+      "callout": "AKS KAFASI KIRILABİLİR!",
+      "callout_tone": "danger",
+      "stat_badge": "45° DÖNÜŞTE DAĞILIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Yağsız kalan çelik bilyelere yol kumu dolar — tam dönüşte yatağını oyup aksı kırabilir!",
+      "cues": [
+        {
+          "phrase": "kırabilir!",
+          "cue": "cv_joint_breaks",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // KÖRÜK YIRTIKKEN DEĞİŞTİR",
+      "callout": "SADECE KÖRÜĞÜ YENİLE!",
+      "callout_tone": "green",
+      "stat_badge": "SES BAŞLAMADAN KURTAR",
+      "sfx": "whoosh_mech",
+      "display_text": "Jant iç kenarında siyah yağ lekesi görürsen körüğü hemen yenile! Tıkırtı başladıysa aks kafasını değiştir!",
+      "cues": [
+        {
+          "phrase": "değiştir!",
+          "cue": "cv_replace_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Dönüşlerde Tak Tak Ses Geliyorsa Yolda Kalabilirsin! Aks Körüğü Gerçeği",
+      "Tam Sağ Tam Solda Gelen Tak Tak Sesi! Aks Kafası Nasıl Bozulur?",
+      "Jant İçindeki Siyah Yağ Lekesini Sakın Görmezden Gelmeyin!"
+    ],
+    "description": "Aracınızı tam sağ veya tam sol kırıp hareket ettirdiğinizde ön tekerden 'tak tak tak' şeklinde ritmik ses geliyorsa dış aks kafası aşınmıştır. Bu arızanın %90 nedeni yırtılan aks körüğüdür: körük yırtılınca merkezkaçla gres yağı jant içine fırlar, çelik bilyeler susuz ve kumlu çalışarak yuvalarını oyar. Ses başlamadan ucuz körük değişimi aksı kurtarır; ses varsa komple kafa yenilenmelidir.",
+    "tags": [
+      "#aks",
+      "#akskörüğü",
+      "#öntakım",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

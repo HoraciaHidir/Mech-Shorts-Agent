@@ -1,0 +1,126 @@
+{
+  "slug": "tam-tur-direksiyon-hidrolik",
+  "title": "Direksiyonu Sonuna Kadar Kırmak Zararlı Mı?",
+  "youtube_title": "Direksiyonu Sonuna Kadar Kırınca Gelen Ses! Pompa Mı Bozuldu",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "PowerSteeringScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "TAM TURDA GELEN VINLAMA SESİ!",
+    "badge": "100 BAR BASINÇ • POMPA GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Kremayer Dişli, Hidrolik Pompa ve Tahliye Valfi",
+    "relief_pressure_bar": 100,
+    "safe_hold_sec": 2,
+    "warning": "Sürekli Vınlama ve Kayış Kayması"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // TAM TURDAKI SES",
+      "callout": "POMPA MI BOZULDU?",
+      "callout_tone": "cyan",
+      "stat_badge": "TAM TUR SESİ",
+      "sfx": "lock",
+      "display_text": "Park ederken direksiyonu sonuna kadar kırdığında o vınlama sesi ne? Pompa mı bozuluyor?",
+      "cues": [
+        {
+          "phrase": "bozuluyor?",
+          "cue": "steering_hook_lock",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "stop_wall",
+      "phase": "mechanism",
+      "hud_label": "02 // DİŞLİ SONA DAYANDI",
+      "callout": "DİŞLİ SONA DAYANDI!",
+      "callout_tone": "amber",
+      "stat_badge": "AKIŞ TIKANDI",
+      "sfx": "whoosh_mech",
+      "display_text": "Direksiyon kilitlendiğinde kremayer dişli sona dayanır... ama hidrolik pompa yağ basmayı kesemez!",
+      "cues": [
+        {
+          "phrase": "dayanır...",
+          "cue": "rack_end_stop",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "kesemez!",
+          "cue": "pump_keeps_pushing"
+        }
+      ]
+    },
+    {
+      "id": "relief_valve",
+      "phase": "mechanism",
+      "hud_label": "03 // 100 BAR TAHLİYE",
+      "callout": "100 BAR BASINÇ!",
+      "callout_tone": "danger",
+      "stat_badge": "YAĞ AŞIRI ISINIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Tahliye valfi açılır, basınç anında 100 bar üzerine fırlar — yağ kaynamaya başlar!",
+      "cues": [
+        {
+          "phrase": "100",
+          "cue": "pressure_spike_100bar",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "başlar!",
+          "cue": "fluid_overheat",
+          "callout": "YAĞ KAYNAR!",
+          "callout_tone": "danger"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // HAFİFÇE GERİ BIRAK",
+      "callout": "2 SANİYEDEN FAZLA TUTMA!",
+      "callout_tone": "green",
+      "stat_badge": "HAFİFÇE GERİ ÇEVİR",
+      "sfx": "whoosh_mech",
+      "display_text": "Tam turda iki saniyeden fazla tutma, hafifçe geri bırak! Ses sürekli artıyorsa kayış ve yağ için servise git!",
+      "cues": [
+        {
+          "phrase": "bırak!",
+          "cue": "release_steering_stop",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "servise",
+          "cue": "pump_service_warn",
+          "sfx": "lock",
+          "callout": "SÜREKLİYSE SERVİS!",
+          "callout_tone": "danger"
+        },
+        {
+          "phrase": "git!",
+          "cue": "steering_end"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Direksiyonu Sonuna Kadar Kırınca Gelen Ses! Pompa Mı Bozuldu",
+      "Tam Tur Direksiyon Kırmak Pompayı Yakar Mı! 100 Bar Basınç Gerçeği",
+      "Park Ederken Direksiyondan Neden Vınlama Gelir?"
+    ],
+    "description": "Park ederken direksiyonu sonuna kadar çevirdiğinizde duyulan vınlama veya tıslama sesi, kremayer dişlinin mekanik sona dayanmasına rağmen hidrolik pompanın yağ basmaya devam etmesinden kaynaklanır. Sistem basıncı tahliye valfi üzerinden 100 bar seviyesine çıkar ve yağ hızla ısınır. Tam turda iki saniyeden fazla beklemeyip direksiyonu milimetrik geri bırakmak pompayı ve keçeleri korur. Ses her çevirmede sürekli geliyorsa yağ seviyesi ve kayış gerginliği için servise gidin.",
+    "tags": [
+      "#direksiyon",
+      "#hidrolikdireksiyon",
+      "#direksiyonpompası",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

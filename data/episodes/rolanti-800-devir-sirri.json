@@ -1,0 +1,110 @@
+{
+  "slug": "rolanti-800-devir-sirri",
+  "title": "Kırmızı Işıkta Devir Saati Neden Hep 800'de Sabit Durur?",
+  "youtube_title": "Devir Saati Neden 800'de Sabit Durur! Rölanti Mekanik Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "IdleRpmScene",
+  "thumbnail": {
+    "frame": 690,
+    "headline": "NEDEN 800 DEVİRDE DURUR?",
+    "badge": "SANİYEDE 13 KRANK TURU • RÖLANTİ GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Elektronik Gaz Kelebeği ve Rölanti Krank Tahriki",
+    "idle_rpm": 800,
+    "crank_rps": 13,
+    "stall_threshold_rpm": 600
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // 800 DEVİR SIRRI",
+      "callout": "800 DEVİR SIRRI",
+      "callout_tone": "cyan",
+      "stat_badge": "BOŞTA 800 RPM",
+      "sfx": "lock",
+      "display_text": "Kırmızı ışıkta gaza hiç basmadığın halde... devir ibresi neden hep 800'de sabit kalır?",
+      "cues": [
+        {
+          "phrase": "800'de",
+          "cue": "idle_gauge_lock",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "throttle_minimum",
+      "phase": "mechanism",
+      "hud_label": "02 // GAZ KELEBEĞİ AÇIK",
+      "callout": "KELEBEK TAM KAPANMAZ",
+      "callout_tone": "cyan",
+      "stat_badge": "%4 MİNİMUM HAVA",
+      "sfx": "whoosh_mech",
+      "display_text": "Pedalı bıraksan da gaz kelebeği tam kapanmaz — motora milimetrik hava sızar!",
+      "cues": [
+        {
+          "phrase": "kelebeği",
+          "cue": "throttle_crack_open"
+        }
+      ]
+    },
+    {
+      "id": "crank_13_rps",
+      "phase": "mechanism",
+      "hud_label": "03 // 13 TUR/SN ZORUNLU",
+      "callout": "13 TUR/SN ZORUNLU",
+      "callout_tone": "green",
+      "stat_badge": "13 KRANK TURU/SN",
+      "sfx": "whoosh_mech",
+      "display_text": "Yağ pompası ve alternatörün durmaması için... krank mili saniyede 13 tam tur atar!",
+      "cues": [
+        {
+          "phrase": "13",
+          "cue": "crank_13_highlight",
+          "callout": "SANİYEDE 13 TUR",
+          "callout_tone": "green"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // 600 ALTI RİSKLİ",
+      "callout": "600 ALTI SERVİSE!",
+      "callout_tone": "danger",
+      "stat_badge": "TİTREŞİM = RİSK",
+      "sfx": "whoosh_mech",
+      "display_text": "Sıcak motorda 800 normaldir — ibre 600 altına düşüp titriyorsa hemen servise göster!",
+      "cues": [
+        {
+          "phrase": "600",
+          "cue": "idle_drop_warning",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "göster!",
+          "cue": "idle_recovery_end"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Devir Saati Neden 800'de Sabit Durur! Rölanti Mekanik Gerçeği",
+      "Kırmızı Işıkta Motor Neden Stop Etmez? Saniyede 13 Tur Kuralı!",
+      "Rölanti İbresi 600 Altına Düşüyorsa Dikkat! Boğaz Kelebeği Gerçeği"
+    ],
+    "description": "Ayağınızı gaz pedalından tamamen çekseniz bile elektronik gaz kelebeği motoru yaşatmak için milimetrik aralık bırakır. Yağ basıncının düşmemesi ve alternatörün aküyü beslemeye devam etmesi için krank mili rölantide saniyede yaklaşık 13 tam tur (800 RPM) dönmek zorundadır. Motor ısındıktan sonra 800 devir normaldir; ancak ibre 600 altına düşüp titreşim yapıyorsa boğaz kelebeği veya rölanti kontrolünü servise göstermelisiniz.",
+    "tags": [
+      "#rölanti",
+      "#devirsaati",
+      "#arababakımı",
+      "#motor",
+      "#mekanik",
+      "#sürücübilgisi",
+      "#arızatespit",
+      "#shorts"
+    ]
+  }
+}

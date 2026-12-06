@@ -1,0 +1,105 @@
+{
+  "slug": "teker-bijonu-gevseme-torku",
+  "title": "Lastikçiden Sonra Teker Neden Fırlar? Bijon Tork Hatası",
+  "youtube_title": "Lastikçiden Sonra Teker Neden Fırlar! Tabanca Tork Hatası Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "LugNutTorqueScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "HAVA TABANCASI BİJONU KESİYOR!",
+    "badge": "250 NM AŞIRI TORK vs 110 NM • TEKER GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Bijon Cıvatasında Akma Sınırı Aşımı ve Çapraz Sıkma Sırası",
+    "target_torque_nm": 110,
+    "gun_torque_nm": 250,
+    "warning": "100 KM Sonra Bijon Kontrolü"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // NE KADAR SIKIRSA O KADAR İYİ Mİ?",
+      "callout": "FAZLA SIKMAK ZARARLI MI?",
+      "callout_tone": "cyan",
+      "stat_badge": "BİJON TORK HATASI",
+      "sfx": "lock",
+      "display_text": "Lastik değişiminde bijonları hava tabancasıyla sonuna kadar sıktırmak daha güvenli midir?",
+      "cues": [
+        {
+          "phrase": "midir?",
+          "cue": "lug_hook_overtight",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "bolt_stretch",
+      "phase": "mechanism",
+      "hud_label": "02 // CİVATA UZAYIP İNCELİR",
+      "callout": "250 NM DİŞİ UZATIR!",
+      "callout_tone": "danger",
+      "stat_badge": "HEDEF: 110 NM",
+      "sfx": "whoosh_mech",
+      "display_text": "Yüz on Newton metre yerine tabancayla iki yüz elliyle sıkılınca çelik cıvata sünerek zayıflar!",
+      "cues": [
+        {
+          "phrase": "zayıflar!",
+          "cue": "bolt_yield_stretch",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "snap_hazard",
+      "phase": "mechanism",
+      "hud_label": "03 // ÇAPRAZ SIKILMAZSA YAMULUR",
+      "callout": "VİRAJDA BİJON KESİLİR!",
+      "callout_tone": "danger",
+      "stat_badge": "KAMPANA VE DİSK KASAR",
+      "sfx": "whoosh_mech",
+      "display_text": "Sırayla değil yıldız şeklinde sıkılmazsa jant eğri oturur — çukur ve virajda uzayan bijon aniden kesilir!",
+      "cues": [
+        {
+          "phrase": "kesilir!",
+          "cue": "lug_shears_corner",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // TORK ANAHTARIYLA YILDIZ SIRA",
+      "callout": "TORK ANAHTARI İSTE!",
+      "callout_tone": "green",
+      "stat_badge": "100 KM SONRA KONTROL",
+      "sfx": "whoosh_mech",
+      "display_text": "Tabancayla yalnızca tutturup son sıkmayı tork anahtarıyla çapraz yaptır! Yüz kilometre sonra tekrar kontrol et!",
+      "cues": [
+        {
+          "phrase": "et!",
+          "cue": "torque_wrench_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Lastikçiden Sonra Teker Neden Fırlar! Tabanca Tork Hatası Gerçeği",
+      "Bijonları Hava Tabancasıyla Sıktırmayın! 110 Nm vs 250 Nm Fiziği",
+      "Yolda Bijon Neden Kesilir? Çapraz Yıldız Sıkma Kuralı"
+    ],
+    "description": "Otomobil jant bijonları çoğunlukla 100-120 Nm torkla sıkılmak üzere üretilir. Lastik değişiminde havalı tabancayla 250 Nm'yi aşan kontrolsüz tork uygulandığında çelik cıvata akma sınırını aşarak uzar, incelir ve yolda gevşeyip kesilme riski taşır; ayrıca yolda patlak lastiği bijon anahtarıyla sökemezsiniz. Bijonları yıldız sıralamasıyla ve son dokunuşta mutlaka tork anahtarıyla sıktırın.",
+    "tags": [
+      "#bijon",
+      "#lastikdeğişimi",
+      "#torkanahtarı",
+      "#tekerlek",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

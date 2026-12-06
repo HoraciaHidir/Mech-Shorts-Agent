@@ -1,0 +1,120 @@
+{
+  "slug": "stop-start-aku-mars",
+  "title": "Start-Stop Sistemi Aküyü ve Marşı Bitiriyor Mu?",
+  "youtube_title": "Start-Stop Aküyü ve Marşı Bitirir Mi! Gizli Yatak Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "StopStartScene",
+  "thumbnail": {
+    "frame": 860,
+    "headline": "START-STOP MOTORU AŞINDIRIR MI?",
+    "badge": "300.000 MARŞ ÖMRÜ • YATAK GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Polimer Kaplı Krank Yatağı ve Yüksek Döngülü Marş",
+    "standard_cycles": 50000,
+    "start_stop_cycles": 300000,
+    "warning": "Standart Ucuz Akü Kullanımı"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // MARŞ MOTORU BİTER Mİ?",
+      "callout": "AKÜ VE MARŞ BİTER Mİ?",
+      "callout_tone": "cyan",
+      "stat_badge": "IŞIKTA DUR-KALK",
+      "sfx": "lock",
+      "display_text": "Işıklarda motorun durup kalkması marş motorunu ve aküyü gerçekten bitiriyor mu?",
+      "cues": [
+        {
+          "phrase": "bitiriyor mu?",
+          "cue": "stopstart_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "normal_vs_reinforced",
+      "phase": "mechanism",
+      "hud_label": "02 // STANDART VS START-STOP",
+      "callout": "6 KAT DAYANIKLI!",
+      "callout_tone": "amber",
+      "stat_badge": "50.000 vs 300.000",
+      "sfx": "whoosh_mech",
+      "display_text": "Normal motorlarda marş sistemi 50.000 çalışmaya göre yapılır... ama özel motorlar bambaşkadır!",
+      "cues": [
+        {
+          "phrase": "50.000",
+          "cue": "standard_50k",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "bambaşkadır!",
+          "cue": "reinforced_design"
+        }
+      ]
+    },
+    {
+      "id": "coated_bearing",
+      "phase": "mechanism",
+      "hud_label": "03 // KAPLAMALI YATAKLAR",
+      "callout": "300.000 MARŞ ÖMRÜ!",
+      "callout_tone": "green",
+      "stat_badge": "POLİMER YATAK FİLMİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Özel polimer kaplı yataklar yağsız kalsan bile 300.000 marşa dayanır — akü de yüksek döngülüdür!",
+      "cues": [
+        {
+          "phrase": "300.000",
+          "cue": "coated_300k_life",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "döngülüdür!",
+          "cue": "heavy_duty_battery"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // DOĞRU AKÜ SEÇİMİ",
+      "callout": "STANDART AKÜ TAKMA!",
+      "callout_tone": "amber",
+      "stat_badge": "AKÜ SAĞLIĞINI ÖLÇTÜR",
+      "sfx": "whoosh_mech",
+      "display_text": "Sistem normaldir ama standart ucuz akü takarsan aylarca dayanmaz! Devreye hiç girmiyorsa akünü ölçtür!",
+      "cues": [
+        {
+          "phrase": "dayanmaz!",
+          "cue": "cheap_battery_fail",
+          "sfx": "lock",
+          "callout": "UCUZ AKÜ BOZULUR!",
+          "callout_tone": "danger"
+        },
+        {
+          "phrase": "ölçtür!",
+          "cue": "battery_check_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Start-Stop Aküyü ve Marşı Bitirir Mi! Gizli Yatak Gerçeği",
+      "Kırmızı Işıkta Motorun Durması Zararlı Mı! 300.000 Marş Mühendisliği",
+      "Start-Stop Araçlara Neden Standart Akü Takılmaz?"
+    ],
+    "description": "Start-Stop sistemine sahip araçlarda marş motoru, krank yatakları ve akü standart araçlardan tamamen farklı tasarlanır. Normal bir marş sistemi yaklaşık 50.000 çevrime göre üretilirken Start-Stop uyumlu polimer kaplı yataklar ve güçlendirilmiş dişliler 300.000 marş çevrimine dayanacak şekilde geliştirilir. Bu sistem normaldir; ancak akü değişiminde EFB veya AGM yerine standart ucuz akü takılırsa birkaç ayda biter. Aracınız ısındığı halde Start-Stop hiç devreye girmiyorsa akü şarj sağlığını ölçtürün.",
+    "tags": [
+      "#startstop",
+      "#akü",
+      "#marşmotoru",
+      "#motorbakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "vgt-degisken-geometrili-turbo",
+  "title": "Değişken Geometrili Turbo (VGT) Kanatçık Mekaniği",
+  "code": "MECH-007 // VGT TURBO",
+  "subtitle": "HAREKETLİ NOZUL KANATÇIKLARI VE AKIŞ HIZLANDIRMA",
+  "scenes": [
+    {
+      "id": "hook",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Büyük bir turbo, düşük devirde nasıl sıfır gecikmeyle dolar?",
+      "tts_text": "Büyük bir turbo ... düşük devirde nasıl sıfır gecikmeyle dolar?"
+    },
+    {
+      "id": "fixed_turbo_lag",
+      "act": "mechanism",
+      "label": "TURBO BOŞLUĞU",
+      "display_text": "Klasik sabit turbo düşük egzoz gazında yavaş döner. Motor yanıt verene kadar turbo boşluğu yaşanır.",
+      "tts_text": "Klasik sabit turbo düşük egzoz gazında yavaş döner. Motor yanıt verene kadar ... turbo boşluğu yaşanır."
+    },
+    {
+      "id": "nozzle_ring_vanes",
+      "act": "mechanism",
+      "label": "KANATÇIK AÇISI",
+      "display_text": "Değişken geometrili turboda türbin çevresinde hareketli kanatçıklar vardır. Düşük devirde kanatçıklar daralır ve gazı hızlandırır.",
+      "tts_text": "Değişken geometrili turboda türbin çevresinde hareketli kanatçıklar vardır. Düşük devirde kanatçıklar daralır ... ve gazı hızlandırır."
+    },
+    {
+      "id": "wide_open_high_rpm",
+      "act": "mechanism",
+      "label": "YÜKSEK DEBİ",
+      "display_text": "Yüksek devirde kanatçıklar açılır; türbin tıkanmadan maksimum basınç üretir.",
+      "tts_text": "Yüksek devirde kanatçıklar açılır; türbin tıkanmadan ... maksimum basınç üretir."
+    },
+    {
+      "id": "tradeoff",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden benzinlide az bulunur? Benzinli egzozu bin dereceye çıkar ve kanatçık mafsallarını sıkıştırır.",
+      "tts_text": "Peki neden benzinlide az bulunur? Benzinli egzozu bin dereceye çıkar ... ve kanatçık mafsallarını sıkıştırır."
+    }
+  ],
+  "closing_hook": {
+    "display_text": "Alt devir tepkisi mi, yüksek devir dayanıklılığı mı?",
+    "tts_text": "Alt devir tepkisi mi ... yüksek devir dayanıklılığı mı?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Turbo Gecikmesini Yok Eden Kanatçıklar: VGT Turbo Nasıl Çalışır?",
+      "Küçük ve Büyük Turbo Tek Gövdede! Değişken Geometrili Turbo",
+      "1.000 °C Egzoz Isısı Engeli: VGT Neden Her Benzinlide Yok?"
+    ],
+    "description": "Değişken Geometrili Turbo (VGT), türbin çarkını çevreleyen döner nozul kanatçıkları sayesinde düşük devirde kesit alanını daraltıp egzoz gazını hızlandırır, yüksek devirde ise kanatçıkları açarak geri basıncı düşürür. Peki 1.000 °C sıcaklıktaki benzinli egzoz gazı mafsallar için neden zorlu bir sınır oluşturur?",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#VGT",
+      "#Turbo",
+      "#AkışkanlarMekaniği",
+      "#OtomotivMühendisliği",
+      "#MotorMekanizması",
+      "#Shorts"
+    ],
+    "pinned_comment": "1.000 °C egzoz sıcaklığında bile kurum ve sıkışma riskine rağmen VGT turbo mu, yoksa sağlam çift sarmallı sabit turbo mu?"
+  }
+}

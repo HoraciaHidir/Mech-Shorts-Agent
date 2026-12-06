@@ -1,0 +1,105 @@
+{
+  "slug": "amortisor-bozuksa-fren-mesafesi",
+  "title": "Patlak Amortisör Fren Mesafesini Uzatır Mı?",
+  "youtube_title": "Patlak Amortisör Fren Mesafesini Uzatır Mı! Teker Zıplama Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "ShockAbsorberScene",
+  "thumbnail": {
+    "frame": 865,
+    "headline": "PATLAK AMORTİSÖR FRENİ BOZAR!",
+    "badge": "+4 METRE FREN MESAFESİ • SÜSPANSİYON GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Hidrolik Sönümleme Valfi ve Lastik-Zemin Temas Sürekliliği",
+    "extra_braking_m": 4,
+    "test_speed_kmh": 80,
+    "warning": "Yağ Kaçağı ve Zıplayan Teker"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // SADECE KONFOR MU?",
+      "callout": "FREN MESAFESİNİ BOZAR!",
+      "callout_tone": "cyan",
+      "stat_badge": "PATLAK AMORTİSÖR",
+      "sfx": "lock",
+      "display_text": "Patlak bir amortisör sadece konforu mu bozar yoksa fren mesafesini de uzatır mı?",
+      "cues": [
+        {
+          "phrase": "mı?",
+          "cue": "shock_hook_brake",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "wheel_bounce",
+      "phase": "mechanism",
+      "hud_label": "02 // TEKER HAVADA SEKİYOR",
+      "callout": "LASTİK YERDEN KESİLİR!",
+      "callout_tone": "amber",
+      "stat_badge": "YAĞ SÖNÜMLEME YOK",
+      "sfx": "whoosh_mech",
+      "display_text": "Bozuk amortisörde tekerlek en küçük çukurda top gibi zıplar... lastik yerden kesilir!",
+      "cues": [
+        {
+          "phrase": "kesilir!",
+          "cue": "tire_leaves_road",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "extra_4m",
+      "phase": "mechanism",
+      "hud_label": "03 // +4 METRE GEÇ DURUŞ",
+      "callout": "4 METRE DAHA UZUN FREN!",
+      "callout_tone": "danger",
+      "stat_badge": "80 KM/S HIZ TESTİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Havada asılı kalan tekerlek tutunamaz — 80 kilometre hızda fren mesafen 4 metre uzar!",
+      "cues": [
+        {
+          "phrase": "4",
+          "cue": "brake_distance_4m",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // SEKME TESTİNİ YAP",
+      "callout": "2 KEZ SALLANIYORSA DEĞİŞTİR!",
+      "callout_tone": "green",
+      "stat_badge": "YAĞ TERLEMESİNE BAK",
+      "sfx": "whoosh_mech",
+      "display_text": "Çukurdan sonra araç iki kez sallanıyorsa amortisör bitmiştir! Yağ kaçağı görürsen beklemeden değiştir!",
+      "cues": [
+        {
+          "phrase": "değiştir!",
+          "cue": "shock_replace_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Patlak Amortisör Fren Mesafesini Uzatır Mı! Teker Zıplama Gerçeği",
+      "Bozuk Amortisörle Araç Neden Kayar? +4 Metre Tehlikesi",
+      "Amortisörün Patladığı Nasıl Anlaşılır? Sekme Testi"
+    ],
+    "description": "Amortisör yalnızca yayların salınımını yumuşatıp konfor sağlamaz; aynı zamanda lastiği milisaniyeler içinde asfalta geri bastırır. Patlamış veya yağ kaçırmış bir amortisörde pürüzlü zeminde fren yapıldığında tekerlek zıplayarak yerden kesilir; 80 km/s hızda durma mesafesi yaklaşık 4 metre (neredeyse bir araç boyu) uzayabilir. Çukur geçişinde araç iki defadan fazla sekme yapıyorsa veya gövdede yağ terlemesi varsa çift olarak değiştirin.",
+    "tags": [
+      "#amortisör",
+      "#süspansiyon",
+      "#frenmesafesi",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

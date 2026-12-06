@@ -1,0 +1,112 @@
+{
+  "slug": "yokus-asagi-bosa-almak",
+  "title": "Yokuş Aşağı Vitesi Boşa Almak Yakıt Tasarrufu Sağlar Mı?",
+  "youtube_title": "Yokuş Aşağı Boşa Almak Yakıt Kazandırır Mı! Enjektör Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "CoastNeutralScene",
+  "thumbnail": {
+    "frame": 700,
+    "headline": "YOKUŞTA BOŞA ALMAK YAKIT KAZANDIRIR MI?",
+    "badge": "VİTESTE 0 DAMLA YAKIT • ENJEKTÖR GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Yakıt Kesme (DFCO) ve Rölanti Yakıt Tüketimi",
+    "in_gear_fuel_l_per_h": 0,
+    "neutral_idle_fuel_l_per_h": 1.0,
+    "engine_brake": "Viteste aktif, boşta yok"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // BOŞA ALMAK KAZANÇ MI?",
+      "callout": "BOŞA ALMAK KAZANÇ MI?",
+      "callout_tone": "cyan",
+      "stat_badge": "YOKUŞ AŞAĞI",
+      "sfx": "lock",
+      "display_text": "Yokuş aşağı vitesi boşa alıp yakıt kazandığını mı sanıyorsun? Tam tersi!",
+      "cues": [
+        {
+          "phrase": "tersi!",
+          "cue": "coast_hook_reverse",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "in_gear_cut",
+      "phase": "mechanism",
+      "hud_label": "02 // ENJEKTÖR KAPANIR",
+      "callout": "VİTESTE 0 DAMLA!",
+      "callout_tone": "green",
+      "stat_badge": "YAKIT KESİLİR",
+      "sfx": "whoosh_mech",
+      "display_text": "Viteste ayağını gazdan çektiğin an... beyin enjektörleri tamamen kapatır — motoru tekerlek çevirir ve 0 damla yakıt yanar!",
+      "cues": [
+        {
+          "phrase": "kapatır",
+          "cue": "injector_cut",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "neutral_idle",
+      "phase": "mechanism",
+      "hud_label": "03 // BOŞTA RÖLANTİ YAKITI",
+      "callout": "BOŞTA YAKIT AKAR!",
+      "callout_tone": "danger",
+      "stat_badge": "SAATTE ~1 LİTRE",
+      "sfx": "whoosh_mech",
+      "display_text": "Boşa aldığında ise motor durmamak için... saatte neredeyse 1 litre rölanti yakıtı yakar!",
+      "cues": [
+        {
+          "phrase": "litre",
+          "cue": "idle_fuel_flow"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // MOTOR FRENİ",
+      "callout": "VİTESTE KAL!",
+      "callout_tone": "green",
+      "stat_badge": "FREN + YAKIT KAZANIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Üstelik motor freni de gider — balatalar ısınır! Yokuşta viteste kal... hem cebin hem frenin kazansın!",
+      "cues": [
+        {
+          "phrase": "ısınır!",
+          "cue": "brake_overheat",
+          "callout": "BALATA ISINIR!",
+          "callout_tone": "danger",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "kal...",
+          "cue": "stay_in_gear",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Yokuş Aşağı Boşa Almak Yakıt Kazandırır Mı! Enjektör Gerçeği",
+      "Vitesi Boşa Alınca Daha Çok Yakıyorsun! Yakıt Kesme Sistemi",
+      "Yokuşta Viteste Kalmak Neden 0 Yakıt Harcar? Motor Freni Gerçeği"
+    ],
+    "description": "Yokuş aşağı inerken vitesi boşa almak yakıt tasarrufu sağlamaz, tam tersine yakıt harcatır. Modern enjeksiyonlu motorlarda araç vitesteyken gaz pedalı bırakıldığında motor beyni (ECU) yakıt kesme (DFCO) moduna geçer ve enjektörleri tamamen kapatır; motoru tekerlekler çevirdiği için yakıt tüketimi sıfıra iner. Vites boşa alındığında ise motor durmamak için rölanti yakıtı püskürtmeye devam eder ve saatte yaklaşık 1 litre yakıt tüketir. Üstelik boşta motor freni kaybolduğu için balatalar aşırı ısınır. Uzun yokuşlarda viteste kalmak hem yakıt hem fren güvenliği için en doğru tercihtir.",
+    "tags": [
+      "#yakıttasarrufu",
+      "#vites",
+      "#motorfreni",
+      "#arababakımı",
+      "#sürüştekniği",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

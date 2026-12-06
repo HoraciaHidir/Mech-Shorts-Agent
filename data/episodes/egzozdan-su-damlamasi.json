@@ -1,0 +1,110 @@
+{
+  "slug": "egzozdan-su-damlamasi",
+  "title": "Soğuk Sabah Egzozdan Su Damlıyorsa Motor Mu Bitiyor?",
+  "youtube_title": "Egzozdan Su Damlıyorsa Motor Mu Bitiyor! Fiziksel Gerçek",
+  "category": "Soğutma ve Egzoz Sistemleri",
+  "scene_component": "ExhaustWaterScene",
+  "thumbnail": {
+    "frame": 690,
+    "headline": "EGZOZDAN SU DAMLAMASI NORMAL Mİ?",
+    "badge": "1 LİTRE YAKIT = 1 LİTRE SU • FİZİKSEL GERÇEK"
+  },
+  "specs": {
+    "mechanism": "Hidrokarbon Yanma Buharı ve Soğuk Egzoz Yoğuşması",
+    "water_per_liter_fuel_l": 1.0,
+    "condensation_temp_c": 55,
+    "white_smoke_risk": "Silindir Kapak Contası"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // MOTOR MU BİTİYOR?",
+      "callout": "MOTOR MU BİTİYOR?",
+      "callout_tone": "cyan",
+      "stat_badge": "EGZOZDAN SU",
+      "sfx": "lock",
+      "display_text": "Soğuk sabah egzozdan su damladığını gördün... motorun conta mı yaktı?",
+      "cues": [
+        {
+          "phrase": "yaktı?",
+          "cue": "exhaust_drip_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "chemical_water",
+      "phase": "mechanism",
+      "hud_label": "02 // YANMA ÜRÜNÜ H2O",
+      "callout": "1L YAKIT = 1L SU!",
+      "callout_tone": "cyan",
+      "stat_badge": "DOĞAL SU BUHARI",
+      "sfx": "whoosh_mech",
+      "display_text": "Aslında motorunda yanan her 1 litre benzinden... fiziksel olarak tam 1 litre su buharı çıkar!",
+      "cues": [
+        {
+          "phrase": "su",
+          "cue": "combustion_h2o_reaction"
+        }
+      ]
+    },
+    {
+      "id": "cold_pipe_condense",
+      "phase": "mechanism",
+      "hud_label": "03 // SOĞUK BORU YOĞUŞMASI",
+      "callout": "SOĞUK BORU YOĞUŞUR",
+      "callout_tone": "green",
+      "stat_badge": "BERRAK SU NORMAL",
+      "sfx": "whoosh_mech",
+      "display_text": "Bu sıcak buhar soğuk egzoz borusuna çarpınca yoğuşur — ucundan damlayan temiz sudur!",
+      "cues": [
+        {
+          "phrase": "yoğuşur",
+          "cue": "pipe_condensation_drop",
+          "callout": "TEMİZ SU NORMAL!",
+          "callout_tone": "green"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // BEYAZ DUMAN RİSKİ",
+      "callout": "BEYAZ DUMAN = SERVİS!",
+      "callout_tone": "danger",
+      "stat_badge": "CONTA KONTROLÜ",
+      "sfx": "whoosh_mech",
+      "display_text": "Berrak su tamamen normaldir — ancak motor ısınınca yoğun beyaz duman sürüyorsa hemen servise git!",
+      "cues": [
+        {
+          "phrase": "yoğun",
+          "cue": "white_smoke_danger",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "git!",
+          "cue": "exhaust_clear_end"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Egzozdan Su Damlıyorsa Motor Mu Bitiyor! Fiziksel Gerçek",
+      "Soğuk Sabah Egzozdan Akan Su Arıza Mı? Şaşırtan Yanma Kimyası!",
+      "Berrak Su vs Yoğun Beyaz Duman: Motor Contası Ne Zaman Yanıktır?"
+    ],
+    "description": "Soğuk havalarda aracınızı ilk çalıştırdığınızda egzoz ucundan berrak su damlaması çoğu zaman tamamen sağlıklı bir yanma sonucudur. Her 1 litre benzin yanarken kimyasal olarak yaklaşık 1 litre su buharı açığa çıkar ve soğuk egzoz susturucusuna çarpınca yoğuşarak damlar. Ancak motor tam ısındığı halde kesilmeyen yoğun beyaz duman ve soğutma suyu eksilmesi varsa silindir kapak contası için vakit kaybetmeden servise gidilmelidir.",
+    "tags": [
+      "#egzoz",
+      "#motorarızası",
+      "#arababakımı",
+      "#contayakması",
+      "#otomobil",
+      "#sürücübilgisi",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

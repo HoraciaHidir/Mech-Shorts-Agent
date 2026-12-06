@@ -1,0 +1,105 @@
+{
+  "slug": "yag-degisimi-yapilmazsa-camurlasma",
+  "title": "Motor Yağını Geciktirirsen Neden Çamura Dönüşür?",
+  "youtube_title": "Motor Yağını Geciktirirsen Neden Çamura Dönüşür! 300 Mikron Kanal Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "OilSludgeScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "GECİKEN YAĞ ÇAMURA DÖNÜŞÜR!",
+    "badge": "300 MİKRON KANAL TIKANIR • YAĞ GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Yağ Oksidasyonu (Sludge) ve 300 Mikron Yağlama Kanalı Tıkanması",
+    "channel_micron": 300,
+    "change_interval_km": 10000,
+    "warning": "Yağ Lambası Yanmadan Yatak ve Turbo Hasarı"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // YAĞ NEDEN KATRANLAŞIR?",
+      "callout": "YAĞ ÇAMUR OLUR MU?",
+      "callout_tone": "cyan",
+      "stat_badge": "GECİKEN BAKIM",
+      "sfx": "lock",
+      "display_text": "Motor yağını birkaç bin kilometre geciktirirsen neden su gibi değil çamur gibi olur?",
+      "cues": [
+        {
+          "phrase": "olur?",
+          "cue": "sludge_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "sludge_build",
+      "phase": "mechanism",
+      "hud_label": "02 // ASİT VE KATRAN OLUŞUMU",
+      "callout": "SİYAH KATRAN OLUŞUR!",
+      "callout_tone": "amber",
+      "stat_badge": "KATKILAR TÜKENİR",
+      "sfx": "whoosh_mech",
+      "display_text": "Sıcak yanma gazları ve katkılar birleşir — karterde kalın siyah katran oluşur!",
+      "cues": [
+        {
+          "phrase": "oluşur!",
+          "cue": "oil_oxidizes_sludge",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "channel_300",
+      "phase": "mechanism",
+      "hud_label": "03 // 300 MİKRON KANAL TIKANDI",
+      "callout": "300 MİKRON KANAL TIKANIR!",
+      "callout_tone": "danger",
+      "stat_badge": "TURBO YAĞSIZ KALIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Bu çamur saç teli kalınlığındaki 300 mikron yağ kanallarını tıkar — turbo anında yağsız kalır!",
+      "cues": [
+        {
+          "phrase": "300",
+          "cue": "micron_gallery_clog",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // FİLTREYLE BİRLİKTE DEĞİŞTİR",
+      "callout": "10.000 KM'DE DEĞİŞTİR!",
+      "callout_tone": "green",
+      "stat_badge": "LAMBA YANMADAN HASAR BAŞLAR",
+      "sfx": "whoosh_mech",
+      "display_text": "Yağ lambası yanmadan hasar başlar! Süreyi geçirme, her on bin kilometrede filtreyle birlikte değiştir!",
+      "cues": [
+        {
+          "phrase": "değiştir!",
+          "cue": "oil_change_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Motor Yağını Geciktirirsen Neden Çamura Dönüşür! 300 Mikron Kanal Gerçeği",
+      "Motor İçinde Yağ Çamurlaşması Nasıl Oluşur? Turbo ve Yatak Tehlikesi",
+      "Yağ Değişimi Gecikirse Motora Ne Olur?"
+    ],
+    "description": "Motor yağının içindeki deterjan ve antioksidan katkılar tükendiğinde, yakıt buharı ve yüksek ısıyla birleşerek koyu kıvamlı yağ çamuruna (sludge) dönüşür. Bu katran tabakası eksantrik millerine ve turbo miline yağ taşıyan 300 mikron çapındaki ince yağ kanallarını sessizce tıkar; yağ basınç lambası yanmasa bile bölgesel kuru sürtünme başlar. Bakım süresini geçirmeden yağı ve filtreyi her 10.000 km veya yılda bir yenileyin.",
+    "tags": [
+      "#motoryağı",
+      "#yağçamuru",
+      "#yağdeğişimi",
+      "#turbo",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

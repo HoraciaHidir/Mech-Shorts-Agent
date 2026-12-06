@@ -1,0 +1,129 @@
+{
+  "slug": "yarim-debriyaj-balata-yanmasi",
+  "title": "Yarım Debriyaj Balatayı Nasıl Yakar?",
+  "youtube_title": "Ayağını Debriyajda Tutarsan Ne Olur! Balata Neden Yanar",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "ClutchSlipScene",
+  "thumbnail": {
+    "frame": 880,
+    "headline": "YARIM DEBRİYAJ BALATAYI YAKAR!",
+    "badge": "600°C SÜRTÜNME • KAVRAMA GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Volan, Debriyaj Balatası ve Baskı Plakası",
+    "peak_slip_temp_c": 600,
+    "failure_mode": "Balata Camlaşması ve Baskı Aşınması",
+    "warning": "Yanık Kokusu ve Yüksek Kavrama"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // AYAĞIN PEDALDA MI?",
+      "callout": "BALATA YANIYOR!",
+      "callout_tone": "cyan",
+      "stat_badge": "YARIM DEBRİYAJ",
+      "sfx": "lock",
+      "display_text": "Yokuşta ya da trafikte ayağını debriyajda mı tutuyorsun? Balata sessizce yanıyor!",
+      "cues": [
+        {
+          "phrase": "yanıyor!",
+          "cue": "clutch_hook_smoke",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "slip_friction",
+      "phase": "mechanism",
+      "hud_label": "02 // KISMI KAVRAMA",
+      "callout": "TAM SIKIŞMIYOR!",
+      "callout_tone": "amber",
+      "stat_badge": "FARKLI HIZDA DÖNÜŞ",
+      "sfx": "whoosh_mech",
+      "display_text": "Pedala yarım bastığında baskı plakası tam sıkışmaz... motor volanı ile balata farklı hızda döner!",
+      "cues": [
+        {
+          "phrase": "sıkışmaz...",
+          "cue": "plate_half_gap",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "döner!",
+          "cue": "speed_mismatch_slip",
+          "callout": "SÜRTÜNME ARTAR",
+          "callout_tone": "danger"
+        }
+      ]
+    },
+    {
+      "id": "heat_600",
+      "phase": "mechanism",
+      "hud_label": "03 // 600 DERECE ISI",
+      "callout": "600 DERECE ISI!",
+      "callout_tone": "danger",
+      "stat_badge": "BALATA CAMLAŞIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Bu kayma saniyeler içinde 600 derece ısı üretir — sürtünme yüzeyi camlaşır ve kokar!",
+      "cues": [
+        {
+          "phrase": "600",
+          "cue": "temp_spike_600",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "kokar!",
+          "cue": "glaze_and_smoke",
+          "callout": "YÜZEY CAMLAŞIR!",
+          "callout_tone": "danger"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // AYAĞINI ÇEK",
+      "callout": "AYAĞINI ÇEK!",
+      "callout_tone": "green",
+      "stat_badge": "BOŞA AL BEKLE",
+      "sfx": "whoosh_mech",
+      "display_text": "Beklerken vitesi boşa al, ayağını pedaldan çek! Yanık kokusu ve yüksek kavrama varsa vakit kaybetmeden servise git!",
+      "cues": [
+        {
+          "phrase": "çek!",
+          "cue": "release_pedal_full",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "servise",
+          "cue": "burn_smell_service",
+          "sfx": "lock",
+          "callout": "KOKUYORSA SERVİS!",
+          "callout_tone": "danger"
+        },
+        {
+          "phrase": "git!",
+          "cue": "clutch_clear_end"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Ayağını Debriyajda Tutarsan Ne Olur! Balata Neden Yanar",
+      "Yarım Debriyaj Balatayı Nasıl Yakar! 600 Derece Sürtünme Gerçeği",
+      "Trafikte Ayağını Debriyajda Bekletme! Şanzıman ve Balata Fiziği"
+    ],
+    "description": "Trafikte veya yokuşta ayağınızı debriyaj pedalında yarım basılı tuttuğunuzda baskı plakası balatayı volana tam olarak kilitleyemez. Motor volanı yüksek devirde dönerken şanzıman tarafındaki balata farklı hızda kayarak sürtünür. Bu sürekli kayma saniyeler içinde 600 dereceye varan aşırı ısı üretir; balata yüzeyi yanıp camlaşır ve keskin bir koku çıkarır. Kırmızı ışıkta veya dur-kalk trafikte beklerken vitesi boşa alıp ayağınızı pedaldan tamamen çekin. Kavrama noktası çok yukarı çıktıysa veya yanık kokusu geliyorsa vakit kaybetmeden servise gidin.",
+    "tags": [
+      "#debriyaj",
+      "#baskıbalata",
+      "#manuelvites",
+      "#arababakımı",
+      "#sürüşteknikleri",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

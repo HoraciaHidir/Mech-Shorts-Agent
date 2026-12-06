@@ -1,0 +1,105 @@
+{
+  "slug": "el-freni-kisin-donmasi",
+  "title": "Kışın El Freni Neden Donar ve Teker Kilitlenir?",
+  "youtube_title": "Kışın El Freni Neden Donar ve Teker Kilitlenir! Tel Körük Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "HandbrakeFreezeScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "KIŞIN EL FRENİ DONAR MI?",
+    "badge": "-5°C HALAT BUZLANMASI • KIŞ GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "El Freni Halat Kılıfında Nem Donması ve Balata Yapışması",
+    "freeze_temp_c": -5,
+    "safe_park": "Düz Zeminde 1. Vites veya P",
+    "warning": "Zorlayarak Yürütmeye Çalışma"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // ARKA TEKER DÖNMÜYOR!",
+      "callout": "TEKER NEDEN KİLİTLİ?",
+      "callout_tone": "cyan",
+      "stat_badge": "KIŞ SABAHI DONMA",
+      "sfx": "lock",
+      "display_text": "Dondurucu kış sabahı el frenini indirdiğin halde arka teker neden hiç dönmüyor?",
+      "cues": [
+        {
+          "phrase": "dönmüyor?",
+          "cue": "brake_freeze_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "cable_moisture",
+      "phase": "mechanism",
+      "hud_label": "02 // KÖRÜKTEN SU SIZAR",
+      "callout": "HALAT İÇİNE SU GİRER!",
+      "callout_tone": "amber",
+      "stat_badge": "YIRTIK TEL KÖRÜĞÜ",
+      "sfx": "whoosh_mech",
+      "display_text": "Yırtılmış lastik körüğünden el freni tel halatının içine yağmur ve kar suyu sızar!",
+      "cues": [
+        {
+          "phrase": "sızar!",
+          "cue": "water_in_cable",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "freeze_lock",
+      "phase": "mechanism",
+      "hud_label": "03 // -5°C'DE BUZ KİLİDİ",
+      "callout": "BALATA DONUP YAPIŞIR!",
+      "callout_tone": "danger",
+      "stat_badge": "-5°C BUZ TUTAR",
+      "sfx": "whoosh_mech",
+      "display_text": "Gece sıcaklık eksi beş dereceye düşünce halat buz tutar — balata diske yapışır, teker kilitlenir!",
+      "cues": [
+        {
+          "phrase": "kilitlenir!",
+          "cue": "frozen_pad_lock",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // AŞIRI DONDA VİTESTE BIRAK",
+      "callout": "DÜZDE VİTESTE BIRAK!",
+      "callout_tone": "green",
+      "stat_badge": "HALAT KÖRÜĞÜNÜ DEĞİŞTİR",
+      "sfx": "whoosh_mech",
+      "display_text": "Aşırı don gecelerinde düz zeminde el freni yerine park veya birinci viteste bırak! Zorlarsan balata kopabilir!",
+      "cues": [
+        {
+          "phrase": "kopabilir!",
+          "cue": "winter_park_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Kışın El Freni Neden Donar ve Teker Kilitlenir! Tel Körük Gerçeği",
+      "Donan El Freni Nasıl Açılır? Kış Sabahı Arka Teker Kilitlenmesi",
+      "Kışın Gece Park Ederken El Freni Çekilir Mi?"
+    ],
+    "description": "Sulu karlı ve yağışlı havalarda el freni halatının ucundaki yırtılmış lastik körükten kılıfın içine su dolabilir veya sıcak balatalar ıslanabilir. Gece sıcaklık sıfırın altına (-5°C ve altı) indiğinde tel içindeki su buz tutarak halatın geri salmasını engeller; kolu indirseniz bile arka teker kilitli kalır. Aşırı don beklenen gecelerde düz zeminde tekeri takozlayıp 1. viteste veya P'de bırakın, tel körüklerini kontrol ettirin.",
+    "tags": [
+      "#elfreni",
+      "#kışbakımı",
+      "#donmateker",
+      "#fren",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

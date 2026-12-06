@@ -1,0 +1,117 @@
+{
+  "slug": "hararet-yapinca-motor-kapatmak",
+  "title": "Araba Hararet Yapınca Kontağı Kapatmak Doğru Mu?",
+  "youtube_title": "Araba Hararet Yapınca Kontağı Kapatmak Doğru Mu! Blok Çatlama Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "EngineOverheatScene",
+  "thumbnail": {
+    "frame": 820,
+    "headline": "HARARETTE KONTAĞI KAPATMA!",
+    "badge": "250°C ISI SIKIŞMASI • BLOK GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Su Pompası Devridaimi, Heat Soak ve Kalorifer Radyatörü",
+    "peak_soak_temp_c": 250,
+    "safe_cabin_heater": "Sıcaklık + Son Kademe Fan",
+    "warning": "Su Eksikliği ve Conta Yanması"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // HARARET KIRMIZIDAYSA?",
+      "callout": "KONTAK KAPATILIR MI?",
+      "callout_tone": "cyan",
+      "stat_badge": "HARARET UYARISI",
+      "sfx": "lock",
+      "display_text": "Yolda hararet ibresi kırmızıya dayandığında kontağı hemen kapatmak motoru kurtarır mı?",
+      "cues": [
+        {
+          "phrase": "mı?",
+          "cue": "overheat_hook_red",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "heat_soak",
+      "phase": "mechanism",
+      "hud_label": "02 // SU POMPASI DURUR!",
+      "callout": "POMPA DURURSA PİŞER!",
+      "callout_tone": "danger",
+      "stat_badge": "250°C ISI SIKIŞMASI",
+      "sfx": "whoosh_mech",
+      "display_text": "Motoru durdurduğun an su pompası da durur... silindir içinde 250 derece ısı sıkışır kalır!",
+      "cues": [
+        {
+          "phrase": "durur...",
+          "cue": "water_pump_stops",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "kalır!",
+          "cue": "heat_soak_250",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "head_warp",
+      "phase": "mechanism",
+      "hud_label": "03 // ÜST KAPAK EĞİLİR",
+      "callout": "CONTA YAKARSIN!",
+      "callout_tone": "danger",
+      "stat_badge": "ALÜMİNYUM KAPAK RİSKİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Devirdaim kesilince kaynayan soğutma suyu alüminyum kapağı yamultur — üst kapak contası yanar!",
+      "cues": [
+        {
+          "phrase": "yanar!",
+          "cue": "gasket_blow_warn",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // KALORİFERİ SONUNA AÇ!",
+      "callout": "KALORİFERİ EN SICAĞA AÇ!",
+      "callout_tone": "green",
+      "stat_badge": "İKİNCİ RADYATÖR ETKİSİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Sağa çek, motor çalışırken kaloriferi en sıcağa aç ve fanı fulle! Su eksildiyse hiç yürüme, çekici çağır!",
+      "cues": [
+        {
+          "phrase": "fulle!",
+          "cue": "cabin_heater_cool",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "çağır!",
+          "cue": "coolant_loss_tow",
+          "sfx": "lock",
+          "callout": "SU YOKSA ÇEKİCİ ÇAĞIR!",
+          "callout_tone": "danger"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Araba Hararet Yapınca Kontağı Kapatmak Doğru Mu! Blok Çatlama Gerçeği",
+      "Hararet İbresi Yükselince Hayat Kurtaran Kalorifer Taktiği!",
+      "Motor Neden Stop Edilince Conta Yakar? Devirdaim Fiziği"
+    ],
+    "description": "Araçta hararet kırmızı bölgeye çıktığında motoru hemen stop etmek çoğu zaman daha büyük hasara yol açar; çünkü su pompası durduğu an soğutma sıvısı dolaşımı kesilir ve silindir çevresinde 250°C'ye varan ısı sıkışması (heat soak) alüminyum üst kapağı eğip contayı yakabilir. Su seviyesi yerindeyse rölantide bekleyip kaloriferi en sıcağa ve fanı son kademeye açarak motorun ısısını kabin peteğinden tahliye edin. Hortum patlaması veya su kaybı varsa motoru hemen durdurup çekici çağırın.",
+    "tags": [
+      "#hararet",
+      "#contayanması",
+      "#soğutmasistemi",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

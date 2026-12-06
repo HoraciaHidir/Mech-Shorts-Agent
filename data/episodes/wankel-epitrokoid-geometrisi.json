@@ -1,0 +1,94 @@
+{
+  "slug": "wankel-epitrokoid-geometrisi",
+  "title": "Wankel Motorunun Epitrokoid Geometrisi Nasıl Sıkıştırma Üretir?",
+  "youtube_title": "Piston Yok! Üçgen Rotor Nasıl Güç Üretir - Wankel Motoru Fiziği",
+  "category": "Termodinamik ve Kinematik",
+  "scene_component": "WankelScene",
+  "thumbnail": {
+    "frame": 1523,
+    "headline": "TEK ROTORDA AYNI ANDA 4 ZAMAN!",
+    "badge": "EPİTROKOİD • 3:1 EKSANTRİK"
+  },
+  "specs": {
+    "mechanism": "Wankel Epitrokoid Döner Motor",
+    "eccentric_ratio": "3:1",
+    "phasing_gear_ratio": "2:3",
+    "compression_ratio": "9.5:1",
+    "apex_seals": 3
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // PİSTONSUZ MOTOR PARADOKSU",
+      "sfx": "sub_impact",
+      "display_text": "Piston olmadan üçgen rotor nasıl dört zaman üretir?",
+      "cues": [
+        { "phrase": "üçgen", "cue": "rotor_paradox" }
+      ]
+    },
+    {
+      "id": "epitrochoid_geometry",
+      "phase": "mechanism",
+      "hud_label": "02 // EPİTROKOİD ODA GEOMETRİSİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Wankel gövdesi basit bir oval değildir; merkezdeki eksantrikle çizilen matematiksel bir epitrokoid eğrisidir.",
+      "cues": [
+        { "phrase": "epitrokoid", "cue": "epitrochoid_curve" }
+      ]
+    },
+    {
+      "id": "gearing_3_to_1",
+      "phase": "mechanism",
+      "hud_label": "03 // 2:3 DİŞLİ VE 3:1 EKSANTRİK",
+      "sfx": "whoosh_mech",
+      "display_text": "2:3 iç dişli kilidiyle eksantrik mil 3:1 hızlı dönerken rotor köşeleri duvarı sıfır boşlukla süpürür.",
+      "cues": [
+        { "phrase": "2:3", "cue": "gear_ratio_lock", "sfx": "lock" },
+        { "phrase": "3:1", "cue": "shaft_3_to_1" },
+        { "phrase": "sıfır", "cue": "apex_seal_contact" }
+      ]
+    },
+    {
+      "id": "concurrent_strokes",
+      "phase": "mechanism",
+      "hud_label": "04 // AYNI ANDA 4 ZAMAN",
+      "sfx": "whoosh_mech",
+      "display_text": "Üç oda aynı anda emme, 9.5:1 sıkıştırma, ateşleme ve egzoz yapar; her mil turunda bir güç darbesi doğar.",
+      "cues": [
+        { "phrase": "9.5:1", "cue": "compression_pocket" },
+        { "phrase": "ateşleme,", "cue": "combustion_flash", "sfx": "lock" },
+        { "phrase": "egzoz", "cue": "exhaust_port" }
+      ]
+    },
+    {
+      "id": "tradeoff_apex_wear",
+      "phase": "tradeoff",
+      "hud_label": "05 // MÜHENDİSLİK BEDELİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Peki neden her motorda yok? Üç Apex segmanı sürekli duvarı kazıyıp aşınır; uzun yanma odası aşırı ısı ve yağ yakar.",
+      "cues": [
+        { "phrase": "Apex", "cue": "apex_heat_wear", "sfx": "lock" },
+        { "phrase": "aşırı", "cue": "thermal_loss" }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Piston Yok! Üçgen Rotor Nasıl Güç Üretir? Wankel Motoru Fiziği ⚙️",
+      "Silindir Değil Epitrokoid: Tek Rotor Aynı Anda Nasıl 4 Zaman Yapar?",
+      "Mazda RX-7 Efsanesi Neden Tutmadı? Wankel Apex Aşınma ve Isı Gerçeği!"
+    ],
+    "description": "Wankel döner motoru pistonlar olmadan üçgen rotorunu özel bir epitrokoid gövde içinde döndürür. Sabit 2:3 (24:36) iç dişli kilidi eksantrik mili rotordan tam 3:1 oranla hızlı çevirirken, üç yaylı Apex segmanı her açıda epitrokoid duvarına sıfır boşlukla temas eder.\n\nBu kinematik simülasyonda aynı anda çalışan emme, 9.5:1 sıkıştırma, çift buji ateşlemesi ve egzoz odalarını, ayrıca Apex segman sürtünmesi ile yüksek ısıl gerilme mühendislik bedelini inceliyoruz.",
+    "tags": [
+      "#makinemühendisliği",
+      "#wankel",
+      "#epitrokoid",
+      "#motorkinematikleri",
+      "#termodinamik",
+      "#otomotivmühendisliği",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

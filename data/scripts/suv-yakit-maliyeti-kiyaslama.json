@@ -1,0 +1,78 @@
+{
+  "slug": "suv-yakit-maliyeti-kiyaslama",
+  "title": "1.000 KM'de Hangisi Cebini Korur? 4 C-SUV Yakıt Savaşı",
+  "code": "AUTO-2026 // C-SUV YAKIT TELEMETRİSİ",
+  "subtitle": "KASIM 2026 TÜRKİYE GÜNCEL ENERJİ & AKARYAKIT KIYASLAMASI",
+  "require_human_audio": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "sceneCode": "S01",
+      "act": "hook",
+      "label": "KANCA // 4 FARKLI YAKIT",
+      "display_text": "4 farklı yakıt: 1.000 km'de hangisi cebini korur?",
+      "tts_text": "Dört farklı yakıt... bin kilometrede hangisi cebini korur?",
+      "reading_text": "**Dört farklı yakıt** // **bin kilometrede** hangisi cebini korur?"
+    },
+    {
+      "id": "race_ev_hybrid",
+      "sceneCode": "S02",
+      "act": "mechanism",
+      "label": "YARIŞ // ELEKTRİK VS HİBRİT",
+      "display_text": "Togg 19 kWh: Evde 92'ye 923 TL. Corolla Cross 5.2 L: 356'ya 3.562 TL.",
+      "tts_text": "Togg, on dokuz kilovat: Evde doksan ikiye dokuz yüz yirmi üç lira. Corolla Cross, beş nokta iki litre: üç yüz elli altıya üç bin beş yüz altmış iki lira.",
+      "reading_text": "**Togg** / **19 kilovat**: Evde **92'ye 923 lira**. // **Corolla Cross** / **5,2 litre**: **356'ya 3.562 lira**."
+    },
+    {
+      "id": "race_lpg_petrol",
+      "sceneCode": "S03",
+      "act": "mechanism",
+      "label": "YARIŞ // LPG VS TURBO BENZİN",
+      "display_text": "Duster LPG 8.8 L: 446'ya 4.462 TL. Ateca Benzin 7.8 L: 534'e 5.343 TL.",
+      "tts_text": "Duster LPG, sekiz nokta sekiz litre: dört yüz kırk altıya dört bin dört yüz altmış iki lira. Ateca benzin, yedi nokta sekiz litre: beş yüz otuz dörde beş bin üç yüz kırk üç lira.",
+      "reading_text": "**Duster LPG** / **8,8 litre**: **446'ya 4.462 lira**. // **Ateca** benzin / **7,8 litre**: **534'e 5.343 lira**."
+    },
+    {
+      "id": "dc_reality",
+      "sceneCode": "S04",
+      "act": "mechanism",
+      "label": "MÜHENDİSLİK GERÇEĞİ // EV VS DC ŞARJ",
+      "display_text": "Kritik gerçek: Togg evde en ucuzu. Ama DC şarjla 1.000 km 2.846 TL'ye çıkar; Hibrit ve LPG'ye yaklaşır!",
+      "tts_text": "Kritik gerçek: Togg evde en ucuzu. Ama DC şarjla bin kilometre iki bin sekiz yüz kırk altı liraya çıkar... Hibrit ve LPG'ye yaklaşır!",
+      "reading_text": "Kritik gerçek: / **Togg** evde en ucuzu. // Ama **DC şarjla** **1.000 kilometre** **2.846 liraya** çıkar; / **Hibrit** ve **LPG'ye** yaklaşır!"
+    },
+    {
+      "id": "tradeoff",
+      "sceneCode": "S05",
+      "act": "tradeoff",
+      "label": "TOPLAM MALİYET // BAKIM VE FİYAT",
+      "display_text": "Üstelik bakım ve ilk alış fiyatını da hesaba katınca sonuçlar bambaşka bir tablo çıkartıyor.",
+      "tts_text": "Üstelik bakım ve ilk alış fiyatını da hesaba katınca sonuçlar bambaşka bir tablo çıkartıyor.",
+      "reading_text": "Üstelik **bakım** ve **ilk alış fiyatını** da hesaba katınca / sonuçlar **bambaşka bir tablo** çıkartıyor."
+    }
+  ],
+  "closing_hook": {
+    "sceneCode": "S06",
+    "display_text": "Sen olsan hangisinin anahtarını alırdın?",
+    "tts_text": "Sen olsan hangisinin anahtarını alırdın?",
+    "reading_text": "Sen olsan **hangisinin anahtarını** alırdın?"
+  },
+  "publish_meta": {
+    "titles": [
+      "1.000 KM'de Hangisi Cebini Korur? Togg vs Corolla Cross vs Duster vs Ateca",
+      "Elektrikli Togg Hızlı Şarjda Gerçekten Ucuz mu? 4 C-SUV Yakıt Maliyeti",
+      "Kasım 2026 Güncel Fiyatlarla 4 C-SUV Yakıt Savaşı: Ev Şarjı vs DC vs Hibrit vs LPG"
+    ],
+    "description": "Kasım 2026 Türkiye güncel enerji ve akaryakıt fiyatlarıyla (Benzin: 68,50 TL/L, Otogaz/LPG: 50,70 TL/L, Trugo DC Şarj: 14,98 TL/kWh, Konut Elektrik Yüksek Kademe: 4,86 TL/kWh) 4 popüler C-SUV modelinin gerçekçi karma tüketim üzerinden 100 km ve 1.000 km yakıt maliyetlerini kıyasladık:\n\n1. Togg T10X (19 kWh/100 km):\n- Evden Şarj: 92 TL / 100 km | 923 TL / 1.000 km\n- Trugo DC Hızlı Şarj: 285 TL / 100 km | 2.846 TL / 1.000 km\n2. Toyota Corolla Cross Hybrid (5,2 L/100 km benzin): 356 TL / 100 km | 3.562 TL / 1.000 km\n3. Dacia / Renault Duster ECO-G (8,8 L/100 km LPG): 446 TL / 100 km | 4.462 TL / 1.000 km\n4. Seat Ateca 1.5 TSI (7,8 L/100 km benzin): 534 TL / 100 km | 5.343 TL / 1.000 km\n\nBakım ve ilk alış fiyatını da katarsak sen olsan hangisinin anahtarını alırdın? Yorumlarda buluşalım!",
+    "pinned_comment": "Kasım 2026 güncel birim fiyatlarıyla (Benzin 68,50 TL, LPG 50,70 TL, Trugo DC 14,98 TL, Konut 4,86 TL) sen olsan hangisinin anahtarını alırdın?",
+    "hashtags": [
+      "#ToggT10X",
+      "#CorollaCross",
+      "#DusterLPG",
+      "#SeatAteca",
+      "#YakıtMaliyeti",
+      "#OtomobilKıyaslama",
+      "#Shorts"
+    ]
+  }
+}

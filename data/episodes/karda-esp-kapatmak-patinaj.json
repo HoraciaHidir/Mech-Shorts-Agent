@@ -1,0 +1,105 @@
+{
+  "slug": "karda-esp-kapatmak-patinaj",
+  "title": "Karda Saplanınca ESP'yi Kapatmazsan Ne Olur?",
+  "youtube_title": "Karda Saplanınca ESP'yi Kapatmazsan Ne Olur! Tork Kesme Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "EspTractionScene",
+  "thumbnail": {
+    "frame": 420,
+    "headline": "KARDA ESP NEDEN KAPATILIR?",
+    "badge": "%80 TORK KESİMİ • PATİNAJ GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Elektronik Çekiş Kontrolü (ESP) ve Gaz Kelebeği Tork Sınırlaması",
+    "torque_cut_pct": 80,
+    "auto_rearm_kmh": 20,
+    "warning": "Kuru Zeminde Kapalı Gezme"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // ARAÇ NEDEN YÜRÜMÜYOR?",
+      "callout": "TEKER NEDEN DÖNMÜYOR?",
+      "callout_tone": "cyan",
+      "stat_badge": "KAR VE ÇAMUR",
+      "sfx": "lock",
+      "display_text": "Karda saplandığında çekiş kontrol ışığı yanıp sönerken araç neden yerinden hiç kıpırdamıyor?",
+      "cues": [
+        {
+          "phrase": "kıpırdamıyor?",
+          "cue": "esp_stuck_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "wheel_brake_cut",
+      "phase": "mechanism",
+      "hud_label": "02 // %80 TORK KESİLİR",
+      "callout": "%80 GÜÇ KESİLİR!",
+      "callout_tone": "danger",
+      "stat_badge": "GAZ KELEBEĞİ KAPANIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Sistem bir tekerin boşa döndüğünü gördüğü an frene basar... ve motor gücünü yüzde seksen keser!",
+      "cues": [
+        {
+          "phrase": "seksen",
+          "cue": "esp_cuts_torque_80",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "momentum_needed",
+      "phase": "mechanism",
+      "hud_label": "03 // KARI KAZIMAK İÇİN KAPAT",
+      "callout": "ESP OFF = TAM TORK!",
+      "callout_tone": "green",
+      "stat_badge": "ZEMİNE KAZIYARAK TUTUNUR",
+      "sfx": "whoosh_mech",
+      "display_text": "Bu yüzden tekerlek karı kazıyamaz — düğmeye basıp sistemi kapatırsan motor torku tam gelir!",
+      "cues": [
+        {
+          "phrase": "gelir!",
+          "cue": "esp_off_full_torque",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // KURTULUNCA GERİ AÇ",
+      "callout": "YOLA ÇIKINCA GERİ AÇ!",
+      "callout_tone": "amber",
+      "stat_badge": "KURU ZEMİNDE KAPATMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Kar ve çamurda kurtulana kadar kapat, yola çıkınca geri aç! Kuru zeminde asla kapalı gezme!",
+      "cues": [
+        {
+          "phrase": "gezme!",
+          "cue": "esp_rearm_rule",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Karda Saplanınca ESP'yi Kapatmazsan Ne Olur! Tork Kesme Gerçeği",
+      "Karda Araba Neden Gaz Yemiyor! ESP Düğmesi Ne İşe Yarar",
+      "Patinaj Çekerken Çekiş Kontrol Neden Kapatılır?"
+    ],
+    "description": "Karlı veya çamurlu yolda araç saplandığında gaza bassanız bile araba hareket etmiyorsa nedeni çekiş kontrol (ESP) sistemidir. Tekerlerin patinaj yaptığını algılayan beyin kayan tekere fren uygular ve gaz kelebeğini kısarak motor torkunu %80'e kadar keser. Kurtulmak için karı kazımak adına ESP OFF tuşuna basıp torku serbest bırakın; yola çıktığınızda sistemi mutlaka tekrar açın.",
+    "tags": [
+      "#esp",
+      "#kardasürüş",
+      "#patinaj",
+      "#sürücübilgisi",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

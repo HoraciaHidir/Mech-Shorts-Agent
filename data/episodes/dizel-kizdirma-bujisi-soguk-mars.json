@@ -1,0 +1,112 @@
+{
+  "slug": "dizel-kizdirma-bujisi-soguk-mars",
+  "title": "Dizelde Yay Işığı Sönmeden Marşa Basmak Zararlı Mı?",
+  "youtube_title": "Kışın Dizelde Yay Işığı Sönmeden Marşa Basarsan Ne Olur! 1000°C Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "GlowPlugScene",
+  "thumbnail": {
+    "frame": 930,
+    "headline": "YAY IŞIĞI SÖNMEDEN MARŞA BASMA!",
+    "badge": "3 SANİYEDE 1000°C • DİZEL GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Dizel Kızdırma Bujisi (Glow Plug) ve Sıkıştırma Ateşlemesi",
+    "glow_tip_temp_c": 1000,
+    "preheat_sec": 3,
+    "warning": "Marş Sonrası Yanıp Sönen Yay Işığı"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // SARI YAY IŞIĞI",
+      "callout": "BEKLEMEDEN BASARSAK?",
+      "callout_tone": "cyan",
+      "stat_badge": "KIŞ SABAHI MARŞ",
+      "sfx": "lock",
+      "display_text": "Kış sabahı göstergedeki sarı yay ışığı sönmeden marşa basmak dizel motoru bozar mı?",
+      "cues": [
+        {
+          "phrase": "mı?",
+          "cue": "glow_hook_cold",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "compression_ignition",
+      "phase": "mechanism",
+      "hud_label": "02 // BUJİ YOK, SIKIŞTIRMA VAR",
+      "callout": "KIVILCIM BUJİSİ YOK!",
+      "callout_tone": "amber",
+      "stat_badge": "BASINÇLA TUTUŞMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Dizel motorda ateşleme bujisi yoktur... mazot yalnızca sıkıştırma ısısıyla tutuşur!",
+      "cues": [
+        {
+          "phrase": "tutuşur!",
+          "cue": "compression_only_diesel",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "glow_1000c",
+      "phase": "mechanism",
+      "hud_label": "03 // 3 SANİYEDE 1000°C",
+      "callout": "3 SANİYEDE 1000°C!",
+      "callout_tone": "danger",
+      "stat_badge": "YANMA ODASI ÖN ISITMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Soğuk metal bu ısıyı emer! Kızdırma bujisi üç saniyede yanma odasını 1000 dereceye çıkarır!",
+      "cues": [
+        {
+          "phrase": "1000",
+          "cue": "glow_tip_1000c",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // 3 SANİYE BEKLE",
+      "callout": "3 SANİYE BEKLE!",
+      "callout_tone": "green",
+      "stat_badge": "VURUNTUSUZ ÇALIŞMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Işık sönene kadar üç saniye bekle, motor vuruntusuz çalışır! Işık marştan sonra yanıp sönüyorsa servise git!",
+      "cues": [
+        {
+          "phrase": "çalışır!",
+          "cue": "smooth_diesel_start",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "git!",
+          "cue": "blinking_coil_fault",
+          "sfx": "lock",
+          "callout": "YANIP SÖNÜYORSA SERVİS!",
+          "callout_tone": "danger"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Kışın Dizelde Yay Işığı Sönmeden Marşa Basarsan Ne Olur! 1000°C Gerçeği",
+      "Dizel Göstergedeki Yay Işığı Ne İşe Yarar? 3 Saniye Kuralı!",
+      "Soğuk Sabah Dizel Araç Neden Tekler ve Beyaz Duman Atar?"
+    ],
+    "description": "Dizel motorlarda benzinli araçlardaki gibi kıvılcım çıkaran buji yoktur; mazot yalnızca pistonun havayı sıkıştırmasıyla oluşan yüksek ısıyla tutuşur. Soğuk kış sabahlarında donmuş metal silindirler sıkıştırma ısısını hızla emer. Kızdırma bujileri yanma odasının ucunu yaklaşık 3 saniye içinde 1000°C sıcaklığa çıkararak mazotun vuruntusuz yanmasını sağlar. Işık sönmeden marşa basmak akü ve marş motorunu zorlar, çiğ yakıt atar. Motor çalıştıktan sonra yay lambası yanıp sönüyorsa kızdırma bujisi veya motor arızası için servise gidin.",
+    "tags": [
+      "#dizel",
+      "#kızdırmabujisi",
+      "#kışbakımı",
+      "#marş",
+      "#arababakımı",
+      "#otomobil",
+      "#shorts"
+    ]
+  }
+}

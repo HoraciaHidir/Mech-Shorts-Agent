@@ -1,0 +1,65 @@
+{
+  "slug": "wankel-epitrokoid-geometrisi",
+  "title": "Wankel (Rotary) Motorunun Epitrokoid Geometrisi",
+  "code": "MECH-003 // WANKEL 13B",
+  "subtitle": "EPİTROKOİD GÖVDE VE 3:1 ROTOR KİNEMATİĞİ",
+  "scenes": [
+    {
+      "id": "hook",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Tek bir pistonu olmayan Wankel motoru, nasıl tek bir turda üç ayrı güç darbesi üretir?",
+      "tts_text": "Tek bir pistonu olmayan Vankel motoru, nasıl tek bir turda üç ayrı güç darbesi üretir?"
+    },
+    {
+      "id": "epitrochoid_geometry",
+      "act": "mechanism",
+      "label": "EPİTROKOİD",
+      "display_text": "Sırrı fıstık biçimli epitrokoid gövde ve üçgen rotordadır. Üç köşe contası her açıda gövde duvarına 0 mm boşlukla sürtünür.",
+      "tts_text": "Sırrı fıstık biçimli epitrokoid gövde ve üçgen rotordadır. Üç köşe contası her açıda gövde duvarına sıfır milimetre boşlukla sürtünür."
+    },
+    {
+      "id": "eccentric_gear_ratio",
+      "act": "mechanism",
+      "label": "3:1 DİŞLİ",
+      "display_text": "Rotor içindeki dişli sabit merkez dişli etrafında 3:1 oranıyla döner. Rotor 1 tur atarken eksantrik mil 3 tam tur atar.",
+      "tts_text": "Rotor içindeki dişli sabit merkez dişli etrafında üçe bir oranıyla döner. Rotor bir tur atarken eksantrik mil üç tam tur atar."
+    },
+    {
+      "id": "three_simultaneous_strokes",
+      "act": "mechanism",
+      "label": "ÜÇ ZAMAN",
+      "display_text": "Bu sayede üç yanma odası aynı anda emme, sıkıştırma, yanma ve egzoz işler; motor 9.000 RPM'de titreşimsiz döner.",
+      "tts_text": "Bu sayede üç yanma odası aynı anda emme, sıkıştırma, yanma ve egzoz işler; motor dokuz bin devirde titreşimsiz döner."
+    },
+    {
+      "id": "tradeoff",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden her araçta yok? İnce uzun yanma odası yakıtı verimsiz yakar, üç köşe conta ise yüksek sürtünmeyle hızlı aşınır.",
+      "tts_text": "Peki neden her araçta yok? İnce uzun yanma odası yakıtı verimsiz yakar, üç köşe conta ise yüksek sürtünmeyle hızlı aşınır."
+    }
+  ],
+  "closing_hook": {
+    "display_text": "9.000 devir keyfi mi, uzun ömür mü?",
+    "tts_text": "Dokuz bin devir keyfi mi ... uzun ömür mü?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Pistonsuz Motorun Matematiksel Sırrı: Wankel Epitrokoid Geometrisi",
+      "Tek Turda 3 Patlama! Wankel Rotary Motoru Nasıl Çalışır?",
+      "0 mm Boşlukla Dönen Üçgen Rotor: Wankel Neden Her Arabada Yok?"
+    ],
+    "description": "Klasik pistonların ileri-geri ivmelenmesi olmadan çalışan Wankel (Rotary) motoru, fıstık biçimli epitrokoid gövde içinde 3:1 dişli oranıyla gezegen hareketi yapan Reuleaux üçgeni rotor sayesinde aynı anda 3 yanma odasını çalıştırır. Peki geniş yüzey/hacim oranı ve köşe conta (apex seal) aşınması yüzünden neden seri üretim otomobillerde nadir görülür?",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#Wankel",
+      "#RotaryMotor",
+      "#Epitrokoid",
+      "#Kinematik",
+      "#OtomotivMühendisliği",
+      "#Shorts"
+    ],
+    "pinned_comment": "Yağ yakma ve köşe conta aşınmasını göze alıp 9.000 devir çeviren Wankel mi, yoksa klasik pistonlu motor mu? Hangisi sizin garajlık?"
+  }
+}

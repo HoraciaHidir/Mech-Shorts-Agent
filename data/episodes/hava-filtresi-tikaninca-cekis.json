@@ -1,0 +1,104 @@
+{
+  "slug": "hava-filtresi-tikaninca-cekis",
+  "title": "Kirli Hava Filtresi Motoru Nasıl Boğar?",
+  "youtube_title": "Kirli Hava Filtresi Motoru Nasıl Boğar! 10.000 Litre Hava Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "AirFilterFlowScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "KİRLİ FİLTRE TURBOYU YORAR!",
+    "badge": "10.000 LİTRE HAVA/LİTRE • EMİŞ GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Hava Filtresi Basınç Düşüşü ve Turbo Kompresör Vakum Yükü",
+    "air_per_liter_fuel": 10000,
+    "warning": "Siyah Duman ve Yüksek Yakıt Tüketimi"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // HAVA FİLTRESİ ÖNEMSİZ Mİ?",
+      "callout": "MOTOR NEFESSİZ KALIR!",
+      "callout_tone": "cyan",
+      "stat_badge": "HAVA EMİŞ DİRENCİ",
+      "sfx": "lock",
+      "display_text": "Bakımda hava filtresini sadece hava tutup geri takmak motora gerçekten zarar verir mi?",
+      "cues": [
+        {
+          "phrase": "verir mi?",
+          "cue": "filter_hook_blow",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "air_ratio_10k",
+      "phase": "mechanism",
+      "hud_label": "02 // 10.000 LİTRE HAVA GEREKİR",
+      "callout": "10.000 LİTRE HAVA!",
+      "callout_tone": "amber",
+      "stat_badge": "1 LİTRE YAKIT İÇİN",
+      "sfx": "whoosh_mech",
+      "display_text": "Motor sadece bir litre yakıtı yakabilmek için on bin litre temiz hava emmek zorundadır!",
+      "cues": [
+        {
+          "phrase": "zorundadır!",
+          "cue": "air_10000_liters",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "vacuum_choke",
+      "phase": "mechanism",
+      "hud_label": "03 // BASINÇLA GÖZENEK YIRTILIR",
+      "callout": "TOZ TURBOYA GİDER!",
+      "callout_tone": "danger",
+      "stat_badge": "KOMPRESÖR AŞINIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Tıkalı filtreyi kompresörle üfleyince kağıt yırtılır — ince toz doğrudan silindire ve turbo kanadına kaçar!",
+      "cues": [
+        {
+          "phrase": "kaçar!",
+          "cue": "torn_filter_dust",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // HAVA TUTMA, YENİ TAK",
+      "callout": "HAVA TUTMA, YENİSİNİ TAK!",
+      "callout_tone": "green",
+      "stat_badge": "EN UCUZ MOTOR SİGORTASI",
+      "sfx": "whoosh_mech",
+      "display_text": "Kirli filtreye asla basınçlı hava tutturma, her bakımda yenisiyle değiştir! Tozlu yolda erken yenile!",
+      "cues": [
+        {
+          "phrase": "yenile!",
+          "cue": "filter_replace_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Kirli Hava Filtresi Motoru Nasıl Boğar! 10.000 Litre Hava Gerçeği",
+      "Hava Filtresine Kompresörle Hava Tutmanın Büyük Tehlikesi!",
+      "Ucuz Hava Filtresi ve Tozun Turboya Zararı"
+    ],
+    "description": "Motorunuzda yalnızca 1 litre yakıtın tam verimle yanabilmesi için yaklaşık 10.000 litre hava çekilmesi gerekir. Gözenekleri dolmuş bir hava filtresi motoru nefessiz bırakıp yakıt tüketimini artırır; filtreyi değiştirmek yerine tabancayla yüksek basınçlı hava tutmak ise mikroskobik kağıt liflerini yırtarak ince tozun doğrudan turbo pervanesine ve silindirlere girmesine neden olur. Her bakımda mutlaka yenisiyle değiştirin.",
+    "tags": [
+      "#havafiltresi",
+      "#motorbakımı",
+      "#turbo",
+      "#bakım",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

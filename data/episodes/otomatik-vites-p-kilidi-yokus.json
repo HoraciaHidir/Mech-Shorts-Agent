@@ -1,0 +1,119 @@
+{
+  "slug": "otomatik-vites-p-kilidi-yokus",
+  "title": "Yokuşta Direkt P'ye Almak Şanzımanı Kırar Mı?",
+  "youtube_title": "Yokuşta Direkt P'ye Almak Şanzımanı Kırar Mı! Park Pimi Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "ParkPawlScene",
+  "thumbnail": {
+    "frame": 820,
+    "headline": "YOKUŞTA KÜT SESİ PİMİ EĞİYOR!",
+    "badge": "PARMAK KALINLIĞINDA ÇELİK • PARK PİMİ"
+  },
+  "specs": {
+    "mechanism": "Otomatik Şanzıman Çıkış Dişlisi ve Çelik Park Pimi",
+    "pawl_width_mm": 12,
+    "vehicle_slope_load_kg": 1500,
+    "warning": "P'den R/D'ye Geçerken Sert Vuruntu ve Sıkışma"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // YOKUŞTA GELEN KÜT SESİ",
+      "callout": "O KÜT SESİ NE?",
+      "callout_tone": "cyan",
+      "stat_badge": "YOKUŞTA P HATASI",
+      "sfx": "lock",
+      "display_text": "Yokuşta el frenini çekmeden direkt Park konumuna alınca gelen o küt sesi ne?",
+      "cues": [
+        {
+          "phrase": "ne?",
+          "cue": "pawl_hook_clunk",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "pin_load",
+      "phase": "mechanism",
+      "hud_label": "02 // TEK ÇELİK PİM",
+      "callout": "TÜM YÜK TEK PİMDE!",
+      "callout_tone": "amber",
+      "stat_badge": "PARMAK KALINLIĞINDA",
+      "sfx": "whoosh_mech",
+      "display_text": "Şanzımandaki tek parmak kalınlığında çelik pim... aracın tüm tonaj yükünü sırtlar!",
+      "cues": [
+        {
+          "phrase": "pim...",
+          "cue": "pawl_engages_gear",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "sırtlar!",
+          "cue": "tonnage_on_pawl"
+        }
+      ]
+    },
+    {
+      "id": "snap_risk",
+      "phase": "mechanism",
+      "hud_label": "03 // SIKIŞMA VE KIRILMA",
+      "callout": "TIRNAK EĞİLİR!",
+      "callout_tone": "danger",
+      "stat_badge": "VİTES KİLİTLENİR",
+      "sfx": "whoosh_mech",
+      "display_text": "Vitesi açmaya çalışırken dişli kilitlenir — metal tırnak zamanla eğilir veya kırılır!",
+      "cues": [
+        {
+          "phrase": "kilitlenir",
+          "cue": "pawl_jammed_tooth",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "kırılır!",
+          "cue": "pawl_fracture_warn",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // ÖNCE EL FRENİ",
+      "callout": "ÖNCE EL FRENİ ÇEK!",
+      "callout_tone": "green",
+      "stat_badge": "YÜKÜ FRENE VER",
+      "sfx": "whoosh_mech",
+      "display_text": "Yokuşta önce frene basıp el frenini çek, yük otursun... sonra Parka al! Vites kolu sıkışıyorsa baktır!",
+      "cues": [
+        {
+          "phrase": "al!",
+          "cue": "unloaded_park_safe",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "baktır!",
+          "cue": "shifter_bind_service",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Yokuşta Direkt P'ye Almak Şanzımanı Kırar Mı! Park Pimi Gerçeği",
+      "Otomatik Vitesten Çıkarken Gelen Küt Sesi! 12 mm Çelik Pim Gerçeği",
+      "Yokuşta Otomatik Araç Nasıl Park Edilir? Doğru Sıralama"
+    ],
+    "description": "Otomatik şanzımanlı bir aracı yokuşta el frenini çekmeden doğrudan P (Park) konumuna alıp ayak frenini bıraktığınızda, yaklaşık 1.5 tonluk aracın bütün ağırlığı şanzıman içindeki parmak kalınlığında tek bir çelik kilitleme pimine biner. Sonradan vitesi P'den çıkarırken duyduğunuz sert küt sesi, yük altındaki dişlinin pimden kurtulma vuruntusudur. Yokuşta önce N konumunda el frenini çekip ayak frenini bırakın, aracın yükü el frenine oturduktan sonra P'ye alın.",
+    "tags": [
+      "#otomatikvites",
+      "#parkpimi",
+      "#elfreni",
+      "#şanzıman",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

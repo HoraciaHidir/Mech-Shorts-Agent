@@ -1,0 +1,96 @@
+{
+  "slug": "planet-disli-sistemi",
+  "title": "Tek Dişli Seti Nasıl Hem Hızlanır Hem Geri Gider?",
+  "youtube_title": "Tek Dişli Seti Nasıl Hem Hızlanır Hem Geri Gider! Planet Dişli Fiziği",
+  "category": "Robotik ve Dişli Mekanizmaları",
+  "scene_component": "PlanetaryScene",
+  "thumbnail": {
+    "frame": 1500,
+    "headline": "TEK SETLE 3.33x TORK VE GERİ VİTES!",
+    "badge": "WILLIS PLANET SİSTEMİ"
+  },
+  "specs": {
+    "mechanism": "Gezegensel (Epicyclic) Dişli Sistemi",
+    "z_sun": 18,
+    "z_planet": 12,
+    "z_ring": 42,
+    "forward_ratio": "3.33:1",
+    "reverse_ratio": "-2.33:1",
+    "pin_tolerance_mm": 0.01
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // MEKANİK PARADOKS",
+      "sfx": "sub_impact",
+      "display_text": "Tek dişli seti parça değiştirmeden nasıl geri vitese geçer?",
+      "cues": [
+        { "phrase": "geri", "cue": "hook_reverse_tease" }
+      ]
+    },
+    {
+      "id": "anatomy_willis",
+      "phase": "mechanism",
+      "hud_label": "02 // GEZEGENSEL ANATOMİ",
+      "sfx": "mech_click",
+      "display_text": "Planet sisteminde merkezde güneş, etrafında üç uydu ve dışta halka vardır; tüm hareket Willis denklemiyle kilitlidir.",
+      "cues": [
+        { "phrase": "güneş,", "cue": "highlight_sun" },
+        { "phrase": "üç uydu", "cue": "highlight_planets" },
+        { "phrase": "halka", "cue": "highlight_ring" }
+      ]
+    },
+    {
+      "id": "forward_reduction",
+      "phase": "mechanism",
+      "hud_label": "03 // HALKA KİLİTLİ: 3.33:1 TORK",
+      "sfx": "mech_click",
+      "display_text": "Halkayı frenle kilitlediğinde güneş uyduları içeride yuvarlar; taşıyıcı kafes aynı yönde 3.33:1 oranla torku katlar.",
+      "cues": [
+        { "phrase": "frenle", "cue": "clamp_ring_brake", "sfx": "mech_click" },
+        { "phrase": "3.33:1", "cue": "ratio_333" }
+      ]
+    },
+    {
+      "id": "reverse_mode",
+      "phase": "mechanism",
+      "hud_label": "04 // KAFES KİLİTLİ: GERİ VİTES",
+      "sfx": "mech_click",
+      "display_text": "Bu kez uydu kafesini kilitlersen uydular sabit eksende döner ve dış halkayı -2.33:1 oranla ters yöne çevirir!",
+      "cues": [
+        { "phrase": "kafesini", "cue": "clamp_carrier_brake", "sfx": "mech_click" },
+        { "phrase": "ters", "cue": "reverse_spin" }
+      ]
+    },
+    {
+      "id": "tradeoff_limits",
+      "phase": "tradeoff",
+      "hud_label": "05 // MÜHENDİSLİK BEDELİ",
+      "sfx": "mech_click",
+      "display_text": "Peki neden maliyetli? Parçaları tutan hidrolik kavramalar gerekir ve üç uydu pimi ±0.01 mm eksen hassasiyeti ister.",
+      "cues": [
+        { "phrase": "hidrolik", "cue": "clutch_overhead" },
+        { "phrase": "±0.01", "cue": "pin_tolerance" }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Tek Dişli Setinden Hem 3.33:1 Tork Hem Geri Vites! Planet Dişli Fiziği ⚙️",
+      "Dişli Değiştirmeden Yön Nasıl Tersine Döner? Willis Denklemi İle Anlatım",
+      "Otomatik Şanzımanların Kalbi: Gezegensel Dişli Sistemi Nasıl Çalışır?"
+    ],
+    "description": "Bir planet (gezegensel) dişli setinde güneş (18 diş), üç uydu (12 diş) ve iç dişli halka (42 diş) aynı anda birbirine kilitli çalışır. Dış halka kilitlendiğinde taşıyıcı kafes 3.33:1 tork artışıyla ileri döner; taşıyıcı kafes kilitlendiğinde ise dış halka -2.33:1 oranla tam ters yöne, yani geri vitese geçer!\n\nBu V3 kinematik simülasyonunda sıfır boşluklu iç/dış involüt diş kavramasını, Willis hız denklemini ve ±0.01 mm pim eksen toleransı bedelini inceliyoruz.",
+    "tags": [
+      "#makinemühendisliği",
+      "#planetdişli",
+      "#otomatikşanzıman",
+      "#kinematik",
+      "#dişlimekanizmaları",
+      "#mekanik",
+      "#mühendislik",
+      "#shorts"
+    ]
+  }
+}

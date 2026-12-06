@@ -1,0 +1,93 @@
+{
+  "slug": "desmodromik-supap-sistemi",
+  "title": "Yay Olmadan Supaplar Nasıl Kapanır?",
+  "youtube_title": "16.000 RPM'de Yaylar Neden Çöker! Desmodromik Supap Sistemi",
+  "category": "Motor Kinematikleri",
+  "scene_component": "DesmodromicScene",
+  "thumbnail": {
+    "frame": 1420,
+    "headline": "YAY YOK! 16.000 RPM'DE SIFIR ÇARPIŞMA",
+    "badge": "DESMODROMİK ÇİFT KAM"
+  },
+  "specs": {
+    "mechanism": "Desmodromik Çift Kam + Çift Külbütör",
+    "max_rpm": 16000,
+    "spring_float_rpm": 12000,
+    "shim_tolerance_mm": 0.02
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // YÜKSEK DEVİR PARADOKSU",
+      "sfx": "sub_impact",
+      "display_text": "Yaylar 16.000 RPM'de supabı neden kapatamaz?",
+      "cues": [
+        { "phrase": "16.000", "cue": "high_rpm_hook" }
+      ]
+    },
+    {
+      "id": "spring_float_crash",
+      "phase": "mechanism",
+      "hud_label": "02 // SUPAP YÜZMESİ VE ÇARPIŞMA",
+      "sfx": "mech_click",
+      "display_text": "Standart yaylar 12.000 RPM sonrası atalete yenilir; supap havada kalır ve Üst Ölü Noktaya çıkan pistona çarpar.",
+      "cues": [
+        { "phrase": "12.000", "cue": "spring_limit" },
+        { "phrase": "havada", "cue": "valve_float" },
+        { "phrase": "pistona çarpar.", "cue": "piston_impact", "sfx": "metal_clash" }
+      ]
+    },
+    {
+      "id": "desmo_opening_closing",
+      "phase": "mechanism",
+      "hud_label": "03 // AÇMA VE KAPAMA KAMLARI",
+      "sfx": "mech_click",
+      "display_text": "Desmodromik sistem yayı tamamen söker; açma kamı supabı iterken, ikinci bir kapama kamı külbütörle supabı mekanik olarak çeker.",
+      "cues": [
+        { "phrase": "açma kamı", "cue": "open_cam_focus" },
+        { "phrase": "kapama kamı", "cue": "close_cam_focus" }
+      ]
+    },
+    {
+      "id": "full_sync_high_rpm",
+      "phase": "mechanism",
+      "hud_label": "04 // TAM SENKRONİZASYON",
+      "sfx": "mech_click",
+      "display_text": "Tam senkronizasyonda iki kam ve iki külbütör sıfır boşlukla kilitli çalışır; 16.000 RPM'de bile supap çarpması yaşanmaz.",
+      "cues": [
+        { "phrase": "sıfır", "cue": "zero_gap_lock" },
+        { "phrase": "16.000", "cue": "full_sync_16k" }
+      ]
+    },
+    {
+      "id": "tradeoff_precision",
+      "phase": "tradeoff",
+      "hud_label": "05 // MÜHENDİSLİK BEDELİ",
+      "sfx": "mech_click",
+      "display_text": "Peki neden her motorda yok? Çift kam ve iki külbütör yerine tek yay çok ucuzdur; ayrıca Desmodromik sistem ±0.02 mm şim ayarı ister.",
+      "cues": [
+        { "phrase": "tek yay", "cue": "part_count_compare" },
+        { "phrase": "±0.02", "cue": "shim_tolerance" }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "16.000 RPM'de Yaylar Neden Çöker? Desmodromik Supap Sistemi ⚙️",
+      "Yay Yok, Çarpışma Yok: Supabı İki Kamla Çeken Mekanik Mühendislik!",
+      "Standart Yay vs Desmodromik: Yüksek Devirde Piston-Supap Çarpışması Nasıl Önlenir?"
+    ],
+    "description": "Standart supap yayları 12.000 RPM üzerinde atalet yüzünden supap yüzmesine (valve float) girer ve supap Üst Ölü Noktaya çıkan pistona çarpar. Desmodromik sistemde ise açma ve kapama kamları birbirine kilitli çift külbütör ile supabı sıfır boşlukla hem açar hem kapatır.\n\nBu V3 kinematik simülasyonunda açma/kapama kam profillerinin tam faz eşleşmesini, ÜÖN piston çarpışma mekaniğini ve ±0.02 mm şim ayarı mühendislik bedelini inceliyoruz.",
+    "tags": [
+      "#makinemühendisliği",
+      "#desmodromik",
+      "#motorkinematikleri",
+      "#supapsistemi",
+      "#ducati",
+      "#mekanik",
+      "#mühendislik",
+      "#shorts"
+    ]
+  }
+}

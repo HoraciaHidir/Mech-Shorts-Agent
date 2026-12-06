@@ -1,0 +1,65 @@
+{
+  "slug": "miller-cevrimi",
+  "title": "Miller Çevrimi (Geç Kapanan Emme Supabı)",
+  "code": "MECH-004 // MILLER CYCLE",
+  "subtitle": "GEÇ KAPANAN EMME SUPABI VE ASİMETRİK GENLEŞME",
+  "scenes": [
+    {
+      "id": "hook",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Bir motor emme havasını neden geri iter? Ve bundan nasıl daha fazla güç çıkarır?",
+      "tts_text": "Bir motor emme havasını neden geri iter? ... Ve bundan nasıl daha fazla güç çıkarır?"
+    },
+    {
+      "id": "otto_vs_late_closing",
+      "act": "mechanism",
+      "label": "GEÇ KAPANMA",
+      "display_text": "Otto motorunda emme supabı dipte kapanır. Miller çevriminde ise piston yükselirken supap 60 derece daha açık kalır.",
+      "tts_text": "Otto motorunda emme supabı dipte kapanır. Miller çevriminde ise piston yükselirken supap ... altmış derece daha açık kalır."
+    },
+    {
+      "id": "asymmetric_expansion_ratio",
+      "act": "mechanism",
+      "label": "ASİMETRİK ORAN",
+      "display_text": "Sıkıştırma oranı 9:1'e düşer. Ama yanma sonrası genleşme tam 13:1 kalır. Daha fazla ısı işe dönüşür.",
+      "tts_text": "Sıkıştırma oranı dokuza bire düşer. Ama yanma sonrası genleşme ... tam on üçe bir kalır. Daha fazla ısı işe dönüşür."
+    },
+    {
+      "id": "supercharger_boost",
+      "act": "mechanism",
+      "label": "AŞIRI BESLEME",
+      "display_text": "Eksilen havayı turbo veya kompresör tamamlar. Düşük sıkıştırmaya rağmen tam tork elde edilir.",
+      "tts_text": "Eksilen havayı turbo veya kompresör tamamlar. Düşük sıkıştırmaya rağmen ... tam tork elde edilir."
+    },
+    {
+      "id": "tradeoff",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden her araçta yok? Zorunlu turbo maliyeti artırır ve emmede hava geri tepmesi yaratır.",
+      "tts_text": "Peki neden her araçta yok? Zorunlu turbo maliyeti artırır ... ve emmede hava geri tepmesi yaratır."
+    }
+  ],
+  "closing_hook": {
+    "display_text": "Termodinamik verim mi, atmosferik sadelik mi?",
+    "tts_text": "Termodinamik verim mi ... atmosferik sadelik mi?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Emme Havasını Geri İtip Verim Artıran Motor: Miller Çevrimi Nedir?",
+      "9:1 Sıkıştır, 13:1 Genleştir! Miller Çevriminin Termodinamik Sırrı",
+      "Otto Çevrimini Yenen 60 Derecelik Supap Gecikmesi: Miller Motoru"
+    ],
+    "description": "Standart Otto çevriminde emme supabı piston Alt Ölü Noktaya (AÖN) ulaştığında kapanır. Miller çevriminde ise emme supabı sıkıştırma stroğunun ilk 60 derecesi boyunca açık bırakılır. Böylece sıkıştırma oranı (9:1) düşürülüp vuruntu azaltılırken yanma sonrası tam genleşme oranı (13:1) korunur. Kayıp dolgu ise turbo veya kompresörle telafi edilir.",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#MillerÇevrimi",
+      "#Termodinamik",
+      "#MotorMekanizması",
+      "#OtomotivMühendisliği",
+      "#OttoÇevrimi",
+      "#Shorts"
+    ],
+    "pinned_comment": "Emme havasının bir kısmını geri itip genleşmeden verim çalan turbo destekli Miller motoru mu, yoksa karmaşasız klasik Otto çevrimi mi?"
+  }
+}

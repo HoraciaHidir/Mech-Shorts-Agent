@@ -1,0 +1,104 @@
+{
+  "slug": "soguk-motor-rolanti-isitma",
+  "title": "Soğuk Motoru Rölantide Isıtmak İçin Beklemek Zararlı Mı?",
+  "youtube_title": "Soğuk Motoru Rölantide Isıtmak Doğru Mu! Yağ Filmi Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "ColdStartScene",
+  "thumbnail": {
+    "frame": 600,
+    "headline": "MOTORU DAKİKALARCA ISITMAK DOĞRU MU?",
+    "badge": "30 SANİYE YETER • YAĞ FİLMİ GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Soğuk Çalıştırma Zengin Karışımı ve Silindir Yağ Filmi",
+    "oil_circulation_s": 30,
+    "best_warmup": "Düşük devirli yavaş sürüş"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // RÖLANTİDE ISITMAK",
+      "callout": "ISITMAK İŞE YARAR MI?",
+      "callout_tone": "cyan",
+      "stat_badge": "SOĞUK SABAH",
+      "sfx": "lock",
+      "display_text": "Soğuk sabah motoru dakikalarca rölantide ısıtıyorsun... peki işe yarıyor mu? Hayır — üstelik motoru yoruyor!",
+      "cues": [
+        {
+          "phrase": "Hayır",
+          "cue": "warmup_no",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "fuel_wash",
+      "phase": "mechanism",
+      "hud_label": "02 // ZENGİN KARIŞIM",
+      "callout": "BENZİN YAĞI YIKAR!",
+      "callout_tone": "danger",
+      "stat_badge": "ZENGİN KARIŞIM",
+      "sfx": "whoosh_mech",
+      "display_text": "Soğuk motor zengin karışımla çalışır — fazla benzin silindir duvarındaki koruyucu yağ filmini yıkar!",
+      "cues": [
+        {
+          "phrase": "yıkar!",
+          "cue": "film_washed",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "oil_pump",
+      "phase": "mechanism",
+      "hud_label": "03 // YAĞ DOLAŞIMI",
+      "callout": "30 SANİYE YETER!",
+      "callout_tone": "green",
+      "stat_badge": "YAĞ TÜM YATAKLARDA",
+      "sfx": "whoosh_mech",
+      "display_text": "Yağ pompası yağı 30 saniyede tüm yataklara ulaştırır — ama rölantide motor çok yavaş ısınır!",
+      "cues": [
+        {
+          "phrase": "ısınır!",
+          "cue": "idle_slow_heat"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // YAVAŞ SÜR",
+      "callout": "30 SN BEKLE, YAVAŞ SÜR!",
+      "callout_tone": "green",
+      "stat_badge": "EN HIZLI ISINMA",
+      "sfx": "whoosh_mech",
+      "display_text": "30 saniye bekle... sonra düşük devirle yavaş sür! Motoru en hızlı bu ısıtır!",
+      "cues": [
+        {
+          "phrase": "sür!",
+          "cue": "gentle_drive",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Soğuk Motoru Rölantide Isıtmak Doğru Mu! Yağ Filmi Gerçeği",
+      "Motoru Dakikalarca Isıtma! 30 Saniye Bekle, Yavaş Sür",
+      "Soğuk Sabah Rölanti Motoru Yıpratır Mı? Zengin Karışım Gerçeği"
+    ],
+    "description": "Soğuk havada motoru dakikalarca rölantide ısıtmak çoğu zaman gereksizdir. Soğuk motor zengin yakıt karışımıyla çalışır ve fazla benzin silindir duvarındaki koruyucu yağ filmini inceltebilir. Yağ pompası yağı yaklaşık 30 saniye içinde tüm yataklara ulaştırır; rölantide motor yüksüz olduğu için çok yavaş ısınır. En doğrusu 30 saniye beklemek, ardından düşük devirle yavaş sürerek motoru ısıtmaktır.",
+    "tags": [
+      "#motorısıtma",
+      "#rölanti",
+      "#soğukhava",
+      "#arababakımı",
+      "#motoryağı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

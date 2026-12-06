@@ -1,0 +1,126 @@
+{
+  "slug": "abs-fren-pedali-titremesi",
+  "title": "Sert Frende Pedal Neden Titrer? ABS Arızası Mı?",
+  "youtube_title": "Sert Frende Pedal Titriyorsa Fren Mi Bozuldu! ABS Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "AbsBrakeScene",
+  "thumbnail": {
+    "frame": 900,
+    "headline": "FREN PEDALI NEDEN TİTRER?",
+    "badge": "SANİYEDE 15 KEZ BAS-BIRAK • ABS GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "ABS Hidrolik Modülatör ve Teker Hız Sensörü",
+    "abs_cycles_per_sec": 15,
+    "locked_wheel_effect": "Direksiyon Hakimiyeti Kaybı",
+    "warning": "ABS Uyarı Lambası"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // FREN Mİ BOZULDU?",
+      "callout": "FREN Mİ BOZULDU?",
+      "callout_tone": "cyan",
+      "stat_badge": "PEDAL TİTRİYOR",
+      "sfx": "lock",
+      "display_text": "Sert frende pedal ayağının altında tır tır titredi... fren mi bozuldu?",
+      "cues": [
+        {
+          "phrase": "bozuldu?",
+          "cue": "pedal_shake_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "wheel_lock",
+      "phase": "mechanism",
+      "hud_label": "02 // TEKER KİLİTLENİRSE",
+      "callout": "TEKER KİLİTLENİR!",
+      "callout_tone": "danger",
+      "stat_badge": "0 DEVİR = KAYMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Aslında teker kilitlenirse lastik kayar — direksiyonu çevirsen bile araç dönmez!",
+      "cues": [
+        {
+          "phrase": "kilitlenirse",
+          "cue": "wheel_lock_skid",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "dönmez!",
+          "cue": "steer_lost_danger",
+          "callout": "DİREKSİYON ÖLÜR!",
+          "callout_tone": "danger"
+        }
+      ]
+    },
+    {
+      "id": "abs_pulse",
+      "phase": "mechanism",
+      "hud_label": "03 // ABS BAS-BIRAK",
+      "callout": "ABS DEVREDE",
+      "callout_tone": "green",
+      "stat_badge": "TEKER DÖNÜYOR",
+      "sfx": "whoosh_mech",
+      "display_text": "ABS bunu sezer... ve freni saniyede 15 kez bırakıp yeniden sıkar!",
+      "cues": [
+        {
+          "phrase": "saniyede",
+          "cue": "abs_pulse_15hz",
+          "sfx": "lock",
+          "callout": "SANİYEDE 15 KEZ!",
+          "callout_tone": "green"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // PEDALI BIRAKMA",
+      "callout": "PEDALI BIRAKMA!",
+      "callout_tone": "amber",
+      "stat_badge": "SONUNA KADAR BAS",
+      "sfx": "whoosh_mech",
+      "display_text": "Bu titreşim normaldir — pedalı asla bırakma, sonuna kadar bas! Ama ABS lambası yanıyorsa vakit kaybetmeden servise git!",
+      "cues": [
+        {
+          "phrase": "bas!",
+          "cue": "pedal_hold_full",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "lambası",
+          "cue": "abs_lamp_warn",
+          "sfx": "lock",
+          "callout": "LAMBA YANIYORSA SERVİS!",
+          "callout_tone": "danger"
+        },
+        {
+          "phrase": "git!",
+          "cue": "abs_clear_end"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Sert Frende Pedal Titriyorsa Fren Mi Bozuldu! ABS Gerçeği",
+      "Fren Pedalı Tır Tır Titredi! Arıza Değil, Seni Kurtaran Sistem",
+      "ABS Saniyede 15 Kez Fren Yapar! Pedalı Bırakmak Neden Tehlikeli?"
+    ],
+    "description": "Ani ve sert frenlemede pedalın ayağınızın altında titremesi bir arıza değil, ABS'in (Kilitlenme Önleyici Fren Sistemi) çalıştığının işaretidir. Teker kilitlenirse lastik asfaltta kayar ve direksiyonu çevirseniz bile araç dönmez. ABS teker hız sensörleriyle kilitlenmeyi sezer ve hidrolik modülatörle freni saniyede yaklaşık 15 kez bırakıp yeniden sıkar; böylece teker dönmeye devam eder ve direksiyon hakimiyeti korunur. Titreşimi hissettiğinizde pedalı bırakmayın, sonuna kadar basılı tutun. Ancak gösterge panelinde ABS uyarı lambası sürekli yanıyorsa sistem devre dışı olabilir; vakit kaybetmeden servise gidin.",
+    "tags": [
+      "#abs",
+      "#fren",
+      "#frenpedalı",
+      "#sürüşgüvenliği",
+      "#arababakımı",
+      "#otomobil",
+      "#sürücübilgisi",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

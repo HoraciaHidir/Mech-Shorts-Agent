@@ -1,0 +1,116 @@
+{
+  "slug": "depo-ceyrekte-pompa-isinmasi",
+  "title": "Işık Yanana Kadar Benzinle Gitmek Pompayı Bozar Mı?",
+  "youtube_title": "Işık Yanana Kadar Benzinle Gitmek Pompayı Bozar Mı! Soğutma Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "FuelPumpScene",
+  "thumbnail": {
+    "frame": 880,
+    "headline": "ÇEYREK DEPO ALTI NEDEN TEHLİKELİ?",
+    "badge": "YAKITLA SOĞUMA • POMPA GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Depo İçi Dalgıç Yakıt Pompası ve Motor Soğutması",
+    "pump_rpm": 8000,
+    "safe_fuel_floor": "Çeyrek Depo (%25)",
+    "warning": "Pompa Yanması ve Kesinti"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // YAKIT IŞIĞI RİSKİ",
+      "callout": "POMPA MI YANAR?",
+      "callout_tone": "cyan",
+      "stat_badge": "BOŞ DEPO RİSKİ",
+      "sfx": "lock",
+      "display_text": "Yakıt ışığı yanana kadar depo dibiyle gezmek gerçekten yakıt pompasını yakar mı?",
+      "cues": [
+        {
+          "phrase": "yakar mı?",
+          "cue": "fuel_hook_low",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "submerged_cooling",
+      "phase": "mechanism",
+      "hud_label": "02 // YAKITLA SOĞUYOR",
+      "callout": "YAKIT İÇİNDE SOĞUR!",
+      "callout_tone": "green",
+      "stat_badge": "DALGIÇ ELEKTRİK MOTORU",
+      "sfx": "whoosh_mech",
+      "display_text": "Deponun içindeki elektrikli pompa kendi soğutmasını etrafını saran sıvı yakıttan alır!",
+      "cues": [
+        {
+          "phrase": "alır!",
+          "cue": "submerged_cool_ok",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "dry_run_heat",
+      "phase": "mechanism",
+      "hud_label": "03 // HAVA ÇEKERSE ISINIR",
+      "callout": "8.000 DEVİRDE ISINIR!",
+      "callout_tone": "danger",
+      "stat_badge": "SOĞUTMASIZ SÜRTÜNME",
+      "sfx": "whoosh_mech",
+      "display_text": "Yakıt azaldığında pompa havada kalır... dakikada 8.000 devir dönerken sürtünmeyle kavrulur ve tortu çeker!",
+      "cues": [
+        {
+          "phrase": "8.000",
+          "cue": "pump_air_overheat",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "çeker!",
+          "cue": "sediment_suction",
+          "callout": "TORTU + AŞIRI ISI!",
+          "callout_tone": "danger"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // ÇEYREK DEPO KURALI",
+      "callout": "ÇEYREK DEPO SINIRI!",
+      "callout_tone": "amber",
+      "stat_badge": "DİPTE GEZME",
+      "sfx": "whoosh_mech",
+      "display_text": "Bir kere yanması bozmaz ama alışkanlık yapma — depoyu çeyreğin altında bırakma! Tekleme varsa pompayı ölçtür!",
+      "cues": [
+        {
+          "phrase": "bırakma!",
+          "cue": "quarter_tank_rule",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "ölçtür!",
+          "cue": "pump_pressure_check",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Işık Yanana Kadar Benzinle Gitmek Pompayı Bozar Mı! Soğutma Gerçeği",
+      "Depoyu Çeyreğin Altına Düşürmeyin! Yakıt Pompası Nasıl Yanar?",
+      "Yakıt Işığı Yandıktan Sonra Ne Oluyor? Dalgıç Pompa Fiziği"
+    ],
+    "description": "Otomobillerde yakıt pompası deponun içindedir ve dakikada binlerce devir dönerken oluşan ısıyı doğrudan çevresindeki yakıta aktararak soğur. Depo sürekli dibe indiğinde virajlarda ve yokuşlarda pompa yakıtsız kalıp havada döner; soğutma kesilince fırçalar ve sargılar aşırı ısınır, ömrü kısalır. Işık yanınca yakıt almak zarar vermez ama sürekli dipte sürmek pompayı yakabilir. Aracınızda geç çalışma veya gaz yemede tekleme varsa yakıt basıncını ölçtürün.",
+    "tags": [
+      "#yakıtpompası",
+      "#benzin",
+      "#yakıtışığı",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "lpg-supap-erimesi-isisi",
+  "title": "LPG Gerçekten Motor Supaplarını Eritir Mi?",
+  "youtube_title": "LPG Gerçekten Motor Supaplarını Eritir Mi! Kuru Yanma Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "ValveSeatRecessionScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "OTOGAZ SUPAPLARI ERİTİR Mİ?",
+    "badge": "+150°C KURU YANMA • SUPAP GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Sıvı Benzin Soğutması vs Kuru Gaz Yanması ve Supap Yuvası Gömülmesi",
+    "extra_exhaust_temp_c": 150,
+    "high_rpm_switch": "Yüksek Devirde Benzin Takviyesi",
+    "warning": "Soğukta Rölanti Titremesi ve Stop Etme"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // OTOGAZ SUPAP ERİTİR Mİ?",
+      "callout": "SUPAP NEDEN ERİR?",
+      "callout_tone": "cyan",
+      "stat_badge": "OTOGAZ VE MOTOR",
+      "sfx": "lock",
+      "display_text": "Otogaz taktırılan bazı araçlarda neden birkaç yıl sonra supap arızası çıkar?",
+      "cues": [
+        {
+          "phrase": "çıkar?",
+          "cue": "lpg_hook_valve",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "dry_gas",
+      "phase": "mechanism",
+      "hud_label": "02 // SIVI SOĞUTMA YOK",
+      "callout": "KURU YANMA ETKİSİ!",
+      "callout_tone": "amber",
+      "stat_badge": "SOĞUTUCU SIVI EKSİK",
+      "sfx": "whoosh_mech",
+      "display_text": "Benzin silindire sıvı püskürtülür ve supapları serinletir... gaz yakıtta bu sıvı soğutma yoktur!",
+      "cues": [
+        {
+          "phrase": "yoktur!",
+          "cue": "no_liquid_cooling",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "temp_150c",
+      "phase": "mechanism",
+      "hud_label": "03 // +150°C EGZOZ ISISI",
+      "callout": "+150°C FAZLA ISI!",
+      "callout_tone": "danger",
+      "stat_badge": "YUVA İÇERİ GÖMÜLÜR",
+      "sfx": "whoosh_mech",
+      "display_text": "Bu kuru yanma egzoz supaplarını tam 150 derece fazla ısıtır — yumuşak yuvalar içeri gömülür!",
+      "cues": [
+        {
+          "phrase": "150",
+          "cue": "valve_heat_150c",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "gömülür!",
+          "cue": "valve_seat_recession",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // YÜKSEK DEVİRDE BENZİN",
+      "callout": "BENZİN DESTEĞİ AÇTIR!",
+      "callout_tone": "green",
+      "stat_badge": "RÖLANTİ TİTRİYORSA ÖLÇTÜR",
+      "sfx": "whoosh_mech",
+      "display_text": "Yüksek devirde mutlaka benzin desteği açtır ve yol ayarını yaptır! Sabah rölanti titriyorsa kompresyon ölçtür!",
+      "cues": [
+        {
+          "phrase": "ölçtür!",
+          "cue": "compression_test_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "LPG Gerçekten Motor Supaplarını Eritir Mi! Kuru Yanma Gerçeği",
+      "Otogazlı Araçta Supap Ayarı Neden Bozulur? +150°C Fizik Gerçeği",
+      "LPG'li Motorda Sabah Titremesi Neyin İşareti?"
+    ],
+    "description": "Benzin yanma odasına sıvı damlacıklar halinde püskürtülüp buharlaşırken emme ve egzoz supaplarını serinletir. Gaz formundaki otogazda bu sıvı soğutma etkisi yoktur; ayrıca fakir ayarlandığında yanma yavaşlayarak egzoz supaplarının sıcaklığını 150°C'ye kadar artırabilir. Bu durum yumuşak alaşımlı supap yuvalarının içeri gömülmesine yol açar. Doğru yol ayarı yaptırın, yüksek devirlerde benzin takviyesini açık tutun.",
+    "tags": [
+      "#lpg",
+      "#otogaz",
+      "#supap",
+      "#motorbakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "fren-diski-egilmesi-soguk-su",
+  "title": "Yıkamacıda Sıcak Disklere Su Tutmak Zararlı Mı?",
+  "youtube_title": "Yıkamacıda Sıcak Disklere Su Tutarsan Ne Olur! Pedal Titreme Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "BrakeDiscWarpScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "SICAK FRENE SOĞUK SU TUTMA!",
+    "badge": "400°C TERMAL ŞOK • DİSK EĞİLMESİ"
+  },
+  "specs": {
+    "mechanism": "Dökme Demir Diskte Termal Şok ve Eksenel Dalgalanma",
+    "hot_disc_c": 400,
+    "runout_mm": 0.15,
+    "warning": "Fren Anında Direksiyon Titremesi"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // YIKAMADAN SONRA TİTREME",
+      "callout": "DİSK Mİ YAMULDU?",
+      "callout_tone": "cyan",
+      "stat_badge": "SICAK DİSK + SOĞUK SU",
+      "sfx": "lock",
+      "display_text": "Uzun yoldan çıkıp direkt yıkamacıya girersen sıcak fren disklerine su tutmak gerçekten diski yamultur mu?",
+      "cues": [
+        {
+          "phrase": "mu?",
+          "cue": "disc_warp_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "thermal_shock",
+      "phase": "mechanism",
+      "hud_label": "02 // 400°C DEMİRE TERMAL ŞOK",
+      "callout": "400°C ŞOK SOĞUMA!",
+      "callout_tone": "amber",
+      "stat_badge": "DÜZENSİZ BÜZÜŞME",
+      "sfx": "whoosh_mech",
+      "display_text": "Yoldan yeni gelmiş dört yüz derece metal diske soğuk su değdiği an... yüzey dengesiz büzüşür!",
+      "cues": [
+        {
+          "phrase": "büzüşür!",
+          "cue": "thermal_shock_shrink",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "runout_015",
+      "phase": "mechanism",
+      "hud_label": "03 // 0.15 MM DALGALANMA",
+      "callout": "DİSK DALGALANIR!",
+      "callout_tone": "danger",
+      "stat_badge": "FREZE GİBİ PEDALI İTER",
+      "sfx": "whoosh_mech",
+      "display_text": "Diskte sıfır nokta on beş milimetre eğrilik oluşur — her fren yaptığında balata direksiyonu sarsar!",
+      "cues": [
+        {
+          "phrase": "sarsar!",
+          "cue": "disc_runout_shake",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // 10 DAKİKA SOĞUMASINI BEKLE",
+      "callout": "10 DK SOĞUMA BEKLE!",
+      "callout_tone": "green",
+      "stat_badge": "TİTRİYORSA SALGI ÖLÇÜMÜ",
+      "sfx": "whoosh_mech",
+      "display_text": "Sıcak jantlara hemen su sıktırma, on dakika soğumasını bekle! Frende direksiyon titriyorsa disk salgısını ölçtür!",
+      "cues": [
+        {
+          "phrase": "ölçtür!",
+          "cue": "disc_runout_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Yıkamacıda Sıcak Disklere Su Tutarsan Ne Olur! Pedal Titreme Gerçeği",
+      "Frene Basınca Direksiyon Neden Titrer? 400 Derece Termal Şok",
+      "Oto Yıkamaya Girerken Diskler Nasıl Korunur?"
+    ],
+    "description": "Sert sürüş veya yokuş inişi sonrası 350-400°C sıcaklığa çıkan dökme demir fren disklerine yıkamacıda doğrudan tazyikli soğuk su tutulduğunda metalde ani termal şok oluşur. Kaliperin kapattığı bölüm ile açıkta kalan kısım farklı hızda büzüştüğü için diskte milimetrik (0.10-0.15 mm) salgı/eğilme meydana gelir. Bu da frene basınca direksiyon ve pedalın titremesine yol açar. Yıkamadan önce 10 dakika soğumasını bekleyin.",
+    "tags": [
+      "#frendiski",
+      "#otoyıkama",
+      "#direksiyontitremesi",
+      "#fren",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

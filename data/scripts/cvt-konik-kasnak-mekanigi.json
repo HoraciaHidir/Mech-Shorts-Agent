@@ -1,0 +1,65 @@
+{
+  "slug": "cvt-konik-kasnak-mekanigi",
+  "title": "CVT Konik Kasnak ve Çelik Kayış Mekaniği",
+  "code": "MECH-006 // CVT PULLEY",
+  "subtitle": "KONİK KASNAK VE ÇELİK İTME KAYIŞI",
+  "scenes": [
+    {
+      "id": "hook",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Dişli değiştirmeyen bir şanzıman, vites atmadan hızı nasıl artırır?",
+      "tts_text": "Dişli değiştirmeyen bir şanzıman ... vites atmadan hızı nasıl artırır?"
+    },
+    {
+      "id": "conical_sheaves",
+      "act": "mechanism",
+      "label": "KONİK KASNAK",
+      "display_text": "İçeride sabit dişliler yerine karşılıklı iki konik kasnak bulunur. Aralarını çelik bir itme kayışı bağlar.",
+      "tts_text": "İçeride sabit dişliler yerine karşılıklı iki konik kasnak bulunur. Aralarını ... çelik bir itme kayışı bağlar."
+    },
+    {
+      "id": "hydraulic_width_shift",
+      "act": "mechanism",
+      "label": "ÇAP DEĞİŞİMİ",
+      "display_text": "Hidrolik basınç bir kasnağı sıkıştırırken diğerini açar. Kayış bir tarafta yükselir, karşıda derine iner.",
+      "tts_text": "Hidrolik basınç bir kasnağı sıkıştırırken diğerini açar. Kayış bir tarafta yükselir ... karşıda derine iner."
+    },
+    {
+      "id": "infinite_ratio",
+      "act": "mechanism",
+      "label": "SONSUZ ORAN",
+      "display_text": "Böylece çaplar kesintisiz değişir; motor hep en verimli devir bandında kalır.",
+      "tts_text": "Böylece çaplar kesintisiz değişir; motor hep ... en verimli devir bandında kalır."
+    },
+    {
+      "id": "tradeoff",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden her araçta yok? Güç sürtünmeyle aktarılır; yüksek torkta kayış kayabilir ve ısınır.",
+      "tts_text": "Peki neden her araçta yok? Güç sürtünmeyle aktarılır ... yüksek torkta kayış kayabilir ve ısınır."
+    }
+  ],
+  "closing_hook": {
+    "display_text": "Kesintisiz ekonomi mi, vites geçiş hissi mi?",
+    "tts_text": "Kesintisiz ekonomi mi ... vites geçiş hissi mi?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Vites Atmadan Hızlanan Şanzıman: CVT Konik Kasnak Mekaniği",
+      "Sonsuz Oranlı Çelik Kayış! CVT Şanzıman Nasıl Çalışır?",
+      "Dişlisiz Şanzımanın Sürtünme Bedeli: CVT Neden Her Arabada Yok?"
+    ],
+    "description": "CVT (Sürekli Değişken Şanzıman), sabit dişliler yerine hidrolik basınçla birbirine yaklaşıp uzaklaşan iki çift konik kasnak ve bunları bağlayan çelik itme kayışı kullanır. Kasnak çapları değiştikçe aktarım oranı kesintisiz değişir ve motor ideal devirde kalır. Peki yüksek tork altında sürtünme ve kayış ısınması nasıl sınır oluşturur?",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#CVT",
+      "#Şanzıman",
+      "#OtomotivMühendisliği",
+      "#Kinematik",
+      "#MekanikTasarım",
+      "#Shorts"
+    ],
+    "pinned_comment": "Motoru hep en verimli devirde tutan pürüzsüz CVT mi, yoksa vites atma hissini veren çift kavrama veya tork konvertörü mü?"
+  }
+}

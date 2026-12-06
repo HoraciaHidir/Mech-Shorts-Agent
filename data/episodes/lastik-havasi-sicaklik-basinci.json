@@ -1,0 +1,116 @@
+{
+  "slug": "lastik-havasi-sicaklik-basinci",
+  "title": "Sabah Lastik Basınç Işığı Neden Yanar?",
+  "youtube_title": "Sabah Lastik Işığı Neden Yanar! Soğuk Havada Basınç Fiziği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "TirePressureScene",
+  "thumbnail": {
+    "frame": 360,
+    "headline": "SOĞUKTA LASTİK IŞIĞI NEDEN YANAR?",
+    "badge": "HER 10°C = BASINÇ DÜŞÜŞÜ • GAZ FİZİĞİ"
+  },
+  "specs": {
+    "mechanism": "İdeal Gaz Basıncı ve Sıcaklık İlişkisi",
+    "delta_per_10c": "Yaklaşık 0.07 bar (1 basınç birimi)",
+    "measure_condition": "Soğuk Lastik (Sürüş Öncesi)",
+    "warning": "Tek Lastikte Sürekli Düşüş (Çivi/Kaçak)"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // SABAH UYARI LAMBASI",
+      "callout": "LASTİK Mİ PATLADI?",
+      "callout_tone": "cyan",
+      "stat_badge": "SOĞUK SABAH UYARISI",
+      "sfx": "lock",
+      "display_text": "Akşam sağlamdı... ama soğuk bir sabah aracını çalıştırdığında lastik ışığı neden yandı?",
+      "cues": [
+        {
+          "phrase": "yandı?",
+          "cue": "tpms_hook_cold",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "gas_contraction",
+      "phase": "mechanism",
+      "hud_label": "02 // HAVA SOĞUYUNCA BÜZÜŞÜR",
+      "callout": "HAVA BÜZÜŞÜR!",
+      "callout_tone": "amber",
+      "stat_badge": "10°C = 0.07 BAR DÜŞER",
+      "sfx": "whoosh_mech",
+      "display_text": "Hava soğudukça moleküller yavaşlar — sıcaklık her on derece düştüğünde basınç kendiliğinden düşer!",
+      "cues": [
+        {
+          "phrase": "on",
+          "cue": "temp_drop_10c",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "düşer!",
+          "cue": "pressure_contract"
+        }
+      ]
+    },
+    {
+      "id": "hot_vs_cold_error",
+      "phase": "mechanism",
+      "hud_label": "03 // SICAK LASTİK HATASI",
+      "callout": "SICAKKEN AYARLAMA!",
+      "callout_tone": "danger",
+      "stat_badge": "YANILTICI YÜKSEK BASINÇ",
+      "sfx": "whoosh_mech",
+      "display_text": "Sıcak asfaltta ısınan lastiğe hava ayarlarsan basınç fazla görünür... sabah soğuyunca eksik kalır!",
+      "cues": [
+        {
+          "phrase": "kalır!",
+          "cue": "hot_measure_trap",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // SOĞUKKEN KONTROL ET",
+      "callout": "SOĞUKKEN HAVA BAS!",
+      "callout_tone": "green",
+      "stat_badge": "TEK LASTİKSE ÇİVİ BAKTIR",
+      "sfx": "whoosh_mech",
+      "display_text": "Dördü birden düştüyse mevsim soğuduğu içindir, sabah soğukken tamamla! Ama tek lastikse çivi için lastikçiye git!",
+      "cues": [
+        {
+          "phrase": "tamamla!",
+          "cue": "cold_fill_rule",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "git!",
+          "cue": "single_tire_nail_warn",
+          "sfx": "lock",
+          "callout": "TEK LASTİKSE KAÇAK VAR!",
+          "callout_tone": "danger"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Sabah Lastik Işığı Neden Yanar! Soğuk Havada Basınç Fiziği",
+      "Havalar Soğuyunca Lastik Basınç Uyarısı Neden Çıkar?",
+      "Sıcak Lastiğe Hava Basmanın Gizli Hatası!"
+    ],
+    "description": "Soğuk sabahlarda lastik patlamamış olsa bile basınç uyarı lambasının (TPMS) yanmasının nedeni ideal gaz yasasıdır. Dış sıcaklık her 10 derece düştüğünde lastik içindeki hava büzüşür ve basınç yaklaşık 1 PSI (0.07 bar) azalır. Uzun yoldan sonra ısınan lastiğe ayar yaparsanız, lastik soğuduğunda basınç eksik kalır. Tüm lastikler aynı anda düşük uyarı veriyorsa sabah soğukken fabrika değerine tamamlayın; ancak sadece tek lastikte sürekli düşüş varsa çivi veya sibop kaçağı için kontrol ettirin.",
+    "tags": [
+      "#lastikbasıncı",
+      "#tpms",
+      "#kışbakımı",
+      "#arababakımı",
+      "#otomobil",
+      "#fizik",
+      "#shorts"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "triger-kayisi-koptugunda-piston",
+  "title": "Triger Kayışı Koparsa Motor Neden Dağılır?",
+  "youtube_title": "Triger Kayışı Koparsa Motor Neden Dağılır! 60 Darbe Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "TimingBeltClashScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "TRİGER KOPARSA NE OLUR?",
+    "badge": "2:1 SENKRON KOPUŞU • PİSTON ÇARPMASI"
+  },
+  "specs": {
+    "mechanism": "Krank-Egzantrik 2:1 Senkronizasyonu ve Interference Motor Çarpışması",
+    "clash_per_sec": 60,
+    "gear_ratio": "2:1",
+    "warning": "Kayış Ömrü ve Hışırtı Sesi"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // SADECE STOP MU EDER?",
+      "callout": "MOTOR NEDEN DAĞILIR?",
+      "callout_tone": "cyan",
+      "stat_badge": "TRİGER KOPMASI",
+      "sfx": "lock",
+      "display_text": "Triger kayışı koptuğunda araç sadece stop mu eder yoksa motor dağılır mı?",
+      "cues": [
+        {
+          "phrase": "mı?",
+          "cue": "belt_hook_snap",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "sync_2_1",
+      "phase": "mechanism",
+      "hud_label": "02 // 2:1 KUSURSUZ ZAMANLAMA",
+      "callout": "İKİYE BİR SENKRON!",
+      "callout_tone": "green",
+      "stat_badge": "PİSTON & SUPAP UYUMU",
+      "sfx": "whoosh_mech",
+      "display_text": "Normalde motorun krank mili ile supap kamları... ikiye bir kusursuz uyumla döner!",
+      "cues": [
+        {
+          "phrase": "döner!",
+          "cue": "timing_sync_2_1",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "valve_clash",
+      "phase": "mechanism",
+      "hud_label": "03 // SANİYEDE 60 ÇARPIŞMA",
+      "callout": "PİSTON SUPABA ÇARPAR!",
+      "callout_tone": "danger",
+      "stat_badge": "SUPAP EĞİLİR",
+      "sfx": "whoosh_mech",
+      "display_text": "Kayış koptuğu an açık kalan çelik supaba piston fırlar — saniyede 60 kez birbirine çarparlar!",
+      "cues": [
+        {
+          "phrase": "60",
+          "cue": "piston_hits_valve",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // ZAMANINDA DEĞİŞTİR",
+      "callout": "ZAMANINI GEÇİRME!",
+      "callout_tone": "amber",
+      "stat_badge": "HIŞIRTI VARSA KONTROL",
+      "sfx": "whoosh_mech",
+      "display_text": "Kilometresini bekleme, dört yılda veya zamanında mutlaka değiştir! Kayıştan hışırtı geliyorsa kontrol ettir!",
+      "cues": [
+        {
+          "phrase": "ettir!",
+          "cue": "belt_change_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Triger Kayışı Koparsa Motor Neden Dağılır! 60 Darbe Gerçeği",
+      "Triger Kopunca Neden Rektifiye Gerekir? Piston ve Supap Dansı",
+      "Triger Kayışı Kaç Yılda Bir Değişir?"
+    ],
+    "description": "İçten yanmalı motorlarda krank mili iki tur attığında egzantrik mili tam bir tur döner; bu kusursuz 2:1 zamanlama sayesinde piston yukarı çıkarken supaplar mutlaka kapalı konumda kalır. Triger kayışı koptuğunda veya diş sıyırdığında açık kalan çelik supaplara yukarı fırlayan pistonlar saniyede onlarca kez çarpar; supaplar eğilir ve motor ağır hasar görür. Araç az kilometre yapsa bile kauçuk sertleştiği için 4-5 yılda veya üretici süresinde değiştirin.",
+    "tags": [
+      "#trigerkayışı",
+      "#motorhasarı",
+      "#supap",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

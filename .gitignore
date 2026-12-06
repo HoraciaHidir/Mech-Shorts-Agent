@@ -1,0 +1,38 @@
+# Environments, credentials & dependencies
+node_modules/
+.venv/
+.tools/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.pyo
+
+# Remotion build & mutable local pipeline state
+build/
+.remotion/
+data/current_project.json
+data/topics_history.json
+src/generated/*
+!src/generated/episodeData.example.ts
+
+# Generated media binaries, caches & outputs
+public/audio/
+public/sfx/
+assets/sfx/
+cache/
+output/
+*.mp4
+*.mp3
+*.wav
+*.m4a
+*.srt
+*.pdf
+
+# Local workspace / IDE / machine-specific Google Drive configs
+.agents/skills/anti-drive-workspace/
+.gemini/
+env-setup.sh
+.DS_Store
+Thumbs.db

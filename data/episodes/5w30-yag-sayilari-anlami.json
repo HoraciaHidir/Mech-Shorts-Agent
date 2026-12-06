@@ -1,0 +1,110 @@
+{
+  "slug": "5w30-yag-sayilari-anlami",
+  "title": "Motor Yağındaki 5W-30 Sayıları Gerçekten Ne Anlama Gelir?",
+  "youtube_title": "5W-30 Motor Yağındaki Sayılar Ne Anlama Gelir! Kışlık ve Sıcak Viskozite",
+  "category": "Motor ve Yağlama Sistemleri",
+  "scene_component": "OilViscosityScene",
+  "thumbnail": {
+    "frame": 690,
+    "headline": "5W-30 YAĞDAKİ SAYILAR NE ANLAMA GELİR?",
+    "badge": "-30°C KIŞ AKIŞI • 100°C KORUMA FİLMİ"
+  },
+  "specs": {
+    "mechanism": "Çok Dereceli Motor Yağı Soğuk/Sıcak Viskozite Davranışı",
+    "cold_pump_limit_c": -30,
+    "hot_operating_c": 100,
+    "grade": "5W-30"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // 5W-30 KODU NEDİR?",
+      "callout": "5W-30 NEDİR?",
+      "callout_tone": "cyan",
+      "stat_badge": "ÇİFT VİSKOZİTE",
+      "sfx": "lock",
+      "display_text": "Kış sabahı aracına 5W-30 yağ koyarken... bu sayıların ne anlama geldiğini biliyor musun?",
+      "cues": [
+        {
+          "phrase": "musun?",
+          "cue": "oil_code_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "winter_5w",
+      "phase": "mechanism",
+      "hud_label": "02 // 5W = KIŞ AKIŞKANLIĞI",
+      "callout": "5W = KIŞ AKIŞI!",
+      "callout_tone": "cyan",
+      "stat_badge": "-30°C POMPALAMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Baştaki 5W kış değeridir — yağ -30°C'de bile kanallara anında pompalanır!",
+      "cues": [
+        {
+          "phrase": "-30°C'de",
+          "cue": "cold_pump_flow"
+        }
+      ]
+    },
+    {
+      "id": "hot_30",
+      "phase": "mechanism",
+      "hud_label": "03 // 30 = 100°C KORUMA",
+      "callout": "30 = SICAK FİLM!",
+      "callout_tone": "green",
+      "stat_badge": "100°C KORUMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Sondaki 30 ise 100°C çalışma sıcaklığında... piston duvarındaki koruyucu yağ filmidir!",
+      "cues": [
+        {
+          "phrase": "filmidir!",
+          "cue": "hot_film_protection",
+          "callout": "100°C YAĞ FİLMİ!",
+          "callout_tone": "green"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // FABRİKA KODUNA UY",
+      "callout": "FABRİKA KODUNA UY!",
+      "callout_tone": "danger",
+      "stat_badge": "YANLIŞ YAĞ = AŞINMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Kafana göre numara değiştirme — ince yağ filmi yırtar... kalın yağ pompayı yorar!",
+      "cues": [
+        {
+          "phrase": "yırtar...",
+          "cue": "wrong_oil_risk",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "yorar!",
+          "cue": "oil_spec_match_end"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "5W-30 Motor Yağındaki Sayılar Ne Anlama Gelir! Kışlık ve Sıcak Viskozite",
+      "5W-30 vs 10W-40 Farkı Nedir? Yanlış Yağ Motoru Nasıl Aşındırır!",
+      "Eksi 30 Derecede Donmayan Yağ! 5W-30 Sayılarının Mekanik Sırrı"
+    ],
+    "description": "Motor yağı kutusundaki 5W-30 ifadesinde W harfi 'Winter' (Kış) anlamına gelir. Baştaki 5W değeri soğuk havalarda (-30°C'de dahi) yağın karterden pompalanabilme akışkanlığını, sondaki 30 ise motor 100°C çalışma sıcaklığına ulaştığında piston segmanı ile silindir duvarı arasında yırtılmadan koruma sağlayan yağ filmi kalınlığını ifade eder. Her zaman üreticinin önerdiği viskozite kodunu kullanın.",
+    "tags": [
+      "#motoryağı",
+      "#5w30",
+      "#arababakımı",
+      "#viskozite",
+      "#motor",
+      "#otomobil",
+      "#sürücübilgisi",
+      "#shorts"
+    ]
+  }
+}

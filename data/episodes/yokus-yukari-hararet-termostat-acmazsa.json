@@ -1,0 +1,104 @@
+{
+  "slug": "yokus-yukari-hararet-termostat-acmazsa",
+  "title": "Motor Isınmışken Alt Hortum Soğuksa Sebebi Ne?",
+  "youtube_title": "Motor Isınmışken Alt Hortum Soğuksa Sebebi Ne! Termostat Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "RadiatorFanThermostatScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "ALT HORTUM NEDEN BUZ GİBİ?",
+    "badge": "90°C TERMOSTAT KİLİTLENDİ • SOĞUTMA GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "90°C Balmumu Termostatın Kapalı Kalması ve Radyatör Devridaim Kesintisi",
+    "open_temp_c": 90,
+    "warning": "Motor Kaynarken Alt Hortumun Soğuk Kalması"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // HARARET VAR AMA HORTUM SOĞUK",
+      "callout": "RADYATÖR NEDEN SOĞUK?",
+      "callout_tone": "cyan",
+      "stat_badge": "TERMOSTAT ARIZASI",
+      "sfx": "lock",
+      "display_text": "Motor ateş gibi hararet yaparken alt radyatör hortumu neden hala buz gibi soğuk kalır?",
+      "cues": [
+        {
+          "phrase": "kalır?",
+          "cue": "thermo_hook_coldhose",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "open_90c",
+      "phase": "mechanism",
+      "hud_label": "02 // NORMALDE 90°C'DE AÇILIR",
+      "callout": "90°C'DE AÇILMALI!",
+      "callout_tone": "amber",
+      "stat_badge": "SOĞUTMA KAPISI",
+      "sfx": "whoosh_mech",
+      "display_text": "Su doksan dereceye ulaştığında termostat valfi açılır — sıcak suyu soğuması için radyatöre yollar!",
+      "cues": [
+        {
+          "phrase": "yollar!",
+          "cue": "thermostat_opens_90",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "stuck_closed",
+      "phase": "mechanism",
+      "hud_label": "03 // VALF KAPALI SIKIŞIRSA",
+      "callout": "KAPALI TAKILI KALDI!",
+      "callout_tone": "danger",
+      "stat_badge": "RADYATÖRE SU GİDEMEZ",
+      "sfx": "whoosh_mech",
+      "display_text": "Ama valf kapalı sıkışırsa kaynar su bloğun içinde hapsolur — radyatör ve alt hortum soğuk kalır!",
+      "cues": [
+        {
+          "phrase": "kalır!",
+          "cue": "thermostat_stuck_shut",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // HORTUMLARI ELLE KONTROL ET",
+      "callout": "TERMOSTATI DEĞİŞTİRT!",
+      "callout_tone": "green",
+      "stat_badge": "SÜRMEYE DEVAM ETME",
+      "sfx": "whoosh_mech",
+      "display_text": "Hararette üst hortum sıcak alt hortum soğuksa termostat açmamıştır! Sürmeye devam etme, mutlaka yenilet!",
+      "cues": [
+        {
+          "phrase": "yenilet!",
+          "cue": "thermostat_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Motor Isınmışken Alt Hortum Soğuksa Sebebi Ne! Termostat Gerçeği",
+      "Termostat Kapalı Kalırsa Nasıl Anlaşılır? Üst ve Alt Hortum Testi",
+      "Hararetin En Gizli Sebebi: Açmayan 90 Derece Termostat!"
+    ],
+    "description": "Motor çalışma sıcaklığına (yaklaşık 90°C) ulaştığında termostat valfi açılarak motor içindeki sıcak suyu öndeki radyatöre dolaşıma sokar. Termostat kapalı konumda sıkışırsa motor içindeki su 120°C'ye çıkıp kaynasa bile sıcak su radyatöre geçemez; fan çalışsa dahi alt radyatör hortumu soğuk kalır. Bu belirti varsa aracı hararetle kullanmadan termostatı değiştirin.",
+    "tags": [
+      "#termostat",
+      "#hararet",
+      "#radyatör",
+      "#soğutmasistemi",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

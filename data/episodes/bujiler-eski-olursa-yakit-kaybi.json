@@ -1,0 +1,105 @@
+{
+  "slug": "bujiler-eski-olursa-yakit-kaybi",
+  "title": "Eski Buji Yakıt Tüketimini Artırır Mı?",
+  "youtube_title": "Eski Buji Neden Yüzde 15 Fazla Yaktırır! Kıvılcım Boşluğu Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "SparkPlugGapScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "ESKİ BUJİ CEBİNDEN ÇALIYOR!",
+    "badge": "0.8 → 1.3 MM TIRNAK AŞINMASI • ATEŞLEME GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Buji Elektrot Erimesi, Kıvılcım Atlaması ve Ateşleme Bobini Aşırı Yükü",
+    "fresh_gap_mm": 0.8,
+    "worn_gap_mm": 1.3,
+    "warning": "Ateşleme Bobini Yanması ve Tekleme"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // ARABA NEDEN ÇOK YAKAR?",
+      "callout": "%15 FAZLA YAKIT!",
+      "callout_tone": "cyan",
+      "stat_badge": "ESKİ BUJİ RİSKİ",
+      "sfx": "lock",
+      "display_text": "Küçük bir bujiyi zamanında değiştirmezsen aracın neden hem çekişten düşer hem de fazla yakar?",
+      "cues": [
+        {
+          "phrase": "yakar?",
+          "cue": "spark_hook_waste",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "gap_wear",
+      "phase": "mechanism",
+      "hud_label": "02 // TIRNAK ARALIĞI AÇILIR",
+      "callout": "BOŞLUK 1.3 MM OLUR!",
+      "callout_tone": "amber",
+      "stat_badge": "0.8 MM FABRİKA AYARI",
+      "sfx": "whoosh_mech",
+      "display_text": "Zamanla metal elektrot erir... sıfır sekiz milimetrelik tırnak boşluğu bir buçuğa yaklaşır!",
+      "cues": [
+        {
+          "phrase": "yaklaşır!",
+          "cue": "electrode_gap_widens",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "misfire_coil",
+      "phase": "mechanism",
+      "hud_label": "03 // KIVILCIM ATLAMAZ, BOBİN YANAR",
+      "callout": "ATEŞLEME BOBİNİ YANAR!",
+      "callout_tone": "danger",
+      "stat_badge": "ÇİĞ YAKIT EGZOZA KAÇAR",
+      "sfx": "whoosh_mech",
+      "display_text": "Açık aralıktan kıvılcım atlayamaz — yakıt tam yanmadan egzoza kaçar ve ateşleme bobini aşırı ısınıp yanar!",
+      "cues": [
+        {
+          "phrase": "yanar!",
+          "cue": "coil_burn_misfire",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // KİLOMETRESİNDE YENİLE",
+      "callout": "BUJİ DEĞİŞİMİNİ GEÇİRME!",
+      "callout_tone": "green",
+      "stat_badge": "SABAH TEKLEME VARSA KONTROL",
+      "sfx": "whoosh_mech",
+      "display_text": "Bujileri zamanında yenile, bobin masrafından kurtul! Gaza basınca kesiklik yapıyorsa hemen baktır!",
+      "cues": [
+        {
+          "phrase": "baktır!",
+          "cue": "spark_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Eski Buji Neden Yüzde 15 Fazla Yaktırır! Kıvılcım Boşluğu Gerçeği",
+      "Buji Değişmezse Ateşleme Bobini Neden Bozulur?",
+      "Tekleyen Motorun En Ucuz Sebebi: Buji Tırnak Aralığı!"
+    ],
+    "description": "Benzinli motorlarda bujiler her dakika binlerce yüksek voltaj kıvılcımı üretir ve zamanla merkez elektrot ucu aşınır. 0.8 mm olan tırnak aralığı 1.3 mm civarına genişlediğinde elektrik akımının atlaması için çok daha yüksek voltaj gerekir; kıvılcım zayıflar, tekleme başlar, yanmayan yakıt egzozdan atılır ve aşırı zorlanan ateşleme bobini yanar. Üretici periyodunda bujileri yenileyin.",
+    "tags": [
+      "#buji",
+      "#ateşlemebobini",
+      "#yakıttüketimi",
+      "#motorbakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

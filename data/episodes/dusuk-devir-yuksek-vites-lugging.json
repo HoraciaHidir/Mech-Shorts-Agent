@@ -1,0 +1,105 @@
+{
+  "slug": "dusuk-devir-yuksek-vites-lugging",
+  "title": "Düşük Devirde Yüksek Vitesle Gitmek Motoru Bozar Mı?",
+  "youtube_title": "Düşük Devirde Yüksek Vitesle Gitmek Yakıt Tasarrufu Mu! Motor Boğulma Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "EngineLuggingScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "DÜŞÜK DEVİRDE GAZA YÜKLENME!",
+    "badge": "1300 DEVİR RİSKİ • YAĞ FİLMİ GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Yağ Pompası Hidrodinamik Basıncı ve Düşük Devir Vuruntusu (Lugging)",
+    "danger_rpm": 1300,
+    "healthy_rpm": 2000,
+    "warning": "Titreme ve Metalik Şıkırtı"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // AZ YAKIYORUM SANIRKEN",
+      "callout": "TASARRUF MU ZARAR MI?",
+      "callout_tone": "cyan",
+      "stat_badge": "YÜKSEK VİTES HATASI",
+      "sfx": "lock",
+      "display_text": "Yakıt tasarrufu için beşinci viteste çok düşük devirde gaza basmak motora zararlı mı?",
+      "cues": [
+        {
+          "phrase": "zararlı mı?",
+          "cue": "lugging_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "low_oil_pressure",
+      "phase": "mechanism",
+      "hud_label": "02 // ZAYIF YAĞ BASINCI",
+      "callout": "YAĞ FİLMİ İNCE KALIR!",
+      "callout_tone": "amber",
+      "stat_badge": "1300 DEVİR TEHLİKESİ",
+      "sfx": "whoosh_mech",
+      "display_text": "1300 devirde yağ pompası zayıf basınç üretir... yataklardaki yağ filmi ince kalır!",
+      "cues": [
+        {
+          "phrase": "1300",
+          "cue": "low_rpm_oil_thin",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "piston_knock",
+      "phase": "mechanism",
+      "hud_label": "03 // VOLAN VE YATAK DARBESİ",
+      "callout": "YATAKLARI DÖVER!",
+      "callout_tone": "danger",
+      "stat_badge": "VURUNTU VE TİTREŞİM",
+      "sfx": "whoosh_mech",
+      "display_text": "Piston tepesindeki yüksek basınç krankı dönemeden döver — volan ve yataklar aşırı titreşim yer!",
+      "cues": [
+        {
+          "phrase": "yer!",
+          "cue": "crank_bearing_hammer",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // RAMPADA VİTES KÜÇÜLT",
+      "callout": "VİTES KÜÇÜLT HIZLAN!",
+      "callout_tone": "green",
+      "stat_badge": "2000 DEVİR GÜVENLİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Rampada devir düşerken vites küçült, motoru boğarak hızlanma! İki bin devir civarı çok daha sağlıklıdır!",
+      "cues": [
+        {
+          "phrase": "sağlıklıdır!",
+          "cue": "downshift_safe_2000",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Düşük Devirde Yüksek Vitesle Gitmek Yakıt Tasarrufu Mu! Motor Boğulma Gerçeği",
+      "Motoru Düşük Devirde Boğmak Neden Hasar Verir? 1300 RPM Gerçeği",
+      "Vites Küçültmeden Gaza Basarsan Motora Ne Olur?"
+    ],
+    "description": "Az yakıt yakmak amacıyla 1.200-1.300 devir gibi çok düşük devirlerde yüksek viteste gaza sonuna kadar basmak (motoru boğmak) büyük bir hata olabilir. Bu devirde krank ve yağ pompası yavaş döndüğü için yataklardaki hidrodinamik yağ filmi incedir; silindir içindeki patlama basıncı ise krankı döndürmek yerine biyel kollarını, yatakları ve çift kütleli volanı döver. Hızlanırken veya rampa çıkarken vites küçültüp motoru rahat devirde tutun.",
+    "tags": [
+      "#yakıttasarrufu",
+      "#düşükdevir",
+      "#motorbakımı",
+      "#volan",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "kisin-cam-suyuna-saf-su-koymak",
+  "title": "Cam Suyuna Çeşme Suyu Koyarsan Ne Olur?",
+  "youtube_title": "Cam Suyuna Çeşme Suyu Koyarsan Ne Olur! Buz Genleşme Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "WasherPumpFreezeScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "CAM SUYUNA ÇEŞME SUYU KOYMA!",
+    "badge": "%9 BUZ GENLEŞMESİ • 2000 BAR POMPA ÇATLAĞI"
+  },
+  "specs": {
+    "mechanism": "Suyun Donarken %9 Genleşmesi ve Cam Suyu Pompa Gövdesi Çatlaması",
+    "expansion_pct": 9,
+    "burst_pressure_bar": 2000,
+    "warning": "Silecek Motoru Sigortası Yanması"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // SADECE CAM MI KİRLİ KALIR?",
+      "callout": "POMPA ÇATLAR MI?",
+      "callout_tone": "cyan",
+      "stat_badge": "KIŞIN ÇEŞME SUYU",
+      "sfx": "lock",
+      "display_text": "Kışın cam suyu deposuna sadece çeşme suyu koyarsan en fazla camı mı yıkayamazsın?",
+      "cues": [
+        {
+          "phrase": "yıkayamazsın?",
+          "cue": "washer_hook_freeze",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "ice_expand_9",
+      "phase": "mechanism",
+      "hud_label": "02 // DONARKEN %9 GENLEŞİR",
+      "callout": "%9 HACİM GENLEŞİR!",
+      "callout_tone": "amber",
+      "stat_badge": "2000 BAR BUZ BASINCI",
+      "sfx": "whoosh_mech",
+      "display_text": "Su eksi derecede buza dönüşürken hacmi aniden yüzde dokuz büyür... ve muazzam basınç uygular!",
+      "cues": [
+        {
+          "phrase": "uygular!",
+          "cue": "ice_expands_9pct",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "pump_crack",
+      "phase": "mechanism",
+      "hud_label": "03 // PLASTİK GÖVDE ÇATLAR",
+      "callout": "POMPA VE SİGORTA YANAR!",
+      "callout_tone": "danger",
+      "stat_badge": "TAMPON ALTI SIZINTI",
+      "sfx": "whoosh_mech",
+      "display_text": "Genleşen buz pompa gövdesini ve plastik fıskiye T borularını çatlatır — kolu çekince motor sıkışıp yanar!",
+      "cues": [
+        {
+          "phrase": "yanar!",
+          "cue": "pump_housing_cracks",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // EKTİRMEDEN ANTİFRİZLİ KOY",
+      "callout": "ANTİFRİZLİ CAM SUYU KOY!",
+      "callout_tone": "green",
+      "stat_badge": "DONDUYSA KOLU ZORLAMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Kış girmeden depoyu boşaltıp antifrizli cam suyu ekle! Donduysa kolu basılı tutup motoru asla zorlama!",
+      "cues": [
+        {
+          "phrase": "zorlama!",
+          "cue": "washer_safe_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Cam Suyuna Çeşme Suyu Koyarsan Ne Olur! Buz Genleşme Gerçeği",
+      "Donan Silecek Suyu Pompayı Nasıl Patlatır? %9 Fizik Gerçeği",
+      "Kışın Silecek Suyu Donduysa Kesinlikle Yapmamanız Gereken Hata!"
+    ],
+    "description": "Suyun diğer sıvıların aksine donarken hacmi yaklaşık %9 genişler ve kapalı plastik hazne içinde çok yüksek basınç üretir. Depodaki ve ince hortumlardaki çeşme suyu gece buz tuttuğunda fıskiye motorunun gövdesini ve tampon altındaki T ek yerlerini çatlatır; buz çözülmeden silecek kolunu çekmek sıkışan motoru yakar. Kış öncesi antifrizli cam suyu kullanın.",
+    "tags": [
+      "#camsuyu",
+      "#kışbakımı",
+      "#silecek",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

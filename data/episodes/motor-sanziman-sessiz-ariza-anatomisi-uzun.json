@@ -1,0 +1,230 @@
+{
+  "slug": "motor-sanziman-sessiz-ariza-anatomisi-uzun",
+  "title": "Aracı Sessizce Bitiren 5 Mekanik İhmalin Mühendislik Anatomisi",
+  "youtube_title": "Motor ve Şanzımanı Sessizce Bitiren 5 Mekanik İhmal! Detaylı Mühendislik Anatomisi",
+  "category": "Uzun Belgesel ve Mühendislik Analizi",
+  "format": "16:9",
+  "allow_long": true,
+  "disable_burned_subtitles": true,
+  "scene_component": "LongDocMechanicalAnatomyScene",
+  "thumbnail": {
+    "frame": 5200,
+    "headline": "ARACI SESSİZCE BİTİREN 5 MEKANİK HATA!",
+    "badge": "5 BÖLÜM BELGESEL • MOTOR • TURBO • ŞANZIMAN"
+  },
+  "specs": {
+    "duration_target": "5-6 dakika (6 bölüm parça bazlı sentez)",
+    "credit_cap": 5200,
+    "resolution": "1920x1080 60fps"
+  },
+  "segments": [
+    {
+      "id": "ch0_giris_tanitim",
+      "part": 0,
+      "phase": "hook",
+      "hud_label": "00 // GİRİŞ · BEN AHMET · MAKİNE MÜHENDİSİ ADAYI",
+      "callout": "MERHABA · BEN AHMET",
+      "callout_tone": "cyan",
+      "stat_badge": "MAKİNE MÜHENDİSİ ADAYI",
+      "sfx": "whoosh_mech",
+      "display_text": "Merhaba arkadaşlar, ben Ahmet, makine mühendisi adayıyım. Bugün sizlere aracınızı içten içe bitiren beş kritik mekanik hatayı mühendislik gözüyle anlatacağım.",
+      "cues": [
+        {
+          "phrase": "adayıyım.",
+          "cue": "ch0_intro_ahmet",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "anlatacağım.",
+          "cue": "ch0_intro_ready",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "ch1_soguk_yaglama",
+      "part": 1,
+      "phase": "hook",
+      "hud_label": "01 // SOĞUK MARŞ VE SINIR YAĞLAMA FİLMİ",
+      "callout": "01 · SOĞUK MOTORDA GAZ VERME!",
+      "callout_tone": "cyan",
+      "stat_badge": "4.5 µm → 0.8 µm FİLM KAYBI",
+      "sfx": "whoosh_mech",
+      "display_text": "Bir otomobili gerçekten bozan şey çoğu zaman aniden kırılan bir parça değil, yıllarca doğru sanarak tekrarladığımız küçük kullanım alışkanlıklarıdır. Peki dışarıdan hiçbir arıza lambası yanmadan bir motor, turbo ve şanzıman içten içe nasıl aşınır? Gelin ilk olarak en masum görünen hatayla, yani soğuk marşla başlayalım. Aracı gece boyu park ettiğinizde motor yağı kartere süzülür ve özellikle kış sabahlarında kalınlaşır. Kontağı çevirip motoru hemen iki bin beş yüz devrin üzerine çıkardığınızda, yağ pompası piston segmanlarına ve eksantrik kam yüzeylerine henüz dört buçuk mikronluk koruyucu sıvı yastığı kuramamıştır. Sürtünme bir anda sıfır nokta sekiz mikronluk sınır yağlama bölgesine düşer — piston segmanları silindir duvarındaki mikroskopik honlama izlerini zımparalar ve daha ilk otuz saniyede bin kilometrelik aşınma gerçekleşir.",
+      "cues": [
+        {
+          "phrase": "başlayalım.",
+          "cue": "ch1_cold_oil_drop",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "düşer",
+          "cue": "ch1_boundary_film_break",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "gerçekleşir.",
+          "cue": "ch1_summary_warning",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "ch2_turbo_karbonlasma",
+      "part": 2,
+      "phase": "mechanism",
+      "hud_label": "02 // TURBO MİLİ VE 300 MİKRON KANAL",
+      "callout": "02 · SICAK KONTAK KAPATMA HATASI!",
+      "callout_tone": "danger",
+      "stat_badge": "900°C MİL · 300 µm KANAL",
+      "sfx": "whoosh_mech",
+      "display_text": "İkinci gizli katil ise otoyoldan veya dik bir yokuştan çıktıktan hemen sonra yaşanan turbo karbonlaşmasıdır. Modern turboşarj pervaneleri tam yük altında dakikada iki yüz bin devrin üzerinde döner ve egzoz salyangozunun sıcaklığı dokuz yüz dereceye kadar tırmanır. Normal sürüşte motor yağı sadece kayganlık sağlamaz; aynı zamanda üç yüz mikronluk iğne kadar dar bir besleme kanalından geçerek bu kızgın mili aktif biçimde soğutur. Ancak aracınızı dinlenme tesisine çekip bir saniye bile beklemeden kontağı kapattığınızda... yağ pompası anında durur. Sirkülasyon kesildiği için dokuz yüz derecelik metalin içinde hareketsiz hapsolan yağ adeta tava dibindeki yanmış tereyağı gibi kavrulur ve karbon katranına dönüşür. Zamanla üç yüz mikronluk besleme kanalı kuruma bağlanır, yağsız kalan mil saniyeler içinde yatağını sarar.",
+      "cues": [
+        {
+          "phrase": "tırmanır.",
+          "cue": "ch2_turbo_heat_900",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "durur.",
+          "cue": "ch2_oil_stop_coking",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "sarar.",
+          "cue": "ch2_bearing_starve",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "ch3_atf_sanziman",
+      "part": 3,
+      "phase": "mechanism",
+      "hud_label": "03 // OTOMATİK ŞANZIMAN ATF VE SOLENOİD",
+      "callout": "03 · ÖMÜRLÜK ŞANZIMAN YAĞI YALANI!",
+      "callout_tone": "amber",
+      "stat_badge": "80.000 KM SOLENOİD RİSKİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Üçüncü büyük yanılgı, otomatik şanzıman yağının ömürlük olduğu efsanesidir. Çoğu otomobil üreticisi garanti süresi içindeki bakım maliyetini düşük göstermek için bakım tablosuna yağ değişimi yazmaz; ancak o şanzımanı üreten mühendislik firmaları altmış ila seksen bin kilometrede yenileme şartı koyar. Sebebi basittir: her vites değişiminde şanzıman içindeki ıslak kavramalar ve tork konvertörü kilitleme balataları birbirine sürtünerek mikroskobik karbon tozu bırakır. Başlangıçta kiraz kırmızısı olan özel akışkan zamanla katran koyuluğuna döner ve ısı taşıma kapasitesini yitirir. Bu koyulaşmış partiküllü yağ, hidrolik mekatronik beyindeki saç teli inceliğindeki selenoid valfleri zorlar. Soğuk sabahlarda D veya R konumuna alırken aracın vuruntu yapmasının ve vites geçişlerindeki gecikmelerin asıl sebebi işte bu tıkalı valflerdir.",
+      "cues": [
+        {
+          "phrase": "koyar.",
+          "cue": "ch3_atf_myth_fact",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "yitirir.",
+          "cue": "ch3_atf_clutch_dust",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "valflerdir.",
+          "cue": "ch3_solenoid_stick",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "ch4_enjektor_2000bar",
+      "part": 4,
+      "phase": "mechanism",
+      "hud_label": "04 // 2000 BAR COMMON-RAIL ENJEKTÖR",
+      "callout": "04 · SİS YERİNE DAMLATAN ENJEKTÖR!",
+      "callout_tone": "danger",
+      "stat_badge": "2000 BAR · 120 µm İĞNE",
+      "sfx": "whoosh_mech",
+      "display_text": "Dördüncü tehlike, yakıt kalitesini önemsememek ve yakıt filtresini geciktirmekle başlar. Günümüz yüksek basınçlı yakıt sistemlerinde pompa yakıtı tam iki bin bar gibi muazzam bir basınca sıkıştırır. Enjektör ucundaki yüz yirmi mikronluk altı ila sekiz delik, bu yakıtı yanma odasına tıpkı parfüm sis bulutu gibi dağıtmak zorundadır. Ancak depoda biriken yoğuşma suyu veya kalitesiz istasyondan gelen ince tortu yakıt filtresini aştığında felaket başlar. İki bin bar basınç altında en ufak bir su damlacığı kavitasyon yaratarak iğne ucunu mikroskobik olarak çizer ve aşındırır. Artık uç yakıtı sis şeklinde püskürtemez; damla veya ince çizgi halinde akıtmaya başlar. Bu ham yakıt damlaları yanma odasında tek noktada odaklanmış bir pürmüz alevi oluşturur ve alüminyum piston tepesini lokal olarak eritip delinmesine yol açar.",
+      "cues": [
+        {
+          "phrase": "sıkıştırır.",
+          "cue": "ch4_rail_2000_bar",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "aşındırır.",
+          "cue": "ch4_needle_cavitation",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "açar.",
+          "cue": "ch4_piston_melt",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "ch5_termostat_ve_disk",
+      "part": 5,
+      "phase": "mechanism",
+      "hud_label": "05 // TERMOSTAT KİLİDİ VE TERMAL ŞOK",
+      "callout": "05 · HARARET VE SICAK DİSKE SOĞUK SU!",
+      "callout_tone": "danger",
+      "stat_badge": "90°C KİLİT · 0.15 MM SALGI",
+      "sfx": "whoosh_mech",
+      "display_text": "Beşinci mekanik ihmal ise termal şoktur ve araçta iki kritik noktada kendini gösterir. İlki motor soğutma devresindeki balmumu esaslı termostattır. Bu valf motor doksan dereceye ulaşınca açılıp kaynar suyu soğumak üzere radyatöre yollamalıdır. Eğer valf kapalı konumda sıkışırsa su motor bloğu içinde yüz on altı dereceye çıkıp kaynamaya başlar; üst radyatör hortumu el yakarken alt hortum yirmi sekiz derecede buz gibi soğuk kalır. Termal şokun ikinci örneği ise yıkamacıda yaşanır. Uzun yoldan yeni inmiş dört yüz derecelik dökme demir fren disklerine tazyikli soğuk su sıktığınız anda metal yüzeyi düzensiz büzüşür. Diskte oluşan sıfır nokta on beş milimetrelik eksenel dalgalanma, her frende balatayı geri iterek pedalın ve direksiyonun şiddetle titremesine neden olur.",
+      "cues": [
+        {
+          "phrase": "yollamalıdır.",
+          "cue": "ch5_thermostat_90c",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "kalır.",
+          "cue": "ch5_lower_hose_cold",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "olur.",
+          "cue": "ch5_disc_runout_015",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "ch6_bakim_protokolu",
+      "part": 6,
+      "phase": "decision",
+      "hud_label": "06 // 5 MADDELİK KORUMA PROTOKOLÜ",
+      "callout": "06 · REKTİFİYEYİ ÖNLEYEN 5 KURAL!",
+      "callout_tone": "green",
+      "stat_badge": "MÜHENDİSLİK BAKIM PROTOKOLÜ",
+      "sfx": "whoosh_mech",
+      "display_text": "Özetle bu beş büyük mekanik hasarın tamamı sürücünün sadece birkaç dakikalık dikkatiyle önlenebilir. İlk otuz kırk saniye motoru zorlamayın, hararet doksan dereceye yerleşmeden tam gaz yapmayın. Yokuş veya otoyol sonrası turbonuzu altmış saniye rölantide soğutun. Şanzıman yağını ömürlük sanmayıp altmış seksen bin kilometrede onaylı akışkanla yenileyin. Yakıt filtresini her bakımda değiştirin ve enjektör şakırtısı duyduğunuzda test yaptırın. Son olarak hararet belirtisinde alt radyatör hortumunu kontrol edin ve sıcak jantlara hemen soğuk su sıktırmayın. Doğru mühendislik kurallarına uyduğunuzda küçücük bir önlem sizi yüz binlerce liralık motor rektifiye ve şanzıman revizyonundan koruyacaktır.",
+      "cues": [
+        {
+          "phrase": "soğutun.",
+          "cue": "ch6_protocol_turbo",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "yaptırın.",
+          "cue": "ch6_protocol_injector",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "koruyacaktır.",
+          "cue": "ch6_protocol_finish",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Motor ve Şanzımanı Sessizce Bitiren 5 Mekanik İhmal! Detaylı Mühendislik Anatomisi",
+      "Aracı Rektifiyeye Götüren 5 Sürücü Hatası: Turbo, ATF, Enjektör, Termostat ve Fren",
+      "Arıza Lambası Yanmadan Motor Neden Aşınır? 5 Kritik Fiziksel Süreç"
+    ],
+    "description": "Bir otomobili bozan en büyük sebep ani arızalar değil, fark edilmeden biriken mekanik ve termal ihmallerdir. Bu 16:9 teknik belgeselde şu 5 kritik mekanizmayı inceliyoruz:\n\n00:00 Giriş (Ahmet · Makine Mühendisi Adayı)\n00:11 Soğuk Marş Sınır Yağlama Filmi (4.5 µm vs 0.8 µm)\n01:06 Sıcak Kontak Kapatma ve 300 Mikron Turbo Kanalında Karbonlaşma\n02:06 Otomatik Şanzıman ATF Bozulması ve Solenoid Valf Vuruntusu\n03:05 2000 Bar Common-Rail Enjektör Kavitasyonu ve Piston Erimesi\n04:01 Kapalı Termostat Kilidi ve 400°C Fren Diski Termal Şoku\n04:57 Aracı Koruyan 5 Maddelik Mühendislik Bakım Protokolü",
+    "tags": [
+      "#makinemühendisliği",
+      "#otomotivmühendisliği",
+      "#motorbakımı",
+      "#şanzıman",
+      "#turbo",
+      "#enjektör",
+      "#mekanik"
+    ]
+  }
+}

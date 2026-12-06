@@ -1,0 +1,77 @@
+{
+  "slug": "planet-disli-seti",
+  "title": "Planet Dişli Seti: Tek Kutudan Nasıl 4 Farklı Vites Çıkar?",
+  "code": "MECH-013 // PLANETARY GEARSET",
+  "subtitle": "GÜNEŞ, PLANET VE ÇEMBER DİŞLİ KİNEMATİĞİ",
+  "require_human_audio": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "sceneCode": "S01",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Dişli değiştirmeden tek bir sistem nasıl tork, hız ve geri vites üretir?",
+      "tts_text": "Dişli değiştirmeden tek bir sistem ... nasıl tork, hız ve geri vites üretir?",
+      "reading_text": "**Dişli değiştirmeden** tek bir sistem // nasıl **tork**, **hız** ve **geri vites** üretir?"
+    },
+    {
+      "id": "reduction_ring_held",
+      "sceneCode": "S02",
+      "act": "mechanism",
+      "label": "TORK MODU",
+      "display_text": "Dış çember kilitlenip güneş dönünce planetler ağır ağır döner ve torku üçe katlar.",
+      "tts_text": "Dış çember kilitlenip güneş dönünce ... planetler ağır ağır döner ve torku üçe katlar.",
+      "reading_text": "**Dış çember** kilitlenip **güneş** dönünce // **planetler** ağır ağır döner ve **torku üçe katlar**."
+    },
+    {
+      "id": "overdrive_sun_held",
+      "sceneCode": "S03",
+      "act": "mechanism",
+      "label": "HIZ MODU",
+      "display_text": "Güneş tutulup taşıyıcı sürülünce dış çember hızlanır; motor düşük devirde rahatlar.",
+      "tts_text": "Güneş tutulup taşıyıcı sürülünce dış çember hızlanır ... motor düşük devirde rahatlar.",
+      "reading_text": "**Güneş** tutulup **taşıyıcı** sürülünce **dış çember** hızlanır // **motor** düşük devirde rahatlar."
+    },
+    {
+      "id": "reverse_carrier_held",
+      "sceneCode": "S04",
+      "act": "mechanism",
+      "label": "GERİ VİTES",
+      "display_text": "Taşıyıcı sabitlenirse planetler yalnızca yerinde döner ve dış çemberi ters çevirir.",
+      "tts_text": "Taşıyıcı sabitlenirse planetler yalnızca yerinde döner ... ve dış çemberi ters çevirir.",
+      "reading_text": "**Taşıyıcı** sabitlenirse **planetler** yalnızca yerinde döner // ve **dış çemberi** ters çevirir."
+    },
+    {
+      "id": "tradeoff",
+      "sceneCode": "S05",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden manuelden karmaşık? Her mod değişiminde yağ basınçlı çoklu kavrama ve hassas tolerans gerekir.",
+      "tts_text": "Peki neden manuelden karmaşık? Her mod değişiminde ... yağ basınçlı çoklu kavrama ve hassas tolerans gerekir.",
+      "reading_text": "Peki neden **manuelden** karmaşık? / Her mod değişiminde // **yağ basınçlı** çoklu kavrama ve **hassas tolerans** gerekir."
+    }
+  ],
+  "closing_hook": {
+    "sceneCode": "S06",
+    "display_text": "Pürüzsüz planet otomatik mi, saf mekanik manuel mi?",
+    "tts_text": "Pürüzsüz planet otomatik mi ... saf mekanik manuel mi?",
+    "reading_text": "Pürüzsüz **planet otomatik** mi // saf **mekanik manuel** mi?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Tek Dişli Setinden 4 Vites Nasıl Çıkar? Planet Dişli Mekaniği",
+      "Otomatik Şanzımanların Beyni: Güneş, Planet ve Çember Dişli",
+      "Tek Parçayı Kilitleyerek İleri ve Geri Vites Üreten Mekanizma"
+    ],
+    "description": "Otomatik şanzımanlarda ve hibrit güç aktarma sistemlerinde kullanılan planet (episiklik) dişli seti; merkezdeki güneş, etrafında dönen planetler ve dış çember dişliden oluşur. Hangi elemanın frenlenip hangisinin giriş yapıldığı değiştirilerek tek bir dişli grubundan yüksek tork, hızlanma (overdrive) ve geri vites elde edilir.",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#PlanetDişli",
+      "#OtomatikŞanzıman",
+      "#EpisiklikDişli",
+      "#Kinematik",
+      "#Shorts"
+    ],
+    "pinned_comment": "Gücü kesmeden fren ve kavramalarla vites değiştiren planet otomatik şanzıman mı, yoksa kontrolü tamamen sürücüde olan klasik manuel mi?"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "slug": "klima-acinca-cekis-dusmesi",
+  "title": "Klima Açınca Araba Neden Çekişten Düşer?",
+  "youtube_title": "Klima Açınca Araba Neden Çekişten Düşer! 5 Beygirlik Kayıp",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "AcCompressorScene",
+  "thumbnail": {
+    "frame": 850,
+    "headline": "KLİMA AÇINCA ÇEKİŞ NEDEN DÜŞER?",
+    "badge": "18 BAR BASINÇ • 5 BEYGİR YÜK"
+  },
+  "specs": {
+    "mechanism": "Krank Kasnağı, Elektromanyetik Kavrama ve Klima Kompresörü",
+    "compressor_power_hp": 5,
+    "high_pressure_bar": 18,
+    "warning": "Rölantide Aşırı Titreme veya Kilitlenme"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // ARABA NEDEN AĞIRLAŞIR?",
+      "callout": "ÇEKİŞ NEDEN DÜŞER?",
+      "callout_tone": "cyan",
+      "stat_badge": "KLİMA DÜĞMESİ",
+      "sfx": "lock",
+      "display_text": "Yokuşta klimayı açtığın an araba neden aniden ağırlaşır? Güç nereye gidiyor?",
+      "cues": [
+        {
+          "phrase": "gidiyor?",
+          "cue": "ac_hook_drag",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "clutch_engage",
+      "phase": "mechanism",
+      "hud_label": "02 // KAVRAMA KİLİTLENİR",
+      "callout": "KASNAĞA BAĞLANIR!",
+      "callout_tone": "amber",
+      "stat_badge": "V KAYIŞI YÜKÜ",
+      "sfx": "whoosh_mech",
+      "display_text": "Tuşa bastığında manyetik kavrama kilitlenir... klima kompresörü doğrudan kayışa bağlanır!",
+      "cues": [
+        {
+          "phrase": "kilitlenir...",
+          "cue": "ac_clutch_lock",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "bağlanır!",
+          "cue": "belt_load_transfer"
+        }
+      ]
+    },
+    {
+      "id": "hp_drain",
+      "phase": "mechanism",
+      "hud_label": "03 // 5 BEYGİRLİK YÜK",
+      "callout": "5 BEYGİR KAYIP!",
+      "callout_tone": "danger",
+      "stat_badge": "18 BAR GAZ SIKIŞTIRMA",
+      "sfx": "whoosh_mech",
+      "display_text": "Soğutma gazını yüksek basınca sıkıştırmak... tekerleğe giden güçten anında beş beygir çalar!",
+      "cues": [
+        {
+          "phrase": "beş",
+          "cue": "power_loss_5hp",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "çalar!",
+          "cue": "compressor_resistance"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // SOLLAMADA NE YAPMALI?",
+      "callout": "TAM GAZDA AYRILIR!",
+      "callout_tone": "green",
+      "stat_badge": "SERT SES VARSA SERVİS",
+      "sfx": "whoosh_mech",
+      "display_text": "Bu normaldir — modern araçlar tam gazda kompresörü otomatik ayırır! Ama metal sesi geliyorsa hemen baktır!",
+      "cues": [
+        {
+          "phrase": "ayırır!",
+          "cue": "wot_clutch_cutout",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "baktır!",
+          "cue": "compressor_knock_warn",
+          "sfx": "lock",
+          "callout": "METAL SESİ = SERVİS!",
+          "callout_tone": "danger"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Klima Açınca Araba Neden Çekişten Düşer! 5 Beygirlik Kayıp",
+      "Yokuşta Klimayı Kapatınca Araba Neden Fırlar? Kompresör Fiziği",
+      "Klima Motoru Bozar Mı? Elektromanyetik Kavrama Gerçeği"
+    ],
+    "description": "Klima düğmesine bastığınızda kompresörün önündeki elektromanyetik kavrama kilitlenir ve kompresörü V-kayışı üzerinden doğrudan krank miline bağlar. Klima gazını yüksek basınca sıkıştırmak sıcak havada motordan yaklaşık 5 beygir civarında mekanik güç çeker; özellikle küçük hacimli motorlarda çekiş düşmesi net hissedilir. Modern motor beyinleri sollama veya tam gaz anında kavramayı geçici olarak ayırır. Ancak klima açıldığında metalik vuruntu veya kayış cıyaklaması geliyorsa bilye ya da kompresör arızası için kontrol ettirin.",
+    "tags": [
+      "#otoklima",
+      "#çekişdüşmesi",
+      "#klimakompresörü",
+      "#motorperformansı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

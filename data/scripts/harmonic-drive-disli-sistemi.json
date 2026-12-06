@@ -1,0 +1,77 @@
+{
+  "slug": "harmonic-drive-disli-sistemi",
+  "title": "Harmonic Drive (Gerinim Dalgası Dişlisi)",
+  "code": "MECH-009 // HARMONIC DRIVE",
+  "subtitle": "ELİPTİK DALGA ÜRETECİ VE SIFIR BOŞLUK İNDİRGEME",
+  "scenes": [
+    {
+      "id": "hook",
+      "sceneCode": "S01",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Bir robot kol, hiç boşluk bırakmadan nasıl 100:1 tork üretir?",
+      "tts_text": "Bir robot kol ... hiç boşluk bırakmadan nasıl yüze bir tork üretir?",
+      "reading_text": "Bir **robot kol** / hiç **boşluk** bırakmadan / nasıl // **yüze bir** tork üretir?"
+    },
+    {
+      "id": "three_components",
+      "sceneCode": "S02",
+      "act": "mechanism",
+      "label": "ÜÇ ANA PARÇA",
+      "display_text": "İçeride üç parça vardır: Eliptik dalga üreteci, esnek metal dişli ve sabit dış halka.",
+      "tts_text": "İçeride üç parça vardır: Eliptik dalga üreteci, esnek metal dişli ... ve sabit dış halka.",
+      "reading_text": "İçeride **üç** parça vardır: / **Eliptik** dalga üreteci, / **esnek** metal dişli // ve **sabit** dış halka."
+    },
+    {
+      "id": "elastic_tooth_difference",
+      "sceneCode": "S03",
+      "act": "mechanism",
+      "label": "İKİ DİŞ FARKI",
+      "display_text": "Esnek dişli bükülür ve karşılıklı noktalarda dış halkaya kenetlenir. Arada yalnızca 2 diş farkı vardır.",
+      "tts_text": "Esnek dişli bükülür ve karşılıklı noktalarda dış halkaya kenetlenir. Arada yalnızca ... iki diş farkı vardır.",
+      "reading_text": "**Esnek** dişli bükülür / ve karşılıklı noktalarda dış halkaya kenetlenir. / Arada yalnızca // **iki diş** farkı vardır."
+    },
+    {
+      "id": "zero_backlash_reduction",
+      "sceneCode": "S04",
+      "act": "mechanism",
+      "label": "DEVASA İNDİRGEME",
+      "display_text": "Dalga üreteci bir tur döndüğünde esnek dişli sadece 2 diş geriye kayar. Sonuç 0 boşluk ve yüksek hassasiyet.",
+      "tts_text": "Dalga üreteci bir tur döndüğünde esnek dişli sadece iki diş geriye kayar. Sonuç sıfır boşluk ... ve yüksek hassasiyet.",
+      "reading_text": "Dalga üreteci **bir tur** döndüğünde / esnek dişli sadece **iki diş** geriye kayar. / Sonuç // **sıfır boşluk** / ve yüksek **hassasiyet**."
+    },
+    {
+      "id": "tradeoff",
+      "sceneCode": "S05",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden her şanzımanda yok? Esnek gövde her turda bükülür; yüksek devirde metal yorulması sınır çizer.",
+      "tts_text": "Peki neden her şanzımanda yok? Esnek gövde her turda bükülür ... yüksek devirde metal yorulması sınır çizer.",
+      "reading_text": "Peki neden her şanzımanda yok? / **Esnek** gövde her turda bükülür // yüksek devirde **metal yorulması** sınır çizer."
+    }
+  ],
+  "closing_hook": {
+    "sceneCode": "S06",
+    "display_text": "Sıfır boşluk hassasiyeti mi, ağır yük dayanıklılığı mı?",
+    "tts_text": "Sıfır boşluk hassasiyeti mi ... ağır yük dayanıklılığı mı?",
+    "reading_text": "**Sıfır boşluk** hassasiyeti mi // **ağır yük** dayanıklılığı mı?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Çeliği Bükerek 100:1 Tork Üreten Dişli: Harmonic Drive Nasıl Çalışır?",
+      "Robot Kollarda Neden Boşluk Olmaz? Gerinim Dalgası Dişlisi Sırrı",
+      "Sadece 2 Diş Farkıyla Devasa İndirgeme: Harmonic Drive Mekaniği"
+    ],
+    "description": "Harmonic Drive (Gerinim Dalgası Dişlisi), eliptik bir dalga üreteciyle ince duvarlı esnek metal dişliyi deforme ederek sabit dış halkaya karşılıklı iki noktadan kenetler. Esnek dişlide dış halkaya göre 2 diş eksik olduğu için girişteki her tam turda çıkış yalnızca 2 diş ters yöne ilerler; böylece sıfır boşluk (zero backlash) ve yüksek tork indirgemesi sağlanır.",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#HarmonicDrive",
+      "#Robotik",
+      "#DişliMekaniği",
+      "#Kinematik",
+      "#MekanikTasarım",
+      "#Shorts"
+    ],
+    "pinned_comment": "Milimetrik hassasiyet ve sıfır boşluk sunan esnek Harmonic Drive mı, yoksa darbeli ağır yüklere dayanan klasik planet dişli mi?"
+  }
+}

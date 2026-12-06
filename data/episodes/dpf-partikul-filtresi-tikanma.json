@@ -1,0 +1,105 @@
+{
+  "slug": "dpf-partikul-filtresi-tikanma",
+  "title": "Dizel Araç Şehir İçinde Neden Çekişten Düşer?",
+  "youtube_title": "Dizel Araç Şehir İçinde Neden Çekişten Düşer! 600°C Partikül Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "DpfRegenScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "DİZEL PARTİKÜL FİLTRESİ NEDEN TIKANIYOR?",
+    "badge": "600°C REJENERASYON • EGZOZ GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Dizel Partikül Filtresi (DPF) ve Aktif Termal Rejenerasyon",
+    "regen_temp_c": 600,
+    "drive_minutes": 15,
+    "warning": "Sürekli Yanan Sarı Filtre Lambası"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // DİZEL NEDEN TIKANIR?",
+      "callout": "ÇEKİŞ NEDEN DÜŞÜYOR?",
+      "callout_tone": "cyan",
+      "stat_badge": "ŞEHİR İÇİ DİZEL",
+      "sfx": "lock",
+      "display_text": "Dizel aracın şehir içinde kullanıldıkça neden çekişten düşüp ikaz lambası yakıyor?",
+      "cues": [
+        {
+          "phrase": "yakıyor?",
+          "cue": "dpf_hook_clog",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "soot_clog",
+      "phase": "mechanism",
+      "hud_label": "02 // KURUM GÖZENEĞİ TIKAR",
+      "callout": "EGZOZ ISINAMIYOR!",
+      "callout_tone": "amber",
+      "stat_badge": "KURUM BİRİKİMİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Kısa mesafede egzoz ısınamaz... kurum partikül filtresinin gözeneklerini adım adım tıkar!",
+      "cues": [
+        {
+          "phrase": "tıkar!",
+          "cue": "dpf_pores_blocked",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "regen_600c",
+      "phase": "mechanism",
+      "hud_label": "03 // 600°C KURUM YAKMA",
+      "callout": "600°C ŞARTTIR!",
+      "callout_tone": "danger",
+      "stat_badge": "TERMAL TEMİZLİK",
+      "sfx": "whoosh_mech",
+      "display_text": "Filtrenin kendi kendini temizlemesi için... egzoz sıcaklığının 600 dereceye çıkması şarttır!",
+      "cues": [
+        {
+          "phrase": "600",
+          "cue": "dpf_regen_600c",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // 15 DAKİKA SABİT SÜR",
+      "callout": "15 DK ÇEVRE YOLU SÜR!",
+      "callout_tone": "green",
+      "stat_badge": "SÖNMÜYORSA SERVİS",
+      "sfx": "whoosh_mech",
+      "display_text": "Ayda bir 15 dakika sabit devirle çevre yolunda sür! Sarı filtre ışığı sönmezse hemen servise git!",
+      "cues": [
+        {
+          "phrase": "git!",
+          "cue": "dpf_service_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Dizel Araç Şehir İçinde Neden Çekişten Düşer! 600°C Partikül Gerçeği",
+      "DPF Lambası Neden Yanar? Partikül Filtresi Nasıl Açılır",
+      "Kısa Mesafe Dizel Kullanmanın Gizli Masrafı!"
+    ],
+    "description": "Dizel araçlar sürekli kısa mesafe ve düşük devirli şehir trafiğinde kullanıldığında egzoz sıcaklığı yeterince yükselemez ve kurum tanecikleri partikül filtresini (DPF) tıkar. Kurumun küle dönüşüp filtreden temizlenebilmesi (rejenerasyon) için egzoz sıcaklığının yaklaşık 600°C seviyesine çıkması gerekir. Ayda bir kez uygun yolda 15-20 dakika sabit 2.500 devir civarında sürüş yapın; uyarı lambası sönmüyorsa servise başvurun.",
+    "tags": [
+      "#dpf",
+      "#partikülfiltresi",
+      "#dizel",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

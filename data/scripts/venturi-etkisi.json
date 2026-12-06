@@ -1,0 +1,78 @@
+{
+  "slug": "venturi-etkisi",
+  "title": "Venturi Etkisi: Daralan Boruda Basınç Neden Düşer?",
+  "code": "MECH-011 // VENTURI EFFECT",
+  "subtitle": "BERNOULLİ ENERJİ DENGESİ VE DARALAN BOĞAZDA VAKUM",
+  "require_human_audio": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "sceneCode": "S01",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Boru daraldıkça hız artar; ama basınç neden yükselmek yerine düşer?",
+      "tts_text": "Boru daraldıkça hız artar ... ama basınç neden yükselmek yerine düşer?",
+      "reading_text": "Boru **daraldıkça** hız artar // ama **basınç** neden yükselmek yerine düşer?"
+    },
+    {
+      "id": "continuity_speedup",
+      "sceneCode": "S02",
+      "act": "mechanism",
+      "label": "DARALAN BOĞAZ",
+      "display_text": "Aynı akış debisi dar kesitten geçmek için hızlanır. Boğazda hız 3 katına çıkabilir.",
+      "tts_text": "Aynı akış debisi dar kesitten geçmek için hızlanır. Boğazda hız ... üç katına çıkabilir.",
+      "reading_text": "Aynı **akış debisi** dar kesitten geçmek için hızlanır. / **Boğazda** hız // **üç katına** çıkabilir."
+    },
+    {
+      "id": "pressure_drop",
+      "sceneCode": "S03",
+      "act": "mechanism",
+      "label": "BASINÇ DÜŞÜŞÜ",
+      "display_text": "Toplam enerji korunur: Kinetik enerji büyüyünce statik basınç zorunlu olarak düşer.",
+      "tts_text": "Toplam enerji korunur. Kinetik enerji büyüyünce statik basınç ... zorunlu olarak düşer.",
+      "reading_text": "**Toplam enerji** korunur. / **Kinetik enerji** büyüyünce // **statik basınç** zorunlu olarak düşer."
+    },
+    {
+      "id": "fuel_suction",
+      "sceneCode": "S04",
+      "act": "mechanism",
+      "label": "VAKUM EMİŞİ",
+      "display_text": "Boğaz basıncı dış havanın altına iner. Karbüratör yakıtı pompa olmadan yukarı emer.",
+      "tts_text": "Boğaz basıncı dış havanın altına iner. Karbüratör yakıtı ... pompa olmadan yukarı emer.",
+      "reading_text": "**Boğaz basıncı** dış havanın altına iner. / **Karbüratör** yakıtı // **pompa olmadan** yukarı emer."
+    },
+    {
+      "id": "tradeoff",
+      "sceneCode": "S05",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden enjeksiyona geçildi? Dar boğaz hava direnci yaratır ve yakıt karışımı hassas ayarlanamaz.",
+      "tts_text": "Peki neden enjeksiyona geçildi? Dar boğaz hava direnci yaratır ... ve yakıt karışımı hassas ayarlanamaz.",
+      "reading_text": "Peki neden **enjeksiyona** geçildi? / **Dar boğaz** hava direnci yaratır // ve **yakıt karışımı** hassas ayarlanamaz."
+    }
+  ],
+  "closing_hook": {
+    "sceneCode": "S06",
+    "display_text": "Saf akışkan mekaniği mi, elektronik yakıt enjeksiyonu mu?",
+    "tts_text": "Saf akışkan mekaniği mi ... elektronik yakıt enjeksiyonu mu?",
+    "reading_text": "Saf **akışkan mekaniği** mi // **elektronik yakıt enjeksiyonu** mu?"
+  },
+  "publish_meta": {
+    "titles": [
+      "Boru Daralınca Basınç Neden Artmaz, Düşer? Venturi Etkisi",
+      "Karbüratör Yakıtı Pompa Olmadan Nasıl Emer? Venturi Fiziği",
+      "Venturi Tüpünde Hız 3 Kat Artarken Basınç Neden Çöker?"
+    ],
+    "description": "Bir boru daraldığında çoğu kişi basıncın artacağını düşünür; oysa akışkanlar mekaniğinde tam tersi olur. Aynı debideki hava dar boğazdan geçebilmek için hızlanır; Bernoulli enerji korunumu gereği artan kinetik enerji, statik basıncı düşürür. Karbüratörler tam bu vakum farkıyla yakıtı pompa olmadan emiş hattına çeker.",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#VenturiEtkisi",
+      "#Bernoulli",
+      "#AkışkanlarMekaniği",
+      "#Karbüratör",
+      "#Fizik",
+      "#Shorts"
+    ],
+    "pinned_comment": "Pompasız saf akışkan fiziğiyle çalışan klasik karbüratör mü, yoksa her çevrimde milisaniye hassasiyetli elektronik enjeksiyon mu?"
+  }
+}

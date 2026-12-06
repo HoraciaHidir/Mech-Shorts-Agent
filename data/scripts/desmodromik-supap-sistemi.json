@@ -1,0 +1,65 @@
+{
+  "slug": "desmodromik-supap-sistemi",
+  "title": "Ducati Neden Supap Yayı Kullanmaz? Desmodromik Sistem",
+  "code": "MECH-002 // DESMODROMIC",
+  "subtitle": "YAYSIZ POZİTİF SUPAP KONTROLÜ",
+  "scenes": [
+    {
+      "id": "hook",
+      "act": "hook",
+      "label": "KANCA",
+      "display_text": "Yarış motorları 16.000 RPM'de supap yaylarını neden parçalar? Ducati yay yerine ne kullanır?",
+      "tts_text": "Yarış motorları on altı bin devirde supap yaylarını neden parçalar? Dukati yay yerine ne kullanır?"
+    },
+    {
+      "id": "valve_float_limit",
+      "act": "mechanism",
+      "label": "YAY LİMİTİ",
+      "display_text": "Klasik motorda supabı kam açar, çelik yay kapatır. 12.000 RPM üstünde yay yetişemez; supap havada kalıp pistona çarpar.",
+      "tts_text": "Klasik motorda supabı kam açar, çelik yay kapatır. On iki bin devir üstünde yay yetişemez; supap havada kalıp pistona çarpar."
+    },
+    {
+      "id": "desmo_twin_cams",
+      "act": "mechanism",
+      "label": "ÇİFT KAM",
+      "display_text": "Desmodromik sistemde tek supap için iki ayrı kam ve iki külbütör çalışır. Açma kamı iter, kapama kamı supabı mekanik geri çeker.",
+      "tts_text": "Dezmodromik sistemde tek supap için iki ayrı kam ve iki külbütör çalışır. Açma kamı iter, kapama kamı supabı mekanik geri çeker."
+    },
+    {
+      "id": "zero_float_precision",
+      "act": "mechanism",
+      "label": "HASSASİYET",
+      "display_text": "Yay olmadığı için 16.000 RPM'de bile sapma 0 mm kalır, motor yüksek devirde güç kaybetmez.",
+      "tts_text": "Yay olmadığı için on altı bin devirde bile sapma sıfır milimetre kalır, motor yüksek devirde güç kaybetmez."
+    },
+    {
+      "id": "tradeoff",
+      "act": "tradeoff",
+      "label": "BEDEL",
+      "display_text": "Peki neden her araçta yok? Supap başına 1 yerine 2 kam ve 0.05 mm şim ayarı gerekir; bakım maliyeti katlanır.",
+      "tts_text": "Peki neden her araçta yok? Supap başına bir yerine iki kam ve sıfır virgül sıfır beş milimetre şim ayarı gerekir; bakım maliyeti katlanır."
+    }
+  ],
+  "closing_hook": {
+    "display_text": "Yüksek devir tutkusu mu, düşük bakım mı?",
+    "tts_text": "Yüksek devir tutkusu mu ... düşük bakım mı?"
+  },
+  "publish_meta": {
+    "titles": [
+      "16.000 RPM'de Yayları Kıran Devir: Ducati'nin Desmodromik Sırrı",
+      "Supap Yayı Olmadan Motor Nasıl Çalışır? Desmodromik Mekanizma",
+      "0 mm Supap Sapması: Yarış Motorlarında Çift Kam Mühendisliği"
+    ],
+    "description": "Yüksek devirli motorlarda klasik helezon supap yayları 12.000 RPM sonrasında rezonansa girip supabı zamanında kapatamaz (valve float). Ducati'nin kullandığı Desmodromik sistem ise her supap için biri açan diğeri kapatan iki ayrı kam ve iki külbütör kullanarak yayı tamamen ortadan kaldırır. Peki 0.05 mm şim ayarı ve parça karmaşıklığı yüzünden neden her otomobilde kullanılmaz?",
+    "hashtags": [
+      "#MakineMühendisliği",
+      "#Desmodromik",
+      "#Ducati",
+      "#MotorMekanizması",
+      "#Kinematik",
+      "#OtomotivMühendisliği",
+      "#Shorts"
+    ],
+    "pinned_comment": "16.000 devir çeviren yaysız Desmodromik mekanizma mı, yoksa 0.05 mm şim ayarı derdi olmayan klasik yaylı motor mu? Garajınızda hangisini seçerdiniz?"
+  }
+}

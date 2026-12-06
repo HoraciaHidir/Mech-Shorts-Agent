@@ -1,0 +1,136 @@
+{
+  "slug": "turbo-hemen-stop-etmek",
+  "title": "Turbo Motorlu Arabayı Yüksek Devirden Sonra Hemen Stop Edersen Ne Olur?",
+  "youtube_title": "Turbolu Arabayı Hemen Stop Edersen Ne Olur! Turbo Neden Yanar?",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "TurboStopScene",
+  "thumbnail": {
+    "frame": 1070,
+    "headline": "HEMEN STOP ETME! TURBO MİLİ YANAR",
+    "badge": "200.000 DEVİR • YAĞ KARBONLAŞMASI"
+  },
+  "specs": {
+    "mechanism": "Egzoz Gazlı Turboşarj ve Hidrodinamik Yağlama Yatağı",
+    "max_shaft_rpm": 200000,
+    "exhaust_temp_c": 900,
+    "idle_cooldown_sec": "20-30"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // KONTAĞI KAPATMA!",
+      "callout": "KONTAĞI KAPATMA!",
+      "callout_tone": "danger",
+      "stat_badge": "900°C EGZOZ",
+      "sfx": "lock",
+      "display_text": "Gazlayıp kontağı hemen kapattın — az önce turbonu mu yaktın?",
+      "cues": [
+        {
+          "phrase": "yaktın?",
+          "cue": "hot_shutdown_flash",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "turbo_200k",
+      "phase": "mechanism",
+      "hud_label": "02 // 200.000 DEVİR HIZ",
+      "callout": "200.000 DEVİR HIZ",
+      "callout_tone": "cyan",
+      "stat_badge": "200.000 DEVİR/DK",
+      "sfx": "whoosh_mech",
+      "display_text": "Kızgın egzozla turbo mili dakikada tam 200.000 devir döner!",
+      "cues": [
+        {
+          "phrase": "200.000",
+          "cue": "turbo_max_rpm"
+        }
+      ]
+    },
+    {
+      "id": "oil_cut_inertia",
+      "phase": "mechanism",
+      "hud_label": "03 // YAĞ POMPASI DURDU",
+      "callout": "YAĞ POMPASI DURDU",
+      "callout_tone": "amber",
+      "stat_badge": "0 BAR BASINÇ",
+      "sfx": "whoosh_mech",
+      "display_text": "Kontağı kapattığın an yağ pompası durur... ancak mil ataletle dönmeye devam eder!",
+      "cues": [
+        {
+          "phrase": "durur...",
+          "cue": "oil_pump_off",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "ataletle",
+          "cue": "inertia_spin_dry",
+          "callout": "ATALETLE DÖNÜŞ",
+          "callout_tone": "amber"
+        }
+      ]
+    },
+    {
+      "id": "coking_damage",
+      "phase": "mechanism",
+      "hud_label": "04 // YAĞ KARBONLAŞMASI",
+      "callout": "YAĞ KARBONLAŞMASI",
+      "callout_tone": "danger",
+      "stat_badge": "COKING RİSKİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Yağsız yatakta — metal sürtünmesi başlar... kızgın yağ karbonlaşıp yatağı kavurur!",
+      "cues": [
+        {
+          "phrase": "metal",
+          "cue": "metal_friction",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "karbonlaşıp",
+          "cue": "bearing_overheat_glow"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "05 // 20-30 SN BEKLE",
+      "callout": "20-30 SN BEKLE",
+      "callout_tone": "green",
+      "stat_badge": "RÖLANTİDE SOĞUT",
+      "sfx": "whoosh_mech",
+      "display_text": "Stop etmeden 20-30 saniye rölantide bekle — akan taze yağ turboyu kurtarsın!",
+      "cues": [
+        {
+          "phrase": "rölantide",
+          "cue": "idle_oil_restore",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "kurtarsın!",
+          "cue": "turbo_saved_cool"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Turbolu Arabayı Hemen Stop Edersen Ne Olur! Turbo Neden Yanar?",
+      "Kontağı Hemen Kapatma! 200.000 Devir Turbo Neden Rölanti İster?",
+      "Turbo Arızasının Gizli Sebebi: Yağ Karbonlaşması (Coking) Nedir?"
+    ],
+    "description": "Uzun yoldan veya yüksek devirden gelip turbolu aracı anında stop ettiğinizde yağ pompası aynı saniyede durur; ancak dakikada 200.000 devir dönen turbo mili ataletle dönmeye devam eder. Yağsız kalan kızgın yatakta metal metale sürtünme ve yağ karbonlaşması (coking) oluşarak turbo milini aşındırır. Stop etmeden önce sadece 20-30 saniye rölantide beklemek yağ dolaşımını koruyarak turboyu soğutur.",
+    "tags": [
+      "#turbo",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#motoryağı",
+      "#arızatespit",
+      "#sürücübilgisi",
+      "#shorts"
+    ]
+  }
+}

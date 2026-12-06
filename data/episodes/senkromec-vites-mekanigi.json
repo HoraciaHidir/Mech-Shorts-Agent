@@ -1,0 +1,120 @@
+{
+  "slug": "senkromec-vites-mekanigi",
+  "title": "Senkromeç Halkası Vites Geçişinde Dişlileri Nasıl Eşitler?",
+  "youtube_title": "Farklı Hızdaki Vites Dişlileri Nasıl Kilitlenir! Senkromeç Fiziği",
+  "category": "Otomotiv Mekanizmaları",
+  "scene_component": "SynchromeshScene",
+  "thumbnail": {
+    "frame": 780,
+    "headline": "DİŞLİLER KIRILMADAN NASIL KİLİTLENİR!",
+    "badge": "PİRİNÇ SENKROMEÇ • 0 ÇARPMA"
+  },
+  "specs": {
+    "mechanism": "Sarı Pirinç Konik Senkromeç ve Kilitleme Manşonu",
+    "gear_rpm": 2400,
+    "shaft_rpm_initial": 800
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // DİŞLİ PARADOKSU",
+      "callout": "DİŞLİ NEDEN KIRILMAZ?",
+      "callout_tone": "cyan",
+      "stat_badge": "2.400 DEVİR",
+      "sfx": "lock",
+      "display_text": "Farklı hızda dönen iki vites dişlisi — neden kırılmadan kilitlenir?",
+      "cues": [
+        {
+          "phrase": "kilitlenir?",
+          "cue": "synchro_hook_tease"
+        }
+      ]
+    },
+    {
+      "id": "speed_mismatch",
+      "phase": "mechanism",
+      "hud_label": "02 // DEVİR FARKI VAR",
+      "callout": "DEVİR FARKI VAR",
+      "callout_tone": "amber",
+      "stat_badge": "800 vs 2.400",
+      "sfx": "whoosh_mech",
+      "display_text": "Sen vitesi iterken dişli 2.400 devirde — çıkış mili ise bambaşka döner!",
+      "cues": [
+        {
+          "phrase": "2.400",
+          "cue": "speed_mismatch_show"
+        }
+      ]
+    },
+    {
+      "id": "brass_cone_friction",
+      "phase": "mechanism",
+      "hud_label": "03 // PİRİNÇ KONİ EŞİTLER",
+      "callout": "PİRİNÇ KONİ EŞİTLER",
+      "callout_tone": "amber",
+      "stat_badge": "KONİK FREN",
+      "sfx": "whoosh_mech",
+      "display_text": "Sarı pirinç senkromeç önce koniğe sürter — devirleri anında eşitler!",
+      "cues": [
+        {
+          "phrase": "sürter",
+          "cue": "cone_friction_contact",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "sleeve_lock",
+      "phase": "mechanism",
+      "hud_label": "04 // SESSİZ KİLİTLEME",
+      "callout": "SESSİZ KİLİTLEME",
+      "callout_tone": "green",
+      "stat_badge": "0 ΔDEVİR",
+      "sfx": "whoosh_mech",
+      "display_text": "Hızlar eşitlenince kayar manşon vitesi sessizce kilitler.",
+      "cues": [
+        {
+          "phrase": "kilitler.",
+          "cue": "dog_clutch_locked",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "05 // VİTES CIRTLIYOR MU?",
+      "callout": "KONİ AŞINMIŞ OLABİLİR",
+      "callout_tone": "danger",
+      "stat_badge": "DEBRİYAJA TAM BAS",
+      "sfx": "whoosh_mech",
+      "display_text": "Vites cırtlıyorsa pirinç halka aşınmıştır — debriyaja tam bas, vitesi zorlama!",
+      "cues": [
+        {
+          "phrase": "zorlama!",
+          "cue": "wear_warning",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Farklı Hızdaki Vites Dişlileri Nasıl Kilitlenir! Senkromeç Fiziği",
+      "Vites Atarken Şanzıman Neden Cırtlar? Pirinç Senkromeç Halkası!",
+      "Manuel Şanzımandaki Gizli Debriyaj: Senkromeç Nasıl Çalışır?"
+    ],
+    "description": "Manuel şanzımanda farklı hızlarda dönen mil ve vites dişlisi doğrudan geçmeye çalışsa dişliler parçalanırdı. Sarı pirinç senkromeç halkası önce konik sürtünme yüzeyiyle devirleri eşitler, ardından kayar manşonun sessizce kilitlenmesine izin verir. Vites geçişinde cırtlama duyuyorsanız pirinç senkromeç konisi aşınmış olabilir; debriyaja tam basıp vitesi zorlamadan geçin.",
+    "tags": [
+      "#senkromeç",
+      "#manuelşanzıman",
+      "#otomobil",
+      "#mekanik",
+      "#arızatespit",
+      "#sürücübilgisi",
+      "#makinemühendisliği",
+      "#shorts"
+    ]
+  }
+}

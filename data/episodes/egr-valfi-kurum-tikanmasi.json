@@ -1,0 +1,105 @@
+{
+  "slug": "egr-valfi-kurum-tikanmasi",
+  "title": "EGR Valfi Neden Tıkanır ve Tekleme Yapar?",
+  "youtube_title": "EGR Valfi Neden Tıkanır ve Tekleme Yapar! Egzoz Geri Dönüş Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "EgrValveScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "EGR VALFİ NEDEN TIKANIYOR?",
+    "badge": "%15 EGZOZ GERİ DÖNÜŞ • KURUM GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Egzoz Gazı Geri Dönüş (EGR) Valfi ve Emme Kurumu",
+    "recirc_pct": 15,
+    "failure_mode": "Valfin Açık veya Kapalı Konumda Sıkışması",
+    "warning": "Rölantide Tekleme ve Siyah Duman"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // MOTOR NEDEN TEKLER?",
+      "callout": "EGR NEDEN BOZULUR?",
+      "callout_tone": "cyan",
+      "stat_badge": "ÇEKİŞ KAYBI",
+      "sfx": "lock",
+      "display_text": "Dizel ya da benzinli aracın gaza ilk bastığın anda neden boğulup tekleme yapar?",
+      "cues": [
+        {
+          "phrase": "yapar?",
+          "cue": "egr_hook_stumble",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "recirc_15",
+      "phase": "mechanism",
+      "hud_label": "02 // %15 EGZOZ GERİ DÖNÜŞÜ",
+      "callout": "%15 GAZ GERİ DÖNER!",
+      "callout_tone": "amber",
+      "stat_badge": "YANMA ISISI DÜŞÜRÜLÜR",
+      "sfx": "whoosh_mech",
+      "display_text": "Motor emisyonu düşürmek için yanan egzozun yüzde on beşini valfle emmeye geri gönderir!",
+      "cues": [
+        {
+          "phrase": "gönderir!",
+          "cue": "egr_recirc_15",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "soot_jam",
+      "phase": "mechanism",
+      "hud_label": "03 // KURUM VALFİ KİLİTLER",
+      "callout": "VALF AÇIK SIKIŞIR!",
+      "callout_tone": "danger",
+      "stat_badge": "KATRAN VE KURUM",
+      "sfx": "whoosh_mech",
+      "display_text": "Ama is ve yağ buharı birleşince taş gibi katran olur — valf açık konumda sıkışıp motoru boğar!",
+      "cues": [
+        {
+          "phrase": "boğar!",
+          "cue": "egr_stuck_open",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // ARIZA VARSA TEMİZLET",
+      "callout": "TEMİZLETMEYİ GECİKTİRME!",
+      "callout_tone": "green",
+      "stat_badge": "İPTAL ETME, ONAR",
+      "sfx": "whoosh_mech",
+      "display_text": "Haftada bir uzun yolda yüksek devirle sür! Siyah duman veya rölanti dalgalanması varsa valfi mutlaka söktürüp temizlet!",
+      "cues": [
+        {
+          "phrase": "temizlet!",
+          "cue": "egr_clean_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "EGR Valfi Neden Tıkanır ve Tekleme Yapar! Egzoz Geri Dönüş Gerçeği",
+      "Motor Boğuluyorsa Suçlu EGR Olabilir! Kurum ve Katran Gerçeği",
+      "EGR Valfi İptal Edilir Mi? Doğru Mekanik Çözüm"
+    ],
+    "description": "EGR (Egzoz Gazı Geri Dönüş) valfi, yanma sıcaklığını düşürüp emisyonu azaltmak amacıyla egzoz gazının yaklaşık %15'ini tekrar emme manifolduna yönlendirir. Kısa mesafe kullanımda egzoz isi ve karter yağ buharı valf üzerinde katran oluşturarak klepeyi açık konumda kilitleyebilir; bu durumda motora temiz oksijen giremez ve araç tekleme, çekiş kaybı ve siyah duman yapar. Belirti varsa valfi temizletin.",
+    "tags": [
+      "#egr",
+      "#egzoz",
+      "#motorbakımı",
+      "#tekleme",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

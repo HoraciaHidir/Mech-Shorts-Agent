@@ -1,0 +1,105 @@
+{
+  "slug": "enjektor-tikanmasi-kotu-yakit",
+  "title": "Ucuz Yakıt Enjektörü Nasıl Bozar? 2000 Bar İğne Gerçeği",
+  "youtube_title": "Ucuz Yakıt Enjektörü Nasıl Bozar! 2000 Bar İğne Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "InjectorSprayScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "UCUZ YAKIT ENJEKTÖRÜ BOZAR MI?",
+    "badge": "2000 BAR BASINÇ • PİSTON ERİME RİSKİ"
+  },
+  "specs": {
+    "mechanism": "2000 Bar Common-Rail Enjektör İğnesi ve Kötü Atomizasyon Riski",
+    "pressure_bar": 2000,
+    "nozzle_micron": 120,
+    "warning": "Sabah Şakırtılı Çalışma ve Beyaz/Siyah Duman"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // HER MAZOT AYNI MI?",
+      "callout": "ENJEKTÖR NEDEN BOZULUR?",
+      "callout_tone": "cyan",
+      "stat_badge": "YAKIT KALİTESİ",
+      "sfx": "lock",
+      "display_text": "Bütün istasyonlardaki yakıt aslında aynı mı yoksa kalitesiz yakıt enjektörü gerçekten öldürür mü?",
+      "cues": [
+        {
+          "phrase": "öldürür mü?",
+          "cue": "injector_hook_cheap",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "pressure_2000",
+      "phase": "mechanism",
+      "hud_label": "02 // 2000 BAR BASINÇLI İĞNE",
+      "callout": "2000 BAR BASINÇ!",
+      "callout_tone": "amber",
+      "stat_badge": "SAÇ TELİNDEN İNCE DELİK",
+      "sfx": "whoosh_mech",
+      "display_text": "Modern enjektörler iki bin bar basınçla... saç telinden ince deliklerden yakıtı sis gibi püskürtür!",
+      "cues": [
+        {
+          "phrase": "püskürtür!",
+          "cue": "atomized_mist_2000",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "drip_melt",
+      "phase": "mechanism",
+      "hud_label": "03 // SİS BOZULURSA PİSTON ERİR",
+      "callout": "SİS YERİNE DAMLATIR!",
+      "callout_tone": "danger",
+      "stat_badge": "PİSTON DELİNME RİSKİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Su ve tortu iğneyi çizer — sis yerine yakıt damla gibi akınca piston tepesi lokal yanıp delinir!",
+      "cues": [
+        {
+          "phrase": "delinir!",
+          "cue": "injector_drip_melt",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // FİLTREYİ GECİKTİRME",
+      "callout": "FİLTREYİ ZAMANINDA DEĞİŞTİR!",
+      "callout_tone": "green",
+      "stat_badge": "ŞAKIRTI VARSA TEST",
+      "sfx": "whoosh_mech",
+      "display_text": "Bilindik istasyon kullan ve yakıt filtresini asla aksatma! Sabah motorda vuruntulu şakırtı varsa enjektör ölçtür!",
+      "cues": [
+        {
+          "phrase": "ölçtür!",
+          "cue": "injector_test_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Ucuz Yakıt Enjektörü Nasıl Bozar! 2000 Bar İğne Gerçeği",
+      "Enjektör İşemesi Pistonu Nasıl Eriter? Common-Rail Fiziği",
+      "Yakıt Filtresi Neden En Kritik Parçadır?"
+    ],
+    "description": "Common-Rail dizel ve direkt enjeksiyonlu benzinli motorlarda enjektörler yakıtı yaklaşık 2.000 bar basınçta saç telinden ince mikro deliklerden sisleştirir. Kalitesiz veya sulu yakıt bu hassas iğneyi çizerek yağlamasını bozar; püskürtme sisleşemeyip damlama yaptığında piston tepesi aşırı ısınıp eriyebilir. Güvenilir istasyon seçin ve yakıt filtresini zamanında değiştirin.",
+    "tags": [
+      "#enjektör",
+      "#yakıt",
+      "#dizel",
+      "#yakıtfiltresi",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

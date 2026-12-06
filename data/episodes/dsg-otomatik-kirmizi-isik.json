@@ -1,0 +1,110 @@
+{
+  "slug": "dsg-otomatik-kirmizi-isik",
+  "title": "Kırmızı Işıkta Otomatik Vitesi N Konumuna Almak Doğru Mu?",
+  "youtube_title": "Kırmızı Işıkta Otomatik Vitesi N'ye Almak Zararlı Mı! Kavrama Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "DctClutchScene",
+  "thumbnail": {
+    "frame": 860,
+    "headline": "IŞIKTA N'YE ALMAK ZARARLI MI?",
+    "badge": "FRENDE KAVRAMA AYRILIR • ŞANZIMAN GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Çift Kavramalı Otomatik Şanzıman ve Fren Sinyali",
+    "idle_creep_bar": 0,
+    "switch_cycle_wear": "Gereksiz Mekatronik Döngüsü",
+    "warning": "Sürekli D-N-D Değişimi"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // IŞIKTA BOŞA ALINIR MI?",
+      "callout": "IŞIKTA BOŞA ALINIR MI?",
+      "callout_tone": "cyan",
+      "stat_badge": "OTOMATİK VİTES",
+      "sfx": "lock",
+      "display_text": "Kırmızı ışıkta otomatik vitesi boşa almak şanzımanı korur mu yoksa daha mı çok yorar?",
+      "cues": [
+        {
+          "phrase": "yorar?",
+          "cue": "dct_hook_light",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "brake_decouple",
+      "phase": "mechanism",
+      "hud_label": "02 // FREN KAVRAMAYI AYIRIR",
+      "callout": "FRENDE ZATEN AYRILIR!",
+      "callout_tone": "green",
+      "stat_badge": "SIFIR SÜRTÜNME",
+      "sfx": "whoosh_mech",
+      "display_text": "Modern otomatik araçta frene tam bastığında şanzıman beyni kavramayı zaten milimetrik ayırır!",
+      "cues": [
+        {
+          "phrase": "ayırır!",
+          "cue": "brake_disengage_clutch",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "cycle_wear",
+      "phase": "mechanism",
+      "hud_label": "03 // SÜREKLİ D-N-D YÜKÜ",
+      "callout": "VALFLERİ YORAR!",
+      "callout_tone": "danger",
+      "stat_badge": "İKİ KAT ÇEVRİM",
+      "sfx": "whoosh_mech",
+      "display_text": "Sen her ışıkta vitesle oynarsan kavramayı boşuna indirip bindirir — mekatronik valflerini iki kat yorarsın!",
+      "cues": [
+        {
+          "phrase": "yorarsın!",
+          "cue": "double_actuation_wear",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // NE ZAMAN BOŞA ALINIR?",
+      "callout": "FRENDE TUT YETER!",
+      "callout_tone": "amber",
+      "stat_badge": "UZUN BEKLEMEDE BOŞ",
+      "sfx": "whoosh_mech",
+      "display_text": "Kısa ışıklarda vitesi hiç elleme, ayağın frende dursun! Sadece iki dakikadan uzun bekleyeceksen boşa al!",
+      "cues": [
+        {
+          "phrase": "dursun!",
+          "cue": "stay_in_drive_short",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "al!",
+          "cue": "long_wait_neutral",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Kırmızı Işıkta Otomatik Vitesi N'ye Almak Zararlı Mı! Kavrama Gerçeği",
+      "Otomatik Araç Işıkta D'de Mi Kalmalı N'de Mi? Şanzıman Gerçeği",
+      "Çift Kavrama Şanzımanda Işık Bekleme Hatası!"
+    ],
+    "description": "Çift kavramalı (DSG/DCT) ve modern tork konvertörlü otomatik araçlarda frene tam bastığınızda şanzıman kontrol ünitesi kavrama basıncını sıfıra yakın tutarak sürtünmeyi otomatik keser. Her 20-30 saniyelik kırmızı ışıkta vitesi D ile N arasında oynatmak kavramayı ve mekatronik valfleri gereksiz yere iki kat çalıştırır. Normal şehir ışıklarında vitesi D konumunda bırakıp frene basmak yeterlidir; yalnızca birkaç dakikayı aşan uzun beklemelerde N veya P konumuna geçmek daha doğrudur.",
+    "tags": [
+      "#otomatikvites",
+      "#dsg",
+      "#çiftkavrama",
+      "#şanzıman",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "akuyu-bitiren-kisa-mesafe",
+  "title": "Kısa Mesafe Sürmek Aküyü Neden Bitirir?",
+  "youtube_title": "Kısa Mesafe Sürmek Aküyü Neden Bitirir! 15 Dakika Şarj Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "AlternatorChargeScene",
+  "thumbnail": {
+    "frame": 840,
+    "headline": "KISA MESAFE AKÜYÜ BİTİRİYOR!",
+    "badge": "250 AMPER MARŞ = 15 DK ŞARJ • AKÜ GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Marş Motoru 250A Deşarjı vs Alternatör Şarj Geri Kazanım Süresi",
+    "starter_draw_a": 250,
+    "recovery_minutes": 15,
+    "warning": "Yavaş Marş ve Kış Sabahı Boş Akü"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // 5 DAKİKA SÜRÜŞ RİSKİ",
+      "callout": "AKÜ NEDEN BİTİYOR?",
+      "callout_tone": "cyan",
+      "stat_badge": "KISA MESAFE",
+      "sfx": "lock",
+      "display_text": "Her gün beş dakikalık çok kısa mesafeler sürmek... akünün ömrünü neden hızla bitirir?",
+      "cues": [
+        {
+          "phrase": "bitirir?",
+          "cue": "short_trip_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "starter_250a",
+      "phase": "mechanism",
+      "hud_label": "02 // TEK MARŞTA 250 AMPER",
+      "callout": "250 AMPER ÇEKİLİR!",
+      "callout_tone": "danger",
+      "stat_badge": "SOĞUK MARŞ YÜKÜ",
+      "sfx": "whoosh_mech",
+      "display_text": "Soğuk havada tek bir marş basışı... aküden anında 250 amper dev akım çeker!",
+      "cues": [
+        {
+          "phrase": "250",
+          "cue": "starter_draws_250a",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "charge_15min",
+      "phase": "mechanism",
+      "hud_label": "03 // 15 DAKİKA ŞARJ GEREKİR",
+      "callout": "EN AZ 15 DK ŞARJ!",
+      "callout_tone": "amber",
+      "stat_badge": "5 DK YETMEZ — EKSİYE DÜŞER",
+      "sfx": "whoosh_mech",
+      "display_text": "Şarj dinamosunun harcanan bu enerjiyi geri doldurması için... en az 15 dakika sürüş şarttır!",
+      "cues": [
+        {
+          "phrase": "15",
+          "cue": "alternator_needs_15min",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // HAFTADA BİR UZUN YOL",
+      "callout": "HAFTADA 20 DK SÜR!",
+      "callout_tone": "green",
+      "stat_badge": "MARŞ YAVAŞSA ÖLÇTÜR",
+      "sfx": "whoosh_mech",
+      "display_text": "Kısa sürüşlerde haftada bir kez yirmi dakika kesintisiz yol yap! Marş yavaşlıyorsa kış gelmeden ölçtür!",
+      "cues": [
+        {
+          "phrase": "ölçtür!",
+          "cue": "battery_health_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Kısa Mesafe Sürmek Aküyü Neden Bitirir! 15 Dakika Şarj Gerçeği",
+      "Araba Neden Akü Bitirir? 250 Amper Soğuk Marş Hesabı",
+      "Kısa Mesafe Sürücüleri İçin Akü Koruma Kuralı!"
+    ],
+    "description": "Soğuk bir motoru çalıştırmak marş motoruna anlık olarak 200-250 Amper akım çektirir. Üstelik far, koltuk ısıtma ve kalorifer fanı açıkken 5 dakikalık market gidişlerinde alternatör (şarj dinamosu) aküden harcanan enerjiyi yerine koyamaz; akü her gün biraz daha eksiye düşüp plakaları sülfatlanır. Akünün tam şarj olabilmesi için kesintisiz en az 15-20 dakikalık sürüş gerekir.",
+    "tags": [
+      "#akü",
+      "#kısamesafe",
+      "#alternatör",
+      "#marş",
+      "#arababakımı",
+      "#otomobil",
+      "#shorts"
+    ]
+  }
+}

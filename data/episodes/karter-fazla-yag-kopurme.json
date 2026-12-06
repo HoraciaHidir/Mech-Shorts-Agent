@@ -1,0 +1,105 @@
+{
+  "slug": "karter-fazla-yag-kopurme",
+  "title": "Motora Fazla Yağ Koyarsan Ne Olur? Köpürme ve Keçe Patlatma",
+  "youtube_title": "Motora Fazla Yağ Koyarsan Ne Olur! Krank Çırpması ve Köpürme Gerçeği",
+  "category": "Sürücü Merakı ve Mekanik Gerçek",
+  "scene_component": "OverfillOilFoamScene",
+  "thumbnail": {
+    "frame": 820,
+    "headline": "FAZLA MOTOR YAĞI KEÇE PATLATIR!",
+    "badge": "MAX ÇİZGİSİ AŞILDI • KRANK KÖPÜRME GERÇEĞİ"
+  },
+  "specs": {
+    "mechanism": "Fazla Karter Yağının Krank Miliyle Çırpılıp Köpürmesi",
+    "normal_pressure_bar": 3.8,
+    "foam_pressure_bar": 0.9,
+    "warning": "Egzozdan Mavi Duman ve Keçe Kaçağı"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // FAZLA YAĞ ZARARSIZ MI?",
+      "callout": "FAZLA YAĞ ZARARLI MI?",
+      "callout_tone": "cyan",
+      "stat_badge": "MAX ÇİZGİSİ RİSKİ",
+      "sfx": "lock",
+      "display_text": "Motor yağı eklerken çubuktaki üst çizgiyi biraz geçmek zararsız mı yoksa zarar verir mi?",
+      "cues": [
+        {
+          "phrase": "verir mi?",
+          "cue": "overfill_hook",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "crank_whip",
+      "phase": "mechanism",
+      "hud_label": "02 // KRANK HAVUZA DALAR",
+      "callout": "KRANK YAĞI ÇIRPAR!",
+      "callout_tone": "amber",
+      "stat_badge": "MİKSER ETKİSİ",
+      "sfx": "whoosh_mech",
+      "display_text": "Seviye yükselince süratle dönen krank milleri yağ havuzuna dalar... ve yağı mikser gibi havayla çırpar!",
+      "cues": [
+        {
+          "phrase": "çırpar!",
+          "cue": "crank_whips_oil",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "oil_foam",
+      "phase": "mechanism",
+      "hud_label": "03 // KÖPÜK BASINCI DÜŞÜRÜR",
+      "callout": "YAĞ KÖPÜRÜR, YATAK SARAR!",
+      "callout_tone": "danger",
+      "stat_badge": "3.8 → 0.9 BAR DÜŞÜŞ",
+      "sfx": "whoosh_mech",
+      "display_text": "Hava dolan yağ köpürür — pompa basıncı düşer, keçeler patlar ve yataklar hasar görür!",
+      "cues": [
+        {
+          "phrase": "görür!",
+          "cue": "foam_damage",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "phase": "decision",
+      "hud_label": "04 // ORTA ÇİZGİYİ KORU",
+      "callout": "ORTA ÇİZGİYİ GEÇME!",
+      "callout_tone": "green",
+      "stat_badge": "FAZLAYSA ÇEKTİRT",
+      "sfx": "whoosh_mech",
+      "display_text": "Çubukta yağı mutlaka iki çizgi arasında tut! Üst çizgiyi geçtiysen sürmeden hemen vakumlatıp çektirt!",
+      "cues": [
+        {
+          "phrase": "çektirt!",
+          "cue": "overfill_end",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "Motora Fazla Yağ Koyarsan Ne Olur! Krank Çırpması ve Köpürme Gerçeği",
+      "Yağ Çubuğunda Max Çizgisini Geçersen Motor Neden Hasar Alır?",
+      "Fazla Yağ Eksikten Neden Bazen Daha Tehlikelidir?"
+    ],
+    "description": "Motor yağı karterdeki maksimum çizgisini aştığında, yüksek devirde dönen krank mili karşı ağırlıkları yağ yüzeyine çarparak yağı adeta mikser gibi havayla çırpar. Oluşan hava kabarcıklı köpük sıkıştırılamaz yağ filmini bozar, yağ basıncını düşürür, karter içi basıncı artırarak krank keçelerini patlatabilir ve yataklara zarar verir.",
+    "tags": [
+      "#motoryağı",
+      "#yağbakımı",
+      "#krank",
+      "#arababakımı",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}
