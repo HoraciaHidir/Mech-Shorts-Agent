@@ -1,0 +1,107 @@
+{
+  "pipeline_version": "v5",
+  "slug": "puretech-1-2-islak-triger",
+  "title": "1.2 PureTech Islak Triger Kayışı Neden Motoru Kilitliyor?",
+  "youtube_title": "1.2 PureTech Motoru 80 Binde Neden Kilitlenir! Islak Triger Gerçeği",
+  "category": "Kronik Arıza ve Motor Analizi",
+  "scene_component": "PureTechWetBeltScene",
+  "thumbnail": {
+    "frame": 1030,
+    "headline": "1.2 PURETECH TUZAĞI!"
+  },
+  "specs": {
+    "engine": "PSA EB2 1.2 PureTech",
+    "mechanism": "Sıcak Yağ İçinde Çalışan Kauçuk Triger Kayışı ve Süzgeç Tıkanması",
+    "oil_temp_c": 110,
+    "pressure_bar": 0,
+    "repair_cost_tl": 100000
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // 1.2 PURETECH KRONİK TUZAK",
+      "callout": "YAĞ DEĞİL KAYIŞ!",
+      "callout_tone": "danger",
+      "sfx": "lock",
+      "display_text": "1.2 PureTech motoru 80 binde kilitleyen şey yağ değil — yağın içindeki o kayış!",
+      "cues": [
+        {
+          "phrase": "kayış!",
+          "cue": "puretech_hook_lock",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "wet_belt_swell",
+      "phase": "mechanism",
+      "hud_label": "02 // 110°C YAĞDA ŞİŞEN KAUÇUK",
+      "callout": "KAYIŞ YAĞDA ERİR!",
+      "callout_tone": "amber",
+      "sfx": "whoosh_mech",
+      "display_text": "Bu motorda kauçuk triger 110°C yağda dönüyor! Benzin buharı kayışı şişirip lif lif parçalıyor...",
+      "cues": [
+        {
+          "phrase": "parçalıyor...",
+          "cue": "wet_belt_debris_shed",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "pickup_clog",
+      "phase": "mechanism",
+      "hud_label": "03 // SÜZGEÇ TIKANMASI VE 0 BAR",
+      "callout": "SÜZGEÇ TIKANDI!",
+      "callout_tone": "danger",
+      "sfx": "whoosh_mech",
+      "display_text": "Dökülen lifler yağ süzgecini tıkıyor! Basınç 0 bar oluyor — önce fren sertleşiyor, sonra 100.000 TL fatura çıkıyor!",
+      "cues": [
+        {
+          "phrase": "tıkıyor!",
+          "cue": "strainer_clog_0bar",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "çıkıyor!",
+          "cue": "engine_lock_cost",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "comment_cta",
+      "phase": "decision",
+      "hud_label": "04 // KİLOMETRE VE SANAYİ TECRÜBESİ",
+      "callout": "KAÇ BİNDE DEĞİŞTİN?",
+      "callout_tone": "amber",
+      "sfx": "whoosh_mech",
+      "display_text": "Peki 1.2 PureTech'le 150 bini sorunsuz deviren var mı? Kilometreni ve sanayi tecrübeni yoruma yaz!",
+      "cues": [
+        {
+          "phrase": "yaz!",
+          "cue": "puretech_comment_challenge",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "1.2 PureTech Motoru 80 Binde Neden Kilitlenir! Islak Triger Gerçeği",
+      "1.2 PureTech Islak Kayış Süzgeci Nasıl Tıkar? 100.000 TL Tuzağı!",
+      "PureTech Sahipleri Dikkat: Fren Sertleşiyorsa Yağ Süzgecine Bak!"
+    ],
+    "description": "Peugeot, Citroen ve Opel modellerindeki 1.2 PureTech motorlarda triger kayışı motor dışından değil, 110°C sıcak motor yağının içinden geçer. Benzin karışımı ve yaşlanmayla şişen kauçuk kayıştan dökülen lifler karterdeki yağ pompası süzgecini tıkar; önce vakum pompası yüzünden fren sertleşir, ardından yağ basıncı 0 bar'a düşerek motora ağır hasar verir. 1.2 PureTech ile kaç bin km devirdiniz, trigeri ne zaman değiştiniz?",
+    "tags": [
+      "#puretech",
+      "#peugeot",
+      "#citroen",
+      "#opel",
+      "#trigerkayışı",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

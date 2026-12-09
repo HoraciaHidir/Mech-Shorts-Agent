@@ -27,6 +27,23 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from tr_phonetics import (  # noqa: E402
+    AUTOMOTIVE_PRONUNCIATION_MAP,
+    DATIVE_NUMBERS,
+    ONES,
+    PERCENT_SUFFIX_MAP,
+    TENS,
+    convert_single_core_token,
+    int_to_turkish_words,
+    normalize_automotive_tts_text,
+    split_punctuation,
+    tokenize_automotive_display_and_spoken,
+)
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 HISTORY_PATH = DATA_DIR / "topics_history.json"
@@ -47,10 +64,89 @@ ALLOWED_CATEGORIES = {
     "Motor ve Yağlama Sistemleri",
     "Soğutma ve Egzoz Sistemleri",
     "Uzun Belgesel ve Mühendislik Analizi",
+    "Kronik Arıza ve Motor Analizi",
 }
 
-MAX_V4_TTS_WORDS = 75
+MAX_V5_TTS_WORDS = 80
+MAX_V4_TTS_WORDS = MAX_V5_TTS_WORDS
 LEGACY_LONG_DOC_SLUGS = {"motor-sanziman-sessiz-ariza-anatomisi-uzun"}
+_V5_SPECIFIC_MODEL_RE = re.compile(
+    r"(?:PureTech|DSG|DQ200|DQ250|DQ381|TCe|TSI|TDI|dCi|Multijet|N47|B47|Skyactiv(?:-G)?|"
+    r"CVT|EGR|DPF|VTEC|EcoBoost|T-GDI|CRDi|HDi|BlueHDi|EDC|EAT8|Powershift|"
+    r"BMW|Peugeot|Citro[eë]n|Opel|Renault|Volkswagen|VW|Fiat|Mazda|Ford|Honda|Toyota|Mercedes|Audi|Skoda|\b\d\.\d\b)",
+    re.IGNORECASE,
+)
+_V5_BANNED_TITLE_RE = re.compile(
+    r"\b(?:nedir|ne\s+anlama\s+gelir|nasıl\s+çalışır)\b",
+    re.IGNORECASE,
+)
+_V5_REQUIRED_TITLE_PATTERN_RE = re.compile(
+    r"(?:ne\s+olur|gerçeği)",
+    re.IGNORECASE,
+)
+_V5_PASSIVE_CLOSING_RE = re.compile(
+    r"(?:artık\s+biliyorsun|takipte\s+kal|abone\s+ol|beğenmeyi\s+unutma)",
+    re.IGNORECASE,
+)
+_V5_COMMENT_CTA_RE = re.compile(
+    r"(?:\?|yorum|yaz|sence|var\s*mı|tecrübe|hangisi|kilometre)",
+    re.IGNORECASE,
+)
+
+
+def validate_v5_shorts_rules(episode: dict[str, Any], force: bool = False) -> None:
+    """
+    Enforces V5 High-Engagement & Retention rules for vertical Shorts:
+    - Requires a specific brand, engine code, transmission code, or chronic failure in title/hook (no generic topics).
+    - Bans passive closings and requires a comment-triggering question/challenge in the final segment.
+    - Enforces <= 3 words on 9:16 thumbnail headline.
+    """
+    if force:
+        return
+    segments = episode.get("segments") or []
+    if not segments:
+        raise ValueError("V5 Shorts requires non-empty segments.")
+
+    lead_text = " ".join(
+        [
+            str(episode.get("title", "")),
+            str(episode.get("youtube_title", "")),
+            str(segments[0].get("display_text", "")),
+        ]
+    )
+    if not _V5_SPECIFIC_MODEL_RE.search(lead_text):
+        raise ValueError(
+            "V5 topic rule violation: generic driver topics without a specific brand, engine/transmission code "
+            "(e.g., 1.2 PureTech, DSG DQ200, 1.3 TCe, 1.5 dCi, BMW N47) are banned in V5."
+        )
+
+    title_combo = f"{episode.get('title', '')} {episode.get('youtube_title', '')}".strip()
+    if _V5_BANNED_TITLE_RE.search(title_combo):
+        raise ValueError(
+            'V5/V5.1 title ban violation: lesson/definition phrases ("Nedir", "Ne Anlama Gelir", "Nasıl Çalışır") are banned.'
+        )
+    if not _V5_REQUIRED_TITLE_PATTERN_RE.search(title_combo):
+        raise ValueError(
+            'V5/V5.1 title rule violation: title/youtube_title must frame risk/cost/conflict using "Ne Olur?" or "Gerçeği".'
+        )
+
+    closing_text = str(segments[-1].get("display_text", "")).strip()
+    if _V5_PASSIVE_CLOSING_RE.search(closing_text):
+        raise ValueError(
+            "V5 closing rule violation: passive closings ('artık biliyorsun', 'takipte kal', etc.) are banned! "
+            "End with a sharp comment-triggering question or experience challenge."
+        )
+    if not _V5_COMMENT_CTA_RE.search(closing_text):
+        raise ValueError(
+            "V5 closing rule violation: final segment must challenge viewers to pick a side or share their "
+            "km/repair experience in comments."
+        )
+
+    thumb_headline = str((episode.get("thumbnail") or {}).get("headline") or "").strip()
+    if thumb_headline and len(thumb_headline.split()) > 3:
+        raise ValueError(
+            f"V5 thumbnail rule violation: headline must be <= 3 words, got {len(thumb_headline.split())} ('{thumb_headline}')."
+        )
 _GREETING_OR_INTRO_START_RE = re.compile(
     r"^\s*(?:merhaba|selam|selamlar|hoş\s*geldiniz|arkadaşlar\s+merhaba|herkese\s+merhaba|ben\s+ahmet|makine\s+mühendisi\s+adayı)",
     re.IGNORECASE,
@@ -89,66 +185,7 @@ def validate_landscape_hook_rule(episode: dict[str, Any], force: bool = False) -
             "introduction ('Ben Ahmet, makine mühendisi adayıyım...') and bridge to the main topic."
         )
 
-# Exact token-level Turkish phonetic replacements (case-insensitive key lookup supported)
-PRONUNCIATION_MAP: dict[str, list[str]] = {
-    "torsen": ["Torsın"],
-    "wankel": ["Vankel"],
-    "bypass": ["Baypas"],
-    "desmodromik": ["Dezmodromik"],
-    "desmodromic": ["Dezmodromik"],
-    "desmo": ["Dezmo"],
-    "ducati": ["Dukati"],
-    "harmonic": ["Harmonik"],
-    "drive": ["Drayv"],
-    "cvt": ["sürekli", "değişken", "şanzıman"],
-    "tbr": ["Tork", "Sapma", "Oranı"],
-    "rpm": ["devir"],
-    "rpm'de": ["devirde"],
-    "rpm'e": ["devire"],
-    "rpm'i": ["deviri"],
-    "cad": ["teknik", "çizim"],
-    "venturi": ["Ventüri"],
-    "miller": ["Milır"],
-    "otto": ["Otto"],
-    "willis": ["Vilis"],
-    "epitrokoid": ["Epitrokoid"],
-    "apex": ["apeks"],
-    "torque": ["Tork"],
-    "bias": ["Bayıs"],
-    "ratio": ["Reyşo"],
-    "5w-30": ["beş", "ve", "otuz"],
-    "5w-40": ["beş", "ve", "kırk"],
-    "10w-40": ["on", "ve", "kırk"],
-    "0w-20": ["sıfır", "ve", "yirmi"],
-    "5w": ["beş", "ve"],
-    "10w": ["on", "ve"],
-    "0w": ["sıfır", "ve"],
-    "15w": ["on", "beş", "ve"],
-    "ecu": ["motor", "beyni"],
-    "egr": ["egzoz", "geri", "dönüş"],
-    "dpf": ["partikül", "filtresi"],
-    "abs": ["kilitlenme", "önleyici", "fren"],
-    "°c": ["derece"],
-    "nm": ["Newton", "metre"],
-    "nm'de": ["Newton", "metrede"],
-    "nm'yi": ["Newton", "metreyi"],
-    "nm'ye": ["Newton", "metreye"],
-    "nm'lik": ["Newton", "metrelik"],
-    "mm": ["milimetre"],
-    "mm'lik": ["milimetrelik"],
-    "cm": ["santimetre"],
-    "ms": ["milisaniye"],
-    "kw": ["kilovat"],
-    "kwh": ["kilovat"],
-    "hp": ["beygir"],
-    "bar": ["bar"],
-    "psi": ["basınç", "birimi"],
-    "esp": ["çekiş", "kontrol"],
-    "dpf": ["partikül", "filtresi"],
-    "lpg": ["otogaz"],
-    "senkromeç": ["senkromeç"],
-    "senkromeç'in": ["senkromeçin"],
-}
+PRONUNCIATION_MAP: dict[str, list[str]] = AUTOMOTIVE_PRONUNCIATION_MAP
 
 PDF_TECH_TERMS = (
     "Torsen", "Wankel", "Epitrokoid", "Desmodromik", "Harmonic", "CVT",
@@ -157,205 +194,13 @@ PDF_TECH_TERMS = (
     "Karbonlaşma", "Atalet", "Debriyaj", "Krank", "Basınç", "Sürtünme",
 )
 
-ONES = ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
-TENS = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
-
-# Turkish dative/genitive/accusative forms for common percentages and ratios
-PERCENT_SUFFIX_MAP = {
-    "'ini": {50: "ellisini", 80: "seksenini", 20: "yirmisini", 100: "yüzünü", 40: "kırkını", 60: "altmışını", 75: "yetmiş beşini"},
-    "'i": {50: "ellisi", 80: "sekseni", 20: "yirmisi", 10: "onu", 30: "otuzu", 40: "kırkı", 70: "yetmişi"},
-    "'si": {20: "yirmisi", 50: "ellisi", 70: "yetmişi"},
-    "'yi": {50: "elliyi", 20: "yirmiyi", 70: "yetmişi"},
-    "'de": {50: "ellide", 80: "seksende", 20: "yirmide", 100: "yüzde"},
-    "'lik": {50: "ellilik", 80: "seksenlik", 20: "yirmilik", 100: "yüzlük"},
-}
-
-DATIVE_NUMBERS = {
-    1: "bire",
-    2: "ikiye",
-    3: "üçe",
-    4: "dörde",
-    5: "beşe",
-    6: "altıya",
-    10: "ona",
-    100: "yüze",
-}
-
-
-def int_to_turkish_words(n: int) -> list[str]:
-    if n < 0:
-        return ["eksi"] + int_to_turkish_words(-n)
-    if n < 10:
-        return [ONES[n]]
-    if n < 100:
-        ten, one = divmod(n, 10)
-        words = [TENS[ten]]
-        if one > 0:
-            words.append(ONES[one])
-        return words
-    if n < 1000:
-        hundred, rem = divmod(n, 100)
-        words = ["yüz"] if hundred == 1 else [ONES[hundred], "yüz"]
-        if rem > 0:
-            words.extend(int_to_turkish_words(rem))
-        return words
-    if n < 1_000_000:
-        thousand, rem = divmod(n, 1000)
-        words = ["bin"] if thousand == 1 else int_to_turkish_words(thousand) + ["bin"]
-        if rem > 0:
-            words.extend(int_to_turkish_words(rem))
-        return words
-    return [str(n)]
-
-
-def split_punctuation(token: str) -> tuple[str, str, str]:
-    m = re.match(r'^([("\'\[\u2014–…]*)(.*?)([.,!?;:)"\'\]\u2014–…]*)$', token)
-    if not m:
-        return "", token, ""
-    return m.group(1), m.group(2), m.group(3)
-
-
-def convert_single_core_token(core: str) -> list[str]:
-    lower = core.lower()
-    if lower in PRONUNCIATION_MAP:
-        return list(PRONUNCIATION_MAP[lower])
-
-    # Handle ±0.02 or 0.02 tolerances/decimals
-    m_tol = re.fullmatch(r"(±?)(\d+)\.(\d{1,2})", core)
-    if m_tol:
-        prefix_words = ["artı", "eksi"] if m_tol.group(1) == "±" else []
-        whole = int_to_turkish_words(int(m_tol.group(2)))
-        frac_str = m_tol.group(3)
-        frac_words = ["sıfır"] + int_to_turkish_words(int(frac_str)) if (len(frac_str) == 2 and frac_str.startswith("0")) else int_to_turkish_words(int(frac_str))
-        return prefix_words + whole + ["virgül"] + frac_words
-
-    # Handle thousands like 16.000 or 12.000
-    m_thousands = re.fullmatch(r"(\d{1,3})\.(\d{3})", core)
-    if m_thousands:
-        val = int(m_thousands.group(1) + m_thousands.group(2))
-        return int_to_turkish_words(val)
-
-    # Handle hyphenated range or pair like %50-%50
-    if "-" in core and all(part.strip() for part in core.split("-")):
-        parts = core.split("-")
-        if any(p.startswith("%") or p.isdigit() for p in parts):
-            out: list[str] = []
-            for part in parts:
-                out.extend(convert_single_core_token(part))
-            return out
-
-    # Handle integer or decimal ratios like 4:1, 3.33:1, -2.33:1
-    m_ratio = re.fullmatch(r"(-?)(\d+)(?:\.(\d{1,2}))?:(\d+)", core)
-    if m_ratio:
-        sign_words = ["eksi"] if m_ratio.group(1) == "-" else []
-        whole = int(m_ratio.group(2))
-        frac = m_ratio.group(3)
-        right = int(m_ratio.group(4))
-        if frac:
-            frac_words = ["sıfır"] + int_to_turkish_words(int(frac)) if (len(frac) == 2 and frac.startswith("0")) else int_to_turkish_words(int(frac))
-            left_words = int_to_turkish_words(whole) + ["virgül"] + frac_words
-            # Turkish e/a dative on final word (üçe, beşe, dörde, etc.)
-            last = left_words[-1]
-            if last == "üç":
-                left_words[-1] = "üçe"
-            elif last == "bir":
-                left_words[-1] = "bire"
-            elif last == "dört":
-                left_words[-1] = "dörde"
-            else:
-                left_words[-1] = last + "e"
-        else:
-            left_words = [DATIVE_NUMBERS[whole]] if whole in DATIVE_NUMBERS else int_to_turkish_words(whole)
-        right_words = int_to_turkish_words(right)
-        return sign_words + left_words + right_words
-
-    # Handle percentages like %50, %80'ini
-    m_pct = re.fullmatch(r"%(\d+)('[a-zA-ZçğıöşüÇĞİÖŞÜ]+)?", core)
-    if m_pct:
-        val = int(m_pct.group(1))
-        suffix = (m_pct.group(2) or "").lower()
-        if suffix and suffix in PERCENT_SUFFIX_MAP and val in PERCENT_SUFFIX_MAP[suffix]:
-            return ["yüzde", PERCENT_SUFFIX_MAP[suffix][val]]
-        base = ["yüzde"] + int_to_turkish_words(val)
-        if suffix:
-            base[-1] = base[-1] + suffix.lstrip("'")
-        return base
-
-    # Handle Celsius temperatures like -30°C, 90°C, 90°C'de -> eksi otuz derece, doksan derecede
-    m_deg = re.fullmatch(r"(-?)(\d+)°[cC]('[a-zA-ZçğıöşüÇĞİÖŞÜ]+)?", core)
-    if m_deg:
-        val = int(m_deg.group(1) + m_deg.group(2))
-        words = int_to_turkish_words(val) + ["derece"]
-        suffix = (m_deg.group(3) or "").lstrip("'")
-        if suffix:
-            words[-1] = words[-1] + suffix
-        return words
-
-    # Handle signed integers and optional Turkish case suffixes (e.g., 800'de -> sekiz yüzde, -30 -> eksi otuz)
-    m_int = re.fullmatch(r"(-?)(\d+)('[a-zA-ZçğıöşüÇĞİÖŞÜ]+)?", core)
-    if m_int:
-        val = int(m_int.group(1) + m_int.group(2))
-        words = int_to_turkish_words(val)
-        suffix = (m_int.group(3) or "").lstrip("'")
-        if suffix:
-            words[-1] = words[-1] + suffix
-        return words
-
-    return [core]
-
-
 def tokenize_and_align(display_text: str, word_offset: int) -> tuple[list[dict[str, Any]], list[str], str]:
-    # Preserve standalone em-dash pause markers without gluing adjacent words together
-    normalized_input = re.sub(r"(\S)([\u2014])(\S)", r"\1 \2 \3", display_text.strip())
-    raw_tokens = normalized_input.split()
-    tokens_out: list[dict[str, Any]] = []
-    tts_words_plain: list[str] = []
-    tts_chunks_with_punct: list[str] = []
-    cursor = word_offset
-
-    for raw_tok in raw_tokens:
-        # Pure pause/emotion markers (?, !, ..., —) stay in TTS prosody text without creating bogus word tokens
-        if not re.search(r"[a-zA-Z0-9çğıöşüÇĞİÖŞÜ]", raw_tok):
-            tts_chunks_with_punct.append(raw_tok)
-            continue
-
-        prefix, core, suffix = split_punctuation(raw_tok)
-        spoken_words = convert_single_core_token(core) if core else [raw_tok]
-
-        # Build TTS surface chunk preserving natural emotion & pause punctuation (?, !, ..., —)
-        chunk_words = list(spoken_words)
-        if prefix:
-            chunk_words[0] = prefix + chunk_words[0]
-        if suffix:
-            chunk_words[-1] = chunk_words[-1] + suffix
-        tts_chunks_with_punct.append(" ".join(chunk_words))
-
-        # WordBoundary events do not emit punctuation, only spoken words
-        clean_spoken = [re.sub(r"^[(\"\'\[\u2014–…]+|[.,!?;:)\"\'\]\u2014–…]+$", "", w) for w in spoken_words]
-        clean_spoken = [w for w in clean_spoken if w]
-
-        start_idx = cursor
-        end_idx = cursor + len(clean_spoken) - 1
-        cursor += len(clean_spoken)
-        tts_words_plain.extend(clean_spoken)
-
-        tokens_out.append(
-            {
-                "index": len(tokens_out),
-                "display": raw_tok,
-                "core": core,
-                "tts_words": clean_spoken,
-                "tts_word_range": [start_idx, end_idx],
-            }
-        )
-
-    return tokens_out, tts_words_plain, " ".join(tts_chunks_with_punct)
+    return tokenize_automotive_display_and_spoken(display_text, word_offset)
 
 
 def normalize_for_tts(display_text: str) -> str:
     """Converts symbols/abbreviations to Turkish phonetics while strictly preserving ?, !, ..., and — for ElevenLabs prosody."""
-    _, _, tts_text = tokenize_and_align(display_text, 0)
-    return tts_text
+    return normalize_automotive_tts_text(display_text)
 
 
 # Built-in mechanical engineering topic scripts
@@ -590,12 +435,15 @@ def build_project_payload(
     vid_fps = int(raw_video.get("fps", 60))
 
     effective_allow_long = allow_long or bool(episode.get("allow_long")) or (resolved_format == "16:9")
+    pipeline_version = str(episode.get("pipeline_version") or "v4").strip().lower()
     if resolved_format == "16:9":
         validate_landscape_hook_rule(episode, force=force)
-    if len(all_tts_words) > MAX_V4_TTS_WORDS and not effective_allow_long:
+    elif pipeline_version in {"v5", "v5.1"}:
+        validate_v5_shorts_rules(episode, force=force)
+    if len(all_tts_words) > MAX_V5_TTS_WORDS and not effective_allow_long:
         raise ValueError(
-            f"Script too long for 25-28s Shorts lock: {len(all_tts_words)} TTS words > max {MAX_V4_TTS_WORDS}! "
-            "Tighten the script to 65-75 spoken words (or pass --allow-long explicitly to override)."
+            f"Script too long for 25-32s V5 Shorts lock: {len(all_tts_words)} TTS words > max {MAX_V5_TTS_WORDS}! "
+            "Tighten the script to 65-80 spoken words (or pass --allow-long explicitly to override)."
         )
 
     disable_burned_subtitles = bool(
@@ -616,6 +464,10 @@ def build_project_payload(
         "title": episode["title"],
         "category": category,
         "format": resolved_format,
+        "pipeline_version": pipeline_version,
+        "state_lock": bool(episode.get("state_lock", pipeline_version in {"v5", "v5.1"})),
+        "camera_rig": episode.get("camera_rig"),
+        "impact_cards": episode.get("impact_cards"),
         "disable_burned_subtitles": disable_burned_subtitles,
         "scene_component": episode.get("scene_component", "GenericMechScene"),
         "specs": episode.get("specs", {}),
@@ -897,7 +749,7 @@ def main() -> int:
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"[generate_script] Topic: {payload['title']} ({payload['slug']})")
-    print(f"[generate_script] Segments: {len(payload['segments'])}, TTS words: {payload['total_tts_words']} (budget <= {MAX_V4_TTS_WORDS})")
+    print(f"[generate_script] Segments: {len(payload['segments'])}, TTS words: {payload['total_tts_words']} (budget <= {MAX_V5_TTS_WORDS})")
     print(f"[generate_script] Display preview: {payload['display_text'][:110]}...")
     print(f"[generate_script] TTS phonetic preview: {payload['tts_text'][:110]}...")
     print(f"[generate_script] Wrote {out_path}")

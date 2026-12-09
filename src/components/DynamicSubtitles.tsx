@@ -21,8 +21,11 @@ export interface SubtitlePage {
   end_ms: number;
 }
 
-const TECHNICAL_HIGHLIGHT_RE =
-  /^(Torsen|Wankel|Epitrokoid|Apex|Bypass|Desmodromik|Harmonic|Drive|CVT|TBR|Willis|RPM|RPM'de|mm|Nm|Nm'de|Nm'yi|\d+W-\d+|\d+W|-?\d+°C(?:'[a-zçğıöşü]+)?|\d+-\d+|\d+'[a-zçğıöşü]+|%\d+.*|-?\d+(?:\.\d+)?:\d+|±?[\d.]+)$/i;
+const DANGER_HIGHLIGHT_RE =
+  /^(kilitleyen|kilitlenir|kilitler|patlar|kopar|erir|şişirip|parçalıyor|tıkıyor|tıkandı|sıfıra|0|faturası|masrafı|sandık|hasar|arızası|çarpışır|yanar|bozar|dağılır|tuzağı|sertleşiyor|kayış|kayışı|kayıştan)$/i;
+
+const AMBER_HIGHLIGHT_RE =
+  /^(PureTech|PureTech'le|PureTech'i|PureTech'te|PureTech'in|DSG|DQ200|DQ250|DQ381|TCe|TSI|TDI|dCi|Multijet|N47|B47|Skyactiv|Skyactiv-G|CVT|EGR|DPF|Torsen|Wankel|Desmodromik|Harmonic|triger|süzgecini|basınç|fren|TL|bar|km|binde|bini|yoruma|yaz|sence|motoru|motor|\d+W-\d+|\d+W|-?\d+°C(?:'[a-zçğıöşü]+)?|\d+(?:[.,]\d+)+(?:'[a-zçğıöşü]+)?|\d+(?:'[a-zçğıöşü]+)?|%\d+.*|-?\d+(?:\.\d+)?:\d+|±?[\d.]+)$/i;
 
 /**
  * Strips unnecessary visual punctuation (semicolons, trailing commas/colons, trailing ellipses, em-dashes, trailing sentence periods)
@@ -39,14 +42,14 @@ export function cleanSubtitleWord(raw: string): string {
 }
 
 function estimateWordPx(word: string): number {
-  let w = 22; // horizontal span padding + safety
+  let w = 28; // 56px horizontal span padding + safety
   for (const ch of word) {
     if ('ilİıjtfr.,:;!|\' '.includes(ch)) {
-      w += 14;
+      w += 18;
     } else if ('mwMWÖÜÇŞĞ@%'.includes(ch)) {
-      w += 32;
+      w += 40;
     } else {
-      w += 25;
+      w += 31;
     }
   }
   return w;
@@ -109,9 +112,9 @@ export function buildBalancedSubtitlePages(
     }
   }
 
-  // 2. Partition each clause with Dynamic Programming into balanced 2..4 word blocks
+  // 2. Partition each clause with Dynamic Programming into balanced 2..3 word blocks
   const pages: SubtitlePage[] = [];
-  const MAX_SINGLE_LINE_PX = 820;
+  const MAX_SINGLE_LINE_PX = 860;
 
   for (const clause of clauses) {
     const n = clause.length;
@@ -280,10 +283,10 @@ export const DynamicSubtitles: React.FC<DynamicSubtitlesProps> = ({
     <div
       style={{
         position: 'absolute',
-        left: 48,
-        right: 48,
-        top: 1470,
-        height: 280,
+        left: 44,
+        right: 44,
+        top: 1340,
+        height: 240,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -294,12 +297,12 @@ export const DynamicSubtitles: React.FC<DynamicSubtitlesProps> = ({
       <div
         style={{
           width: 'fit-content',
-          maxWidth: 940,
-          backgroundColor: 'rgba(13, 17, 23, 0.92)',
-          border: '2px solid rgba(88, 166, 255, 0.34)',
-          borderRadius: 22,
-          padding: '20px 30px',
-          boxShadow: '0 14px 40px rgba(0, 0, 0, 0.72)',
+          maxWidth: 920,
+          backgroundColor: 'rgba(7, 10, 15, 0.94)',
+          border: '3px solid rgba(255, 255, 255, 0.18)',
+          borderRadius: 24,
+          padding: '18px 28px',
+          boxShadow: '0 18px 46px rgba(0, 0, 0, 0.85)',
           display: 'inline-flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
@@ -310,22 +313,28 @@ export const DynamicSubtitles: React.FC<DynamicSubtitlesProps> = ({
         {activePage.tokens.map((tok, idx) => {
           const isActive = currentMs >= tok.start_ms - 40 && currentMs <= tok.end_ms + 80;
           const isSpoken = currentMs > tok.end_ms + 80;
-          const isTech = TECHNICAL_HIGHLIGHT_RE.test(
-            tok.cleanDisplay.replace(/[.,!?;:]/g, ''),
-          );
+          const bareWord = tok.cleanDisplay.replace(/[.,!?;:]/g, '');
+          const isDanger = DANGER_HIGHLIGHT_RE.test(bareWord);
+          const isAmber = !isDanger && AMBER_HIGHLIGHT_RE.test(bareWord);
 
           const color = isActive
-            ? '#0D1117'
-            : isTech
-              ? '#F7C948'
-              : isSpoken
-                ? '#E6EDF3'
-                : '#8B949E';
+            ? isDanger
+              ? '#FFFFFF'
+              : '#070A0F'
+            : isDanger
+              ? '#FF2A2A'
+              : isAmber
+                ? '#FFB800'
+                : isSpoken
+                  ? '#F8FAFC'
+                  : '#CBD5E1';
 
           const bg = isActive
-            ? isTech
-              ? '#F7C948'
-              : '#00E5FF'
+            ? isDanger
+              ? '#FF2A2A'
+              : isAmber
+                ? '#FFB800'
+                : '#FFFFFF'
             : 'transparent';
 
           return (
@@ -333,17 +342,23 @@ export const DynamicSubtitles: React.FC<DynamicSubtitlesProps> = ({
               key={`${tok.segment_id}-${idx}-${tok.start_ms}`}
               style={{
                 fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-                fontSize: 45,
-                fontWeight: isActive || isTech ? 800 : 700,
-                lineHeight: 1.22,
+                fontSize: 56,
+                fontWeight: 900,
+                lineHeight: 1.18,
                 whiteSpace: 'nowrap',
                 color,
                 backgroundColor: bg,
-                padding: '4px 10px',
-                borderRadius: 10,
+                padding: '4px 12px',
+                borderRadius: 12,
                 transform: isActive ? 'scale(1.06)' : 'scale(1)',
                 boxShadow: isActive
-                  ? `0 0 18px ${isTech ? 'rgba(247,201,72,0.55)' : 'rgba(0,229,255,0.55)'}`
+                  ? `0 0 24px ${
+                      isDanger
+                        ? 'rgba(255,42,42,0.75)'
+                        : isAmber
+                          ? 'rgba(255,184,0,0.70)'
+                          : 'rgba(255,255,255,0.45)'
+                    }`
                   : 'none',
                 transition: 'none',
               }}

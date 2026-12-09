@@ -23,6 +23,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 from generate_script import (
     HISTORY_PATH,
     PROJECT_PATH,
@@ -30,8 +32,8 @@ from generate_script import (
     sanitize_filename,
     write_copy_paste_description,
 )
-from generate_sfx import ensure_sfx_files
-from tts import MAX_LONG_CREDITS, write_srt_subtitles
+from generate_sfx import ensure_sfx_files, ensure_v51_audio_assets
+from tts import MAX_LONG_CREDITS, resolve_elevenlabs_account_profile, write_srt_subtitles
 from upload_drive import upload_episode_package
 
 OUTPUT_DIR = ROOT_DIR / "output"
@@ -144,9 +146,12 @@ def main() -> int:
     parser.add_argument("--stability", type=float, default=None, help="Optional ElevenLabs stability override for tts.py")
     parser.add_argument("--style", type=float, default=None, help="Optional ElevenLabs style override for tts.py")
     parser.add_argument("--speed", type=float, default=None, help="Optional ElevenLabs speed override for tts.py")
+    parser.add_argument("--no-hybrid", action="store_true", help="Bypass legacy Shorts account and route directly to primary Starter account")
     args = parser.parse_args()
 
+    load_dotenv(ROOT_DIR / ".env")
     ensure_sfx_files(force=False)
+    ensure_v51_audio_assets(force=False)
 
     if not args.skip_tts:
         gen_cmd = [sys.executable, "scripts/generate_script.py"]
@@ -164,6 +169,26 @@ def main() -> int:
             gen_cmd.append("--pdf")
 
         run_step(gen_cmd, "Step 1/5: Generating script & Turkish phonetic alignment")
+
+        generated_proj = json.loads(PROJECT_PATH.read_text(encoding="utf-8"))
+        gen_is_landscape = (
+            generated_proj.get("format") == "16:9"
+            or int(generated_proj.get("video", {}).get("width", 1080))
+            > int(generated_proj.get("video", {}).get("height", 1920))
+        )
+        route_plan = resolve_elevenlabs_account_profile(
+            is_landscape=gen_is_landscape,
+            stability=args.stability,
+            style=args.style,
+            speed=args.speed,
+            disable_hybrid=args.no_hybrid,
+            check_live_balance=True,
+        )
+        print(
+            f"[build_video] Hybrid TTS Route: {route_plan['reason']} "
+            f"(voice={route_plan['selected']['voice_id']}, settings={route_plan['selected']['voice_settings']})"
+        )
+
         tts_cmd = [
             sys.executable,
             "scripts/tts.py",
@@ -186,6 +211,8 @@ def main() -> int:
             tts_cmd.extend(["--audio", args.audio])
         if args.force_tts:
             tts_cmd.append("--force-tts")
+        if args.no_hybrid:
+            tts_cmd.append("--no-hybrid")
         if args.dry_run:
             tts_cmd.append("--dry-run")
         if args.srt:
@@ -197,15 +224,21 @@ def main() -> int:
 
     project = json.loads(PROJECT_PATH.read_text(encoding="utf-8"))
     yt_title = sanitize_filename(project.get("youtube_title") or project["title"])
-    base_out = (OUTPUT_DIR / args.output_subdir) if args.output_subdir else OUTPUT_DIR
-    episode_dir = base_out / yt_title
-    episode_dir.mkdir(parents=True, exist_ok=True)
 
     vid_w = int(project.get("video", {}).get("width", 1080))
     vid_h = int(project.get("video", {}).get("height", 1920))
     vid_fps = int(project.get("video", {}).get("fps", 60))
     is_landscape = project.get("format") == "16:9" or vid_w > vid_h
     comp_id = "MechLongDoc" if is_landscape else "MechShorts"
+
+    eff_output_subdir = (
+        args.output_subdir
+        if args.output_subdir is not None
+        else ("shorts" if not is_landscape else "")
+    )
+    base_out = (OUTPUT_DIR / eff_output_subdir) if eff_output_subdir else OUTPUT_DIR
+    episode_dir = base_out / yt_title
+    episode_dir.mkdir(parents=True, exist_ok=True)
 
     mp4_path = episode_dir / f"{yt_title}.mp4"
     thumb_path = episode_dir / "thumbnail.png"
@@ -250,7 +283,9 @@ def main() -> int:
         print("============================================================\n")
         return 0
 
-    eff_hw = "disable" if (args.crf is not None and args.hardware_acceleration == "if-possible") else args.hardware_acceleration
+    eff_crf = args.crf if args.crf is not None else (21 if (not is_landscape and args.hardware_acceleration != "required") else None)
+    eff_audio_bitrate = args.audio_bitrate if args.audio_bitrate is not None else ("128k" if not is_landscape else None)
+    eff_hw = "disable" if (eff_crf is not None and args.hardware_acceleration == "if-possible") else args.hardware_acceleration
     render_cmd = [
         npx_bin,
         "remotion",
@@ -264,10 +299,10 @@ def main() -> int:
         f"--hardware-acceleration={eff_hw}",
         "--gl=angle",
     ]
-    if args.crf is not None:
-        render_cmd.append(f"--crf={args.crf}")
-    if args.audio_bitrate:
-        render_cmd.append(f"--audio-bitrate={args.audio_bitrate}")
+    if eff_crf is not None:
+        render_cmd.append(f"--crf={eff_crf}")
+    if eff_audio_bitrate:
+        render_cmd.append(f"--audio-bitrate={eff_audio_bitrate}")
     if args.log:
         render_cmd.append(f"--log={args.log}")
     run_step(render_cmd, f"Step 3/5: Rendering {vid_w}x{vid_h} {vid_fps}fps MP4 ({comp_id}) to {mp4_path}", env=remotion_env)

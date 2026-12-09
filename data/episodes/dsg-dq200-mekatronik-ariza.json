@@ -1,0 +1,139 @@
+{
+  "pipeline_version": "v5.1",
+  "state_lock": true,
+  "slug": "dsg-dq200-mekatronik-ariza",
+  "title": "DSG Şanzımanı 90 Binde Yakan Hata! DQ200 Mekatronik Gerçeği",
+  "youtube_title": "DSG Şanzımanı 90 Binde Yakan Hata! DQ200 Mekatronik Gerçeği",
+  "category": "Kronik Arıza ve Motor Analizi",
+  "scene_component": "DsgDq200MechatronicScene",
+  "thumbnail": {
+    "frame": 960,
+    "headline": "DQ200 MEKATRONİK TUZAĞI!"
+  },
+  "camera_rig": {
+    "fault_scene_id": "tube_crack_fault",
+    "fault_scale": 1.32,
+    "fault_translate_x": -35,
+    "fault_translate_y": -115
+  },
+  "impact_cards": [
+    {
+      "value": "60 BAR",
+      "label": "MEKATRONİK HİDROLİK BASINÇ",
+      "tone": "amber",
+      "trigger_phrase": "60",
+      "duration_frames": 92
+    },
+    {
+      "value": "90.000 KM",
+      "label": "BASINÇ TÜPÜ ÇATLAMA EŞİĞİ",
+      "tone": "danger",
+      "trigger_phrase": "90.000",
+      "duration_frames": 96
+    },
+    {
+      "value": "70.000 TL",
+      "label": "MEKATRONİK FATURASI",
+      "tone": "danger",
+      "trigger_phrase": "70.000",
+      "duration_frames": 108
+    }
+  ],
+  "specs": {
+    "transmission": "VAG 7 İleri Kuru Kavramalı DSG DQ200",
+    "mechanism": "Dur-Kalk Trafikte Yarım Debriyaj Isısı ve 60 Bar Basınç Tüpü Çatlaması",
+    "pressure_bar": 60,
+    "fault_km": 90000,
+    "repair_cost_tl": 70000
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // DQ200 KRONİK BASINÇ TUZAĞI",
+      "callout": "AGRESİF SÜRÜŞ DEĞİL!",
+      "callout_tone": "danger",
+      "sfx": "lock",
+      "display_text": "Kuru kavramalı DQ200 DSG'yi yakan agresif sürüş değil — dur-kalk trafikteki 60 bar tüp!",
+      "cues": [
+        {
+          "phrase": "tüp!",
+          "cue": "dq200_hook_lock",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "dry_clutch_heat",
+      "phase": "mechanism",
+      "hud_label": "02 // YARIM DEBRİYAJ VE 60 BAR YÜK",
+      "callout": "YARIM DEBRİYAJ ISISI!",
+      "callout_tone": "amber",
+      "sfx": "whoosh_mech",
+      "display_text": "Trafikte kuru balata yarım debriyajla kavrulur! Mekatronik pompası 60 bar basıncı tutmak için durmadan zorlanır...",
+      "cues": [
+        {
+          "phrase": "zorlanır...",
+          "cue": "dq200_pump_strain",
+          "sfx": "whoosh_mech"
+        }
+      ]
+    },
+    {
+      "id": "tube_crack_fault",
+      "phase": "mechanism",
+      "hud_label": "03 // 90.000 KM ÇATLAK VE 70.000 TL",
+      "callout": "TÜP ÇATLADI: 0 BAR!",
+      "callout_tone": "danger",
+      "sfx": "lock",
+      "display_text": "Sonunda 90.000 km civarı basınç tüpü gövdeden çatlar! Basınç sıfırlanır, vites kilitlenir — 70.000 TL mekatronik faturası çıkar!",
+      "cues": [
+        {
+          "phrase": "çatlar!",
+          "cue": "dq200_tube_crack_0bar",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "çıkar!",
+          "cue": "dq200_mechatronic_cost",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "comment_cta",
+      "phase": "decision",
+      "hud_label": "04 // DSG SANAYİ TECRÜBESİ",
+      "callout": "150 BİNİ GÖREN VAR MI?",
+      "callout_tone": "amber",
+      "sfx": "whoosh_mech",
+      "display_text": "Peki DSG ile 150 bini mekatronik açmadan gören var mı, yoksa bir daha tövbe mi? Yoruma yaz!",
+      "cues": [
+        {
+          "phrase": "yaz!",
+          "cue": "dq200_comment_cta",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "DSG Şanzımanı 90 Binde Yakan Hata! DQ200 Mekatronik Gerçeği",
+      "DQ200 DSG Basınç Tüpü Çatlarsa Ne Olur? 70.000 TL Mekatronik Gerçeği",
+      "Kuru Kavrama DSG Trafikte Neden Bozulur! DQ200 60 Bar Tüp Gerçeği"
+    ],
+    "description": "Volkswagen, Skoda, Seat ve Audi modellerinde kullanılan 7 ileri kuru kavramalı DQ200 DSG şanzımanı sanayiye düşüren asıl sebep sert kullanım değil, dur-kalk trafikteki yarım debriyaj ısısı ve 60 bar hidrolik basınç tüpünün 90.000 km civarında gövdeden çatlamasıdır. Basınç sıfırlandığında vites geçişleri kilitlenir ve 70.000 TL'ye varan mekatronik faturası çıkar. DSG ile 150 bini mekatronik açmadan gören var mı, yoksa bir daha tövbe mi? Tecrübeni yoruma yaz!",
+    "tags": [
+      "#dsg",
+      "#dq200",
+      "#volkswagen",
+      "#skoda",
+      "#seat",
+      "#audi",
+      "#mekatronik",
+      "#otomobil",
+      "#shorts"
+    ]
+  }
+}

@@ -12,8 +12,11 @@ import struct
 import wave
 from pathlib import Path
 
+import numpy as np
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SFX_DIR = ROOT_DIR / "public" / "sfx"
+AUDIO_DIR = ROOT_DIR / "public" / "audio"
 SAMPLE_RATE = 44100
 
 
@@ -142,6 +145,151 @@ def make_whoosh_mech_sfx(duration: float = 0.36) -> list[float]:
     return out
 
 
+def write_stereo_wav(path: Path, left: np.ndarray, right: np.ndarray, sample_rate: int = SAMPLE_RATE) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stereo = np.stack([np.clip(left, -0.98, 0.98), np.clip(right, -0.98, 0.98)], axis=-1)
+    pcm = (stereo * 32767.0).astype("<i2")
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm.tobytes())
+
+
+def _normalize_stereo(
+    left: np.ndarray,
+    right: np.ndarray,
+    target_rms_db: float,
+    max_peak_db: float = -1.8,
+) -> tuple[np.ndarray, np.ndarray]:
+    mono_sq = 0.5 * (left * left + right * right)
+    cur_rms = float(np.sqrt(np.mean(mono_sq))) if len(mono_sq) else 1e-6
+    gain = (10.0 ** (target_rms_db / 20.0)) / max(cur_rms, 1e-8)
+    l_out = left * gain
+    r_out = right * gain
+    peak = max(float(np.max(np.abs(l_out))), float(np.max(np.abs(r_out))), 1e-8)
+    max_amp = 10.0 ** (max_peak_db / 20.0)
+    if peak > max_amp:
+        scale = max_amp / peak
+        l_out *= scale
+        r_out *= scale
+    return l_out, r_out
+
+
+def make_bg_tension_loop(duration: float = 32.0, sample_rate: int = SAMPLE_RATE) -> tuple[np.ndarray, np.ndarray]:
+    """Low-frequency rhythmic technical documentary tension pulse (112.5 BPM / exact 32s integer loop)."""
+    n = int(round(duration * sample_rate))
+    t = np.arange(n, dtype=np.float64) / sample_rate
+
+    # Exact integer cycles over 32.0s for click-free loop boundaries
+    sub_fundamental = np.sin(2.0 * np.pi * 55.0 * t) * 0.65
+    fifth_harmonic = np.sin(2.0 * np.pi * 82.5 * t) * 0.24
+    octave_warm = np.sin(2.0 * np.pi * 110.0 * t) * 0.14
+
+    # 112.5 BPM = 1.875 Hz (60 beats in 32s): dark muted rhythmic pulse + half-bar accent
+    beat_phase = (t * 1.875) % 1.0
+    beat_pulse = 0.55 + 0.45 * np.exp(-beat_phase * 4.8)
+    sub_kick = np.sin(2.0 * np.pi * (44.0 + 38.0 * np.exp(-beat_phase * 18.0)) * t) * np.exp(-beat_phase * 11.0) * 0.38
+
+    # Gentle stereo movement at 0.125 Hz (4 cycles in 32s)
+    lfo = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.125 * t)
+    pad = (sub_fundamental + fifth_harmonic + octave_warm) * beat_pulse + sub_kick
+    left = pad * (0.94 + 0.06 * lfo)
+    right = pad * (0.94 + 0.06 * (1.0 - lfo))
+    return _normalize_stereo(left, right, target_rms_db=-14.0, max_peak_db=-3.0)
+
+
+def make_sfx_whoosh_v51(duration: float = 0.38, sample_rate: int = SAMPLE_RATE) -> tuple[np.ndarray, np.ndarray]:
+    """Smooth bandpass air/servo transition swoosh for V5.1 DynamicCameraRig cuts."""
+    n = int(round(duration * sample_rate))
+    t = np.arange(n, dtype=np.float64) / sample_rate
+    u = t / duration
+    env = np.power(np.sin(np.pi * u), 1.55)
+
+    rng = np.random.default_rng(5101)
+    white = rng.uniform(-1.0, 1.0, size=n)
+    # Time-varying warm low-pass / sweep filter
+    lp = np.zeros(n, dtype=np.float64)
+    bp = np.zeros(n, dtype=np.float64)
+    bp_low = 0.0
+    bp_band = 0.0
+    for i in range(n):
+        center_hz = 250.0 + 700.0 * math.sin(math.pi * float(u[i]))
+        f_coeff = min(0.45, 2.0 * math.sin(math.pi * center_hz / sample_rate))
+        bp_low += f_coeff * bp_band
+        bp_high = white[i] - bp_low - 0.38 * bp_band
+        bp_band += f_coeff * bp_high
+        bp[i] = bp_band
+        lp[i] = bp_low
+
+    servo = np.sin(2.0 * np.pi * np.cumsum((92.0 + 68.0 * np.sin(np.pi * u)) / sample_rate)) * 0.32
+    core = (bp * 0.78 + lp * 0.15 + servo) * env
+    left = core
+    right = np.roll(core, 28) * 0.96
+    return _normalize_stereo(left, right, target_rms_db=-13.5, max_peak_db=-2.0)
+
+
+def make_sfx_alert_hit_v51(duration: float = 0.65, sample_rate: int = SAMPLE_RATE) -> tuple[np.ndarray, np.ndarray]:
+    """Punchy bass impact + metallic warning resonance for faults / 0 BAR / cost cards."""
+    n = int(round(duration * sample_rate))
+    t = np.arange(n, dtype=np.float64) / sample_rate
+    attack = np.minimum(1.0, t / 0.004)
+
+    sub_freq = 42.0 + 88.0 * np.exp(-t * 16.0)
+    sub_body = np.sin(2.0 * np.pi * np.cumsum(sub_freq / sample_rate)) * np.exp(-t * 5.2) * 0.90
+
+    latch = (
+        np.sin(2.0 * np.pi * 480.0 * t) * 0.38
+        + np.sin(2.0 * np.pi * 960.0 * t) * 0.22
+    ) * np.exp(-t * 28.0)
+
+    warn_tone = np.sin(2.0 * np.pi * 185.0 * t) * np.exp(-t * 6.8) * 0.34
+    rng = np.random.default_rng(5102)
+    burst = rng.uniform(-1.0, 1.0, size=n) * np.exp(-t * 42.0) * 0.25
+
+    core = (sub_body + latch + warn_tone + burst) * attack
+    left = core
+    right = np.roll(core, 16) * 0.98
+    return _normalize_stereo(left, right, target_rms_db=-12.5, max_peak_db=-1.8)
+
+
+def make_sfx_tick_mech_v51(duration: float = 0.09, sample_rate: int = SAMPLE_RATE) -> tuple[np.ndarray, np.ndarray]:
+    """Crisp subtle mechanical detent tick for initial 2s hook & counter drops."""
+    n = int(round(duration * sample_rate))
+    t = np.arange(n, dtype=np.float64) / sample_rate
+    attack = np.minimum(1.0, t / 0.0015)
+
+    click = (
+        np.sin(2.0 * np.pi * 820.0 * t) * 0.55
+        + np.sin(2.0 * np.pi * 1640.0 * t) * 0.35
+        + np.sin(2.0 * np.pi * 180.0 * t) * 0.45
+    ) * np.exp(-t * 48.0)
+    rng = np.random.default_rng(5103)
+    transient = rng.uniform(-1.0, 1.0, size=n) * np.exp(-t * 95.0) * 0.28
+
+    core = (click + transient) * attack
+    left = core
+    right = np.roll(core, 8)
+    return _normalize_stereo(left, right, target_rms_db=-14.5, max_peak_db=-3.0)
+
+
+def ensure_v51_audio_assets(force: bool = False) -> dict[str, Path]:
+    """Generates V5.1 background tension loop and mechanical SFX assets in public/audio/."""
+    targets = {
+        "bg_tension_loop": (AUDIO_DIR / "bg_tension_loop.wav", make_bg_tension_loop),
+        "sfx_whoosh": (AUDIO_DIR / "sfx_whoosh.wav", make_sfx_whoosh_v51),
+        "sfx_alert_hit": (AUDIO_DIR / "sfx_alert_hit.wav", make_sfx_alert_hit_v51),
+        "sfx_tick_mech": (AUDIO_DIR / "sfx_tick_mech.wav", make_sfx_tick_mech_v51),
+    }
+    paths: dict[str, Path] = {}
+    for key, (path, synth_fn) in targets.items():
+        if force or not path.exists() or path.stat().st_size == 0:
+            left, right = synth_fn()
+            write_stereo_wav(path, left, right)
+        paths[key] = path
+    return paths
+
+
 def ensure_sfx_files(force: bool = False) -> dict[str, Path]:
     """Generates all built-in mechanical SFX WAV files in public/sfx/ if missing (or when forced)."""
     targets: dict[str, tuple[Path, callable]] = {
@@ -161,7 +309,9 @@ def ensure_sfx_files(force: bool = False) -> dict[str, Path]:
 
 def main() -> int:
     generated = ensure_sfx_files(force=True)
+    v51_assets = ensure_v51_audio_assets(force=True)
     print(f"[generate_sfx] Generated {len(generated)} synthetic SFX files in {SFX_DIR}: {', '.join(sorted(generated))}")
+    print(f"[generate_sfx] Generated {len(v51_assets)} V5.1 audio assets in {AUDIO_DIR}: {', '.join(sorted(v51_assets))}")
     return 0
 
 

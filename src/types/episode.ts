@@ -94,6 +94,22 @@ export interface EpisodeData {
   title: string;
   category: string;
   format?: '16:9' | '9:16' | string;
+  pipeline_version?: 'v4' | 'v5' | 'v5.1' | string;
+  state_lock?: boolean;
+  camera_rig?: {
+    fault_scene_id?: string;
+    fault_scale?: number;
+    fault_translate_x?: number;
+    fault_translate_y?: number;
+  };
+  impact_cards?: Array<{
+    value: string;
+    label: string;
+    tone?: 'danger' | 'amber';
+    start_frame?: number;
+    duration_frames?: number;
+    trigger_phrase?: string;
+  }>;
   disable_burned_subtitles?: boolean;
   scene_component: string;
   specs: Record<string, string | number>;

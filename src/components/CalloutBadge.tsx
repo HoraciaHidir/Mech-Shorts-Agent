@@ -6,6 +6,7 @@ interface CalloutBadgeProps {
   callouts: CalloutItem[];
   loopTailStartFrame?: number;
   topPx?: number;
+  showStat?: boolean;
 }
 
 const TONE_STYLES: Record<
@@ -15,37 +16,38 @@ const TONE_STYLES: Record<
   cyan: {
     accent: '#00E5FF',
     text: '#F0F6FC',
-    bg: 'rgba(13, 17, 23, 0.94)',
-    glow: 'rgba(0, 229, 255, 0.28)',
+    bg: 'rgba(7, 10, 15, 0.95)',
+    glow: 'rgba(0, 229, 255, 0.34)',
   },
   amber: {
-    accent: '#F7C948',
-    text: '#F7C948',
-    bg: 'rgba(13, 17, 23, 0.95)',
-    glow: 'rgba(247, 201, 72, 0.28)',
+    accent: '#FFB800',
+    text: '#FFB800',
+    bg: 'rgba(18, 13, 4, 0.96)',
+    glow: 'rgba(255, 184, 0, 0.44)',
   },
   green: {
     accent: '#3FB950',
     text: '#56D364',
-    bg: 'rgba(13, 17, 23, 0.95)',
-    glow: 'rgba(63, 185, 80, 0.28)',
+    bg: 'rgba(7, 15, 10, 0.95)',
+    glow: 'rgba(63, 185, 80, 0.32)',
   },
   danger: {
-    accent: '#FF3E4D',
-    text: '#FF6B6B',
-    bg: 'rgba(19, 12, 16, 0.96)',
-    glow: 'rgba(255, 62, 77, 0.34)',
+    accent: '#FF2A2A',
+    text: '#FFFFFF',
+    bg: 'rgba(38, 6, 10, 0.96)',
+    glow: 'rgba(255, 42, 42, 0.58)',
   },
 };
 
 /**
- * Giant High-Contrast Mobile Callout Badges ("Dev Vurgu Etiketleri"):
- * Displays crisp 2-3 word UPPERCASE mechanical summaries readable in <0.5s on mobile.
+ * Giant High-Contrast Mobile Callout Badges (V5 Retention Hook Header):
+ * Displays 2-4 word UPPERCASE 72px headlines with first-2-second pattern-interrupt pulse.
  */
 export const CalloutBadge: React.FC<CalloutBadgeProps> = ({
   callouts,
   loopTailStartFrame,
-  topPx = 88,
+  topPx = 135,
+  showStat = false,
 }) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
@@ -80,7 +82,12 @@ export const CalloutBadge: React.FC<CalloutBadgeProps> = ({
     fps,
     config: {damping: 14, stiffness: 210, mass: 0.75},
   });
-  const scale = active.start_frame === 0 ? 1 : interpolate(pop, [0, 1], [0.88, 1]);
+  const hookInterruptPulse =
+    !isLandscape && frame < 120
+      ? 1.04 + 0.04 * (0.5 + 0.5 * Math.cos(frame * 0.25))
+      : 1;
+  const baseScale = active.start_frame === 0 ? 1 : interpolate(pop, [0, 1], [0.88, 1]);
+  const scale = baseScale * hookInterruptPulse;
   const translateY =
     active.start_frame === 0 ? 0 : interpolate(pop, [0, 1], [-12, 0]);
 
@@ -177,12 +184,12 @@ export const CalloutBadge: React.FC<CalloutBadgeProps> = ({
       style={{
         position: 'absolute',
         top: topPx,
-        left: 40,
-        right: 40,
+        left: 36,
+        right: 36,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: 14,
+        gap: 12,
         pointerEvents: 'none',
         opacity: loopFade,
         transform: `translateY(${translateY.toFixed(2)}px) scale(${scale.toFixed(4)})`,
@@ -191,49 +198,50 @@ export const CalloutBadge: React.FC<CalloutBadgeProps> = ({
       <div
         style={{
           width: 'fit-content',
-          maxWidth: 980,
+          maxWidth: 940,
           backgroundColor: theme.bg,
-          border: `3.5px solid ${theme.accent}`,
-          borderRadius: 20,
+          border: `4.5px solid ${theme.accent}`,
+          borderRadius: 22,
           padding: '18px 34px',
-          boxShadow: `0 14px 36px rgba(0, 0, 0, 0.75), 0 0 28px ${theme.glow}`,
+          boxShadow: `0 16px 42px rgba(0, 0, 0, 0.85), 0 0 ${frame < 120 ? 44 : 28}px ${theme.glow}`,
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 16,
+          gap: 18,
         }}
       >
         <div
           style={{
             width: 14,
-            height: 44,
+            height: 54,
             borderRadius: 7,
             backgroundColor: theme.accent,
-            boxShadow: `0 0 12px ${theme.accent}`,
+            boxShadow: `0 0 14px ${theme.accent}`,
             flexShrink: 0,
           }}
         />
         <span
           style={{
             fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
-            fontSize: 54,
+            fontSize: 70,
             fontWeight: 900,
-            lineHeight: 1.08,
-            letterSpacing: '-0.02em',
+            lineHeight: 1.05,
+            letterSpacing: '-0.025em',
             textTransform: 'uppercase',
             color: theme.text,
             textAlign: 'center',
+            textShadow: '0 4px 16px rgba(0,0,0,0.75)',
           }}
         >
           {active.text}
         </span>
       </div>
 
-      {active.stat && (
+      {showStat && active.stat && (
         <div
           style={{
             width: 'fit-content',
-            backgroundColor: 'rgba(13, 17, 23, 0.92)',
+            backgroundColor: 'rgba(7, 10, 15, 0.94)',
             border: `2.5px solid ${theme.accent}`,
             borderRadius: 14,
             padding: '10px 28px',

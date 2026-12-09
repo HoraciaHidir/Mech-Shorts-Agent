@@ -49,6 +49,9 @@ import {RadiatorFanThermostatScene} from './RadiatorFanThermostatScene';
 import {LongDocMechanicalAnatomyScene} from './LongDocMechanicalAnatomyScene';
 import {OverfillOilFoamScene} from './OverfillOilFoamScene';
 import {DualMassFlywheelScene} from './DualMassFlywheelScene';
+import {PureTechWetBeltScene} from './PureTechWetBeltScene';
+import {DsgDq200MechatronicScene} from './DsgDq200MechatronicScene';
+import {BmwN47RearChainScene} from './BmwN47RearChainScene';
 import {EPISODE_DATA} from '../generated/episodeData';
 
 interface ThumbnailViewProps {
@@ -104,6 +107,9 @@ const SCENE_REGISTRY: Record<string, React.FC<{episode: EpisodeData; overrideFra
   LongDocMechanicalAnatomyScene,
   OverfillOilFoamScene,
   DualMassFlywheelScene,
+  PureTechWetBeltScene,
+  DsgDq200MechatronicScene,
+  BmwN47RearChainScene,
 };
 
 export const ThumbnailView: React.FC<ThumbnailViewProps> = ({
@@ -118,11 +124,84 @@ export const ThumbnailView: React.FC<ThumbnailViewProps> = ({
     scenes.find((s) => heroMs >= s.start_ms && heroMs < s.end_ms) ?? scenes[1] ?? scenes[0];
 
   const SceneComponent = SCENE_REGISTRY[episode.scene_component] ?? GenericMechScene;
-  const headline = episode.thumbnail?.headline ?? episode.youtube_title ?? episode.title;
+  const rawHeadline = episode.thumbnail?.headline ?? episode.youtube_title ?? episode.title;
+  const headlineWords = rawHeadline.trim().split(/\s+/);
+  const portraitHeadline = headlineWords.slice(0, 3).join(' ');
   const badge = episode.thumbnail?.badge ?? episode.category.toUpperCase();
   const isLandscape =
     episode.format === '16:9' ||
     (episode.video?.width ?? 1080) > (episode.video?.height ?? 1920);
+
+  if (!isLandscape) {
+    return (
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          backgroundColor: '#070A0F',
+          overflow: 'hidden',
+          fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
+        }}
+      >
+        <BlueprintGrid currentScene={currentScene} scenes={scenes} hideHud />
+
+        {/* Close-up high-contrast mechanical detail */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            transform: 'scale(1.24)',
+            transformOrigin: '50% 48%',
+          }}
+        >
+          <SceneComponent episode={episode} overrideFrame={heroFrame} />
+        </div>
+
+        {/* High-contrast top/bottom vignette scrim */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(180deg, rgba(7,10,15,0.68) 0%, rgba(7,10,15,0) 24%, rgba(7,10,15,0) 56%, rgba(7,10,15,0.95) 80%, #070A0F 100%)',
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Giant 3-word max cover headline (zero small badges/subtitles) */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 48,
+            right: 48,
+            bottom: 105,
+            backgroundColor: 'rgba(12, 8, 10, 0.94)',
+            border: '4px solid #FF2A2A',
+            borderLeftWidth: 16,
+            borderRadius: 24,
+            padding: '28px 34px',
+            boxShadow: '0 24px 60px rgba(0, 0, 0, 0.92), 0 0 42px rgba(255, 42, 42, 0.38)',
+          }}
+        >
+          <div
+            style={{
+              color: '#FFFFFF',
+              fontSize: 90,
+              fontWeight: 900,
+              lineHeight: 1.15,
+              textAlign: 'center',
+              letterSpacing: '-0.025em',
+              textTransform: 'uppercase',
+              textShadow: '0 6px 24px rgba(0, 0, 0, 0.85)',
+            }}
+          >
+            {portraitHeadline}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -139,54 +218,34 @@ export const ThumbnailView: React.FC<ThumbnailViewProps> = ({
 
       <SceneComponent episode={episode} overrideFrame={heroFrame} />
 
-      {/* High-Contrast YouTube Cover Hook Banner (Scaled for 16:9 Landscape vs 9:16 Portrait) */}
+      {/* High-Contrast 16:9 Landscape YouTube Cover Hook Banner */}
       <div
-        style={
-          isLandscape
-            ? {
-                position: 'absolute',
-                left: 56,
-                right: 56,
-                top: 820,
-                bottom: 40,
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 28,
-                backgroundColor: 'rgba(13, 17, 23, 0.96)',
-                border: '3px solid #F7C948',
-                borderRadius: 22,
-                padding: '18px 36px',
-                boxShadow: '0 20px 55px rgba(0, 0, 0, 0.85), 0 0 36px rgba(247, 201, 72, 0.22)',
-              }
-            : {
-                position: 'absolute',
-                left: 52,
-                right: 52,
-                top: 1455,
-                bottom: 84,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 18,
-                backgroundColor: 'rgba(13, 17, 23, 0.94)',
-                border: '3px solid #F7C948',
-                borderRadius: 28,
-                padding: '28px 36px',
-                boxShadow: '0 20px 55px rgba(0, 0, 0, 0.85), 0 0 36px rgba(247, 201, 72, 0.18)',
-              }
-        }
+        style={{
+          position: 'absolute',
+          left: 56,
+          right: 56,
+          top: 820,
+          bottom: 40,
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 28,
+          backgroundColor: 'rgba(13, 17, 23, 0.96)',
+          border: '3px solid #F7C948',
+          borderRadius: 22,
+          padding: '18px 36px',
+          boxShadow: '0 20px 55px rgba(0, 0, 0, 0.85), 0 0 36px rgba(247, 201, 72, 0.22)',
+        }}
       >
         <div
           style={{
-            padding: isLandscape ? '10px 24px' : '8px 24px',
+            padding: '10px 24px',
             borderRadius: 999,
             backgroundColor: '#F7C948',
             color: '#0D1117',
             fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-            fontSize: isLandscape ? 24 : 28,
+            fontSize: 24,
             fontWeight: 900,
             letterSpacing: '0.04em',
             flexShrink: 0,
@@ -197,14 +256,14 @@ export const ThumbnailView: React.FC<ThumbnailViewProps> = ({
         <div
           style={{
             color: '#F0F6FC',
-            fontSize: isLandscape ? 42 : 58,
+            fontSize: 42,
             fontWeight: 900,
             lineHeight: 1.12,
-            textAlign: isLandscape ? 'right' : 'center',
+            textAlign: 'right',
             letterSpacing: '-0.02em',
           }}
         >
-          {headline}
+          {rawHeadline}
         </div>
       </div>
     </div>

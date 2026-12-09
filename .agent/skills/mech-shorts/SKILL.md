@@ -1,112 +1,99 @@
 ---
 name: mech-shorts
-description: Autonomous mechanical & automotive YouTube Shorts (9:16, 1080x1920, 60fps, 25-28s) V4 "Sürücü Merakı + Mekanik Gerçek" pipeline with giant callout badges, 2-3 word subtitles, -22 dB synthetic SFX, 0.7s seamless loop tail, thumbnail generator, ElevenLabs Turkish voice clone (plus optional human ses.m4a + clean_retakes + PDF teleprompter), and local ./output/<YouTube Title>/ delivery.
+description: Autonomous mechanical & automotive YouTube Shorts (9:16, 1080x1920, 60fps, 25-32s) V5.1 "Yüksek Etkileşim, Dinamik Kamera & Ses Tasarımı" pipeline with DynamicCameraRig (hook/fault zoom + micro-shake + State Lock), ImpactCalloutCard, -22 dB background tension bed + -12..-15 dB SFX, Turkish automotive phonetics with Display-vs-Spoken subtitle preservation, 16% right / 18% bottom UI safe-zone lock, ElevenLabs Turkish voice clone, and local ./output/shorts/<YouTube Title>/ delivery (plus 16:9 long documentary rules).
 ---
-# Mech-Shorts (V4) — "Sürücü Merakı + Mekanik Gerçek" YouTube Shorts Hattı
+# Mech-Shorts (V5.1) — "Dinamik Kamera, Ses Miksajı & Yüksek Etkileşim" YouTube Shorts Hattı
 
-Bu skill, YouTube Shorts (**9:16 dikey, 1080×1920, 60 FPS, kesin olarak 25–28 saniye**) için **"Sürücü Merakı + Mekanik Gerçek"** formatında yüksek izlenmeli dikey videolar, `-22 dB` mekanik ses efektleri (`SFX`), `1080×1920` kapak görseli (`Thumbnail`) ve kelime bazlı senkronize Türkçe seslendirme üreten V4 otomasyon hattını yönetir.
+Bu skill, YouTube Shorts (**9:16 dikey, 1080×1920, 60 FPS, 25–32 saniye**) için **V5.1** standardında spesifik marka/motor/şanzıman odaklı dikey videolar, `-22/-24 dB` arka plan gerilim ritmi + `-12/-15 dB` mekanik SFX miksajı, faz bazlı `DynamicCameraRig`, yakın plan 3 kelimelik `1080×1920` kapak görseli (`Thumbnail`) ve Türkçe fonetik koruyucu altyazılı seslendirme üreten otomasyon hattını yönetir.
 
-- **Birincil Seslendirme:** `.env` üzerinden **ElevenLabs klon ses** (`eleven_multilingual_v2`, `edge-tts` fallback).
-- **İsteğe Bağlı Kendi Sesinle Kayıt Modu (`ses.m4a` + PDF):** `--pdf` ile `./output/<YouTube Başlığı>/okuma_rehberi.pdf` üretilir; bölüm klasörüne `ses.m4a` / `ses.wav` bırakıldığında (veya `--audio <yol>` verildiğinde) `clean_retakes.py` + `faster-whisper` TTS'i atlayıp sesi temizler (`0.55s → 0.20s`, retake kesim, `-14 LUFS`) ve aynı V4 zaman çizelgesine (`CalloutBadge`, `-22 dB SFX`, `0.7 sn` loop) oturtur.
+- **Birincil Seslendirme:** `.env` üzerinden **ElevenLabs klon ses** (`eleven_multilingual_v2`, varsayılan `edge-tts` sessiz fallback kapalıdır — yalnızca açıkça `--allow-edge-fallback` verilirse açılır).
+- **Aktif Yerel Profil ve Çıktı Ayarları:** Yerel `output/shorts/` teslimatı, `CRF 21`, `AAC 128k`, `1.5s` sıralı istek (Google Drive senkronizasyonu ve yüklemesi varsayılan olarak **kapalıdır**):
+  - **16:9 Uzun Videolar:** Doğrudan ana `40.000` kredilik Starter hesabı (`ELEVENLABS_API_KEY` + `canli` `H050uCDB0RF0GQqWJGVr`, `stability=0.35`, `style=0.38`, `speed=1.05`) kullanır.
+  - **9:16 Shorts Videoları (Hibrit Çift-Hesap):** `ELEVENLABS_HYBRID_SHORTS_ENABLED=true` iken önce `ELEVENLABS_LEGACY_API_KEY` ile canlı bakiye (`GET /v1/user/subscription`) kontrol edilir; kalan kredi `>= ELEVENLABS_LEGACY_MIN_CREDITS` (`550`) ise eski hesap + `jzK0wDIuG03kfMfWlvoa` (`stability=0.30`, `style=0.45`, `speed=1.08`), `< 550` veya hata durumunda otomatik olarak ana Starter hesaba (`canli` `H050uCDB0RF0GQqWJGVr`, `stability=0.35`, `style=0.38`, `speed=1.05`) geçilir.
+- **İsteğe Bağlı Kendi Sesinle Kayıt Modu (`ses.m4a` + PDF):** `--pdf` ile `okuma_rehberi.pdf` üretilir; bölüm klasörüne `ses.m4a` / `ses.wav` bırakıldığında (veya `--audio <yol>` verildiğinde) `clean_retakes.py` + `faster-whisper` TTS'i atlayıp sesi temizler (`0.55s → 0.20s`, retake kesim, `-14 LUFS`) ve aynı V5 zaman çizelgesine oturtur.
 
 ## 1. Kesin Kurallar ve Teslimat Yapısı
 
 1. **Sosyal Medyaya Otomatik Yükleme YASAK:** Tarayıcı otomasyonu (`browser subagent`), YouTube Studio veya Instagram girişi kesinlikle kurulmaz/çalıştırılmaz.
-2. **Video Başlığıyla Klasörleme ve Dosya İsimlendirme (`./output/<YouTube Başlığı>/`):**
-   - Her yeni video için yerel **`./output/<YouTube Başlığı>/`** dizini altında doğrudan **videonun YouTube başlığıyla bir alt klasör** açılır.
-   - Google Drive yüklemesi varsayılan olarak **kapalıdır** (yalnızca kullanıcı açıkça isterse `--upload-drive` ile `anti/` altına yüklenir).
+2. **Video Başlığıyla Klasörleme ve Dosya İsimlendirme (`./output/shorts/<YouTube Başlığı>/`):**
+   - Her yeni Shorts videosu için `--output-subdir shorts` ile yerel **`./output/shorts/<YouTube Başlığı>/`** dizini altında doğrudan **videonun YouTube başlığıyla bir alt klasör** açılır.
+   - Google Drive yüklemesi ve önbellek senkronizasyonu varsayılan olarak **kapalıdır** (yalnızca kullanıcı açıkça isterse `--upload-drive` ile yüklenir).
    - **Klasör İçindeki Zorunlu Dosyalar:**
-     1. **`<YouTube Başlığı>.mp4`:** Video dosyasının adı doğrudan YouTube başlığı olur (dosya adı güvenliği için `: / \ * ? " < > |` karakterleri temizlenir).
-     2. **`thumbnail.png`:** Remotion `<Still id="MechThumbnail">` bileşeni (`src/scenes/ThumbnailView.tsx`) ile `1080×1920` boyutunda üretilen yüksek kontrastlı mekanik kapak görseli.
+     1. **`<YouTube Başlığı>.mp4`:** Video dosyasının adı doğrudan YouTube başlığı olur (dosya adı güvenliği için `: / \ * ? " < > |` karakterleri temizlenir; Shorts varsayılan kalite ayarı `--crf 21 --audio-bitrate 128k`).
+     2. **`thumbnail.png`:** Remotion `<Still id="MechThumbnail">` bileşeni (`src/scenes/ThumbnailView.tsx`) ile `1080×1920` boyutunda üretilen yüksek kontrastlı yakın plan mekanik kapak görseli (küçük alt yazı/rozet yok, en fazla 3 kelimelik dev başlık).
      3. **`aciklama.txt`:** İçinde hiçbir `===` başlığı veya ek meta etiket bulunmayan, **doğrudan kopyala-yapıştır yapılmaya hazır** kısa açıklama + etiketler.
      4. *(Opsiyonel insan sesi kayıt modu)* **`okuma_rehberi.pdf`**: `--pdf` bayrağıyla üretilen, `/` (kısa nefes), `//` (kritik es) ve **kalın** vurgu işaretli tek sayfalık A4 teleprompter belgesi.
-3. **Tekrar Engeli (`./data/topics_history.json`):** Yeni video üretmeden önce `covered_topics` kontrol edilir; işlenen bir `slug` tekrar üretilmez.
-4. **Stok Görüntü YASAK:** Tüm görseller ve kapak görselleri `src/` altında React + SVG/Canvas ile gerçek matematiksel/fiziksel modellerden çizilir (`TurboStopScene`, `IdleRpmScene`, `ExhaustWaterScene`, `OilViscosityScene`, `CoastNeutralScene`, `ColdStartScene`, `SynchromeshScene`, `PlanetaryScene`, `DesmodromicScene`, `TorsenScene`, `WankelScene`, `GenericMechScene`).
+3. **Tekrar Engeli (`./data/topics_history.json`):** Yeni video üretmeden önce `covered_topics` kontrol edilir; işlenen bir `slug` ve aynı mekanik olay tekrar üretilmez.
+4. **Stok Görüntü YASAK:** Tüm görseller ve kapak görselleri `src/` altında React + SVG/Canvas ile gerçek matematiksel/fiziksel modellerden çizilir (`PureTechWetBeltScene`, `DualMassFlywheelScene`, `OverfillOilFoamScene`, `TurboStopScene`, `TorsenScene` vb.).
 
-## 2. V4 Senaryo, Süre Kilidi ve Kitle Filtresi (25–28 sn / 65–75 Kelime)
+## 2. V5 Konu, Başlık ve Senaryo Kuralları (25–32 sn / 65–80 Kelime)
 
-1. **Kesin Süre ve Kelime Kilidi (`25–28 sn`, maks. `65–75 kelime`):**
-   - Tüm Shorts senaryoları kesin olarak **25–28 saniye** ve maksimum **65–75 konuşma kelimesi (`total_tts_words <= 75`)** uzunluğunda yazılır (`scripts/generate_script.py` 75 kelime üstünü reddeder; `scripts/tts.py` 28.5 sn üstünde uyarı verir).
-   - **30 saniyeyi aşan uzun akademik anlatımlar YASAKTIR.**
-2. **Konu Seçimi (Kitle Filtresi — Sürücü Merakı + Mekanik Gerçek):**
-   - Niş mühendislik denklemleri, akademik formül türetmeleri ve soyut teori dersleri yerine doğrudan **araç sahiplerinin günlük meraklarına ve arıza korkularına** odaklanılır.
-   - Örnek konu çizgisi:
-     - *"Devir saati neden 800'de durur?"*
-     - *"Egzozdan su damlıyorsa motor mu bitiyor?"*
-     - *"5W-30 yağdaki sayılar ne anlama gelir?"*
-     - *"Soğuk motoru bekletmek zararlı mı?"*
-     - *"Senkromeç halkası dişlileri nasıl eşitler?"*
-3. **3 Perdeli Kanca Akışı:**
-   - **`0–3 sn` (`hook` / Kanca):** Selamlama veya giriş cümlesi OLMADAN doğrudan soruyu ya da ezber bozan mekanik gerçeği vur.
-   - **`3–22 sn` (`mechanism` / Mekanizma + Tek Somut Sayı):** Parçanın nasıl çalıştığını sade Türkçeyle anlat ve akılda kalan **tek bir çarpıcı fiziksel sayı** ver (ör. *"saniyede 13 krank turu"*, *"dakikada 200.000 devir"*, *"-30 derecede akış"*). Aynı sahnede birden fazla karmaşık formül gösterme.
-   - **`22–27 sn` (`decision` / Pratik Karar):** İzleyiciye net aksiyon ver (*"Ne zaman normaldir, ne zaman vakit kaybetmeden servise gitmelisin?"*).
-4. **Duygu, Tonlama ve Es Noktalaması Zorunluluğu (`scripts/generate_script.py` & `scripts/tts.py`):**
-   - Seslendirmenin düz/monoton okumasını engellemek için senaryolar **yalnızca düz nokta (`.`) ve virgülle (`,`) yazılmaz**.
-   - **Kanca ve merak sorularında:** Merak tonu için **`?`** kullanılır.
-   - **Kritik teknik uyarılarda:** Belgesel vurgusu için **`!`** kullanılır.
-   - **Vurgu öncesi nefes boşluklarında (es):** **`...`** kullanılır.
-   - **Sert mekanik geçiş ve kırılmalarda:** **`—`** kullanılır.
-   - `generate_script.py` (`normalize_for_tts` / `tokenize_and_align`) bu işaretleri (`?`, `!`, `...`, `—`) `tts_text` içinde kesinlikle silmez ve ElevenLabs'e olduğu gibi iletir.
-   - **ElevenLabs Ses Ayarları (`eleven_multilingual_v2`):** `stability=0.35`, `similarity_boost=0.80`, `style=0.38`, `use_speaker_boost=True`, `speed=1.05` varsayılanlarına kilitlidir ve `ELEVENLABS_*` ortam değişkenleri veya `tts.py` CLI parametreleriyle (`--stability`, `--similarity-boost`, `--style`, `--speaker-boost` / `--no-speaker-boost`, `--speed`) ayarlanabilir.
+1. **Genel Sürücü Konularını YASAKLA — Somut Marka / Motor / Şanzıman / Kronik Arıza Kilidi:**
+   - *"Rölantide titreme"*, *"Yokuş aşağı boşa almak"*, *"Turbo hemen stop edilirse"* gibi genel geçer, marka/motor kodu içermeyen konular **YASAKTIR**.
+   - Her yeni V5 Short, Türkiye pazarında yüksek arama ve tartışma hacmine sahip **somut bir marka, motor kodu, şanzıman kodu veya kronik arıza** üzerine kurulmak zorundadır:
+     - Örnekler: `1.2 PureTech ıslak triger`, `DSG DQ200 mekatronik`, `1.3 TCe vs 1.5 TSI`, `1.5 dCi enjektör`, `1.6 Multijet DPF/EGR`, `BMW N47 zincir`, `Mazda Skyactiv-G 14:1`, `CVT çelik kayış`.
+   - Başlık (`title`, `youtube_title`) ve ilk saniye (`segments[0]`) mutlaka **spesifik motor/parça adını ve net bir çatışma/risk unsurunu** içermelidir (`pipeline_version: "v5"` / `"v5.1"` için `scripts/generate_script.py` bunu otomatik doğrular).
+   - **Ders/Tanım Başlıkları YASAK:** **"Nedir"**, **"Ne Anlama Gelir"**, **"Nasıl Çalışır"** gibi ders/tanım başlıkları **KESİNLİKLE YASAKTIR**. Tüm başlıklar (`title` / `youtube_title`) risk, masraf veya çatışma odağında **"Ne Olur?"** veya **"Gerçeği"** kalıbıyla kurulmak zorundadır.
+2. **Kesin Süre ve Kelime Kilidi (`25–32 sn`, `65–80 konuşma kelimesi`):**
+   - Tüm V5 Shorts senaryoları **25–32 saniye** ve maksimum **65–80 konuşma kelimesi (`MAX_V5_TTS_WORDS = 80`)** uzunluğunda yazılır (`scripts/generate_script.py` 80 kelime üstünü reddeder; `scripts/tts.py` 32.5 sn üstünde uyarı verir). Gereksiz dolgu cümlesi YASAKTIR.
+3. **V5 3 Perdeli Retention & Yorum Kapanışı Akışı:**
+   - **`0:00 – 0:02` (`hook` / Sert Kanca ve Çatışma):** Ders anlatır gibi giriş YASAK. İzleyiciyi ilk 2 saniyede kilitleyen keskin bir iddia, cüzdan acısı veya sanayi mitini yıkan cümleyle aç (ör. *"1.2 PureTech motoru 80 binde kilitleyen şey yağ değil, yağın içindeki o kayış!"*).
+   - **`0:02 – 0:21` (Somut Mühendislik Kanıtı):** Tek bir net fiziksel mekanizma + en az **1 sert sayısal veri** (sıcaklık, basınç, km, masraf/parça kırılımı; ör. `110°C sıcak yağ`, `0 bar basınç`, `100.000 TL sandık motor faturası`).
+   - **`0:21 – 0:28+` (`comment_cta` / Zorunlu Yorum Tetikleyici Kapanış):** *"Artık biliyorsun"*, *"Takipte kal"*, *"Beğenmeyi unutma"* gibi pasif kapanışlar **YASAKTIR**. Videoyu mutlaka araç sahiplerini taraf seçmeye veya kendi kilometre/sanayi tecrübesini yazmaya zorlayan keskin bir soruyla/meydan okumayla bitir (ör. *"Peki 1.2 PureTech'le 150 bini sorunsuz deviren var mı? Kilometreni ve sanayi tecrübeni yoruma yaz!"*).
+4. **Duygu, Tonlama ve Es Noktalaması (`scripts/generate_script.py` & `scripts/tts.py`):**
+   - Merak ve yorum sorularında **`?`**, sert uyarılarda **`!`**, nefes boşluklarında **`...`**, kırılma anlarında **`—`** kullanılır; `tokenize_and_align` bunları TTS metnine korur.
+   - **ElevenLabs Varsayılanları (`eleven_multilingual_v2`):** `stability=0.35`, `similarity_boost=0.80`, `style=0.38`, `use_speaker_boost=True`, `speed=1.05` (sıralı istek, `edge-tts` sessiz fallback kapalı).
 
-## 3. V4 Görsel Şablon, Dev Vurgu Etiketleri ve Altyazı Kuralları
+## 3. V5 Görsel Şablonu, Tam Ekran Mekanik ve Altyazı Kuralları
 
-1. **Temiz Koyu Stüdyo ve Merkez Kesit (`EpisodeComposition.tsx`, `BlueprintGrid.tsx`):**
-   - Koyu mat stüdyo arka planı (`#0D1117` + sade ızgara) ve merkezdeki temiz prosedürel/3D görünümlü mekanik kesit animasyonu korunur.
-   - Gereksiz alt açıklama kutuları, uydurma yüzde çubukları ve küçük teknik yazılar konmaz.
-2. **Dev Vurgu Etiketleri (`src/components/CalloutBadge.tsx`):**
-   - Her **3–5 saniyelik** sahne veya kritik eylem geçişinde (`timeline.callouts` ← segment `callout` / `callout_tone` / `stat_badge` ve cue `callout` alanları), o an anlatılan kritik aksiyonu özetleyen **2–3 kelimelik BÜYÜK HARF, yüksek kontrastlı dev vurgu etiketi (`54px`)** çıkar (`HAVA + YAKIT DOLAR`, `GÜCÜN TAMAMI BURADA`, `SERVİSE GÖSTER`).
-   - Mobilde yarım saniyede okunacak kadar büyük ve nettir; isteğe bağlı olarak o sahnenin **tek somut sayısal rozeti** (`stat_badge`, ör. `13 TUR/SN`) etiketin yanında gösterilir.
-3. **2–3 Kelimelik Dinamik Altyazılar ve Noktalama Temizliği (`src/components/DynamicSubtitles.tsx`):**
-   - TTS sesine dokunmadan yalnızca ekrandaki görsel altyazı metninden gereksiz noktalama ve prosodi işaretleri (`;`, satır/kelime sonu `,`, `:`, cümle sonu `.`, `...`, `…`, `—`) temizlenir (sayısal ifadeler `3.33:1`, `5W-30`, `200.000`, `?`, `!` korunur).
-   - Kelimeler **2–3 kelimelik** dengeli bloklar halinde gruplanır (`minWordsPerPage={2}`, `maxWordsPerPage={3}`); tek kalan son kelimeler (*orphan word*) mutlaka bir önceki bloğa birleştirilir.
-   - Altyazı arka plan kutusu **`width: fit-content`** ile metne tam oturur.
-4. **Kinematik Bağlantı ve Çıplak Kısaltma Yasağı:**
-   - Mekanik parçalar tek ana faz açısı (`theta`) üzerinden fiziksel 0 px temas/eksenel kenetlenme ile hareket eder; çakışma/içinden geçme olmaz.
-   - `PRONUNCIATION_MAP` (`scripts/generate_script.py`) tüm otomotiv ve mühendislik kısaltmalarını Türkçe okunuşa çevirir (`5W-30` → `beş ve otuz`, `RPM` → `devir`, `ECU` → `motor beyni`, `±0.01 mm` → `artı eksi sıfır virgül sıfır bir milimetre`). `tts_text` içine çıplak yabancı kısaltma bırakılmaz.
+1. **Alt Bilgi Kutularını Kaldır & Ana Mekaniği %65–75 Büyüt (`src/scenes/`):**
+   - Telefon ekranında okunmayan küçük alt bilgi panelleri (`y=1045` kutuları) ve gereksiz ince çerçeveli etiketler **KONMAZ**.
+   - 2D mekanik kesit animasyonu dikey `1080×1920` ekranın **%65–75'ini** kaplayacak büyüklükte çizilir; kalın çizgiler (`strokeWidth >= 6`) ve yüksek kontrastlı renk paleti kullanılır: arıza/kritik parçalarda **parlak kırmızı (`#FF2A2A`)**, sıcaklık/uyarı vurgularında **amber/sarı (`#FFB800`)**.
+2. **İlk 2 Saniye Görsel Şok (`EpisodeComposition.tsx` & `CalloutBadge.tsx`):**
+   - `0. kare`den itibaren statik giriş YASAK: arıza/kritik noktaya hızlı dinamik zoom (*pattern interrupt*), ekran çevresinde kırmızı (`#FF2A2A`) uyarı nabzı ve üst-orta güvenli alanda (`topPx = 132`) dev puntolu (`72px`) **2–4 kelimelik** yüksek kontrastlı başlık çıkar (`CalloutBadge`).
+   - Küçük ikinci `stat_badge` alt kutusu V5'te gizlenir ki sahne kalabalıklaşmasın.
+3. **Büyük, Renk Vurgulu 2–3 Kelimelik Dinamik Altyazılar (`src/components/DynamicSubtitles.tsx`):**
+   - Alt-orta güvenli bölgede (`top: 1340`, YouTube Shorts alt arayüz butonlarının üstünde) tek seferde en fazla **2–3 kelime** gösteren büyük, kalın (`56px`, `fontWeight: 900`), yüksek kontrastlı altyazı gösterilir.
+   - Noktalama işaretleri yalnızca görsel metinden temizlenir; tek kalan son kelime (*orphan word*) bir önceki bloğa birleştirilir; kutu `width: fit-content` ile oturur.
+   - Arıza/tehlike kelimeleri **`#FF2A2A`** (parlak kırmızı), motor kodları, sayılar ve yorum CTA kelimeleri **`#FFB800`** (parlak amber/sarı) ile vurgulanır.
+4. **Yakın Plan 3 Kelimelik Kapak (`src/scenes/ThumbnailView.tsx`):**
+   - Dikey `9:16` kapaklarda küçük alt yazılar ve sarı rozet **KALDIRILIR**. Yüksek kontrastlı yakın plan mekanik detay büyütülerek (`scale(1.24)`) ve en fazla **3 kelimelik** dev başlık (`96px`) ile üretilir (`scripts/generate_script.py` `headline` kelime sayısını <= 3 olarak doğrular).
+5. **Türkçe Otomotiv Telaffuz Sözlüğü & Altyazı Koruması (`scripts/tr_phonetics.py` & `scripts/tts.py`):**
+   - ElevenLabs'e gönderilmeden önce `normalize_automotive_tts_text()` ön işleme katmanı çalışır:
+     - **Motor hacimleri (nokta okunmadan):** `0.9` → `sıfır dokuz`, `1.0` → `bir sıfır`, `1.2` → `bir iki`, `1.3` → `bir üç`, `1.4` → `bir dört`, `1.5` → `bir beş`, `1.6` → `bir altı`, `1.8` → `bir sekiz`, `2.0` → `iki sıfır` (`3.8 bar` / `14:1` gibi fiziksel büyüklükler ise doğal `üç virgül sekiz bar`, `on dörde bir` okunur).
+     - **Marka & teknik kısaltmalar:** `PureTech` → `Pürtek`, `TSI` → `Te Se İ`, `TCe` → `Te Ce E`, `DSG` → `De Se Ge`, `DQ200` → `De Ku iki yüz`, `EDC` → `E De Ce`, `EAT8` → `E A Te sekiz`, `CVT` → `Ce Ve Te`, `DCT` → `De Ce Te`, `DPF` → `De Pe Fe`, `EGR` → `E Ge Re`, `ABS` → `A Be Se`, `ATF` → `A Te Fe`, `dCi` → `De Ce İ`, `Multijet` → `Maltijet`, `Skyactiv` → `Skayaktiv`, `0W-20` → `sıfır ve yirmi`, `5W-30` → `beş ve otuz`, `5W-40` → `beş ve kırk`, `10W-40` → `on ve kırk`, `RPM` → `devir`, `kW` → `kilovat`, `HP` → `beygir`, `°C` → `derece`.
+     - **Para/km değerleri:** `100.000 TL` → `yüz bin lira`, `80.000 km` → `seksen bin kilometre`, `90 binde` → `doksan binde`.
+   - **Kritik Display-vs-Spoken Eşlemesi:** ElevenLabs zaman damgaları fonetik metne göre gelir ama `align_spoken_events_to_display_tokens` sayesinde ekrandaki altyazılarda **asla** `"bir iki Pürtek"` veya `"Te Se İ"` görünmez; daima orijinal yazılış (`1.2`, `PureTech`, `TSI`, `100.000`, `TL`) görünür.
+6. **Kalıcı YouTube Shorts UI Güvenli Alan Kilidi:** Tüm V5.1 sahne ve bileşenlerinde sağ kenardan en az **`%16`**, alttan en az **`%18`** arayüz boşluğu korunur.
 
-## 4. -22 dB Mekanik SFX ve 0.7 sn Kusursuz Döngü Kapanışı
+## 4. Dinamik Kamera Rig'i (`DynamicCameraRig`), Ses Miksajı ve Arıza Durumu Kilidi
 
-1. **Otomatik Mekanik SFX Katmanı (`-22 dB`, `volume={0.08}`):**
-   - `scripts/generate_sfx.py` harici dosya bağımlılığı olmadan `public/sfx/` altında **`lock.wav`** (tok mekanik kilit/klik) ve **`whoosh_mech.wav`** (yumuşak sahne geçişi) dosyalarını sentezler.
-   - `scripts/tts.py` ve `EpisodeComposition.tsx` her **yeni sahne geçişine (`whoosh_mech.wav`)** ve her **vurgu etiketi / mekanik kilitleme girişine (`lock.wav`)** `volume={0.08}` (`~ -22 dB`) seviyesinde `<Audio>` katmanı ekler (aynı karede çakışan olaylar 3 kare penceresinde tekilleştirilir).
-2. **Kusursuz Döngü Kapanışı (`0.7 sn` / `42 Kare @ 60 FPS`):**
-   - Son kelime ve ses bitiminden sonra kompozisyon süresine **`0.7 saniye` (`42 kare`)** eklenir (`tts.py`, `src/utils/loopTail.ts`, `src/Root.tsx`).
-   - Bu son 42 karede mekanik parçalar ve kamera yumuşak *ease-in-out* geçişiyle `0. kare` konumuna pürüzsüz geri döner.
+1. **Faz Bazlı Kamera Hareketi (`src/components/DynamicCameraRig.tsx`, `src/components/ImpactCalloutCard.tsx`):**
+   - **0:00 – 0:03 (Hook Zoom):** `scale: 1.0 → 1.08` yavaş daralma ile doğrudan arıza kaynağına odaklanılır.
+   - **Arıza / Kritik An (Fault Impact):** `callout_tone === 'danger'` / kritik sahnede hedefe smooth zoom (`scale: 1.25–1.38` + `translateX/Y`) + `0.25 sn` (`15 kare`) kontrollü mikro sarsıntı + `sfx_alert_hit.wav`.
+   - **Maliyet / Etki Kesiti (`ImpactCalloutCard`):** Yüksek masraf/sayı (`100.000 TL`, `0 BAR`, `80.000 KM`) geçtiğinde `1.5–2.0 sn` yüksek kontrastlı vurgu kartı girer (sağdan >= %16, alttan >= %18 güvenli alanda).
+   - **Kapanış Kilidi (State Lock):** Arıza gerçekleştikten sonra kapanış yorumu sorulurken sahne ASLA başlangıçtaki normal/sağlıklı değerlere (`3.8 BAR` gibi) veya uzak kadraja geri dönmez; arıza durumunu koruyarak biter (`state_lock`).
+2. **V5.1 Arka Plan Müziği + Mekanik SFX Miksajı (`public/audio/` & `EpisodeComposition.tsx`):**
+   - `scripts/generate_sfx.py` (`ensure_v51_audio_assets`) harici indirme olmadan 4 sentetik varlık üretir: `bg_tension_loop.wav` (düşük frekanslı dark pulse), `sfx_whoosh.wav` (geçiş), `sfx_alert_hit.wav` (arıza bas darbesi), `sfx_tick_mech.wav` (ilk 2 sn mekanik tık).
+   - Anlatıcı sesi `0 dB` (`volume={1.0}`) önde kalır; arka plan ritmi `-22 dB` ila `-24 dB` (`volume={0.08}`, başlangıç `0.3 sn` fade-in, bitiş `0.5 sn` fade-out); mekanik SFX'ler yalnızca faz/arıza geçişlerinde `-12 dB` ila `-15 dB` (`volume=0.18..0.24`) seviyesinde tetiklenir.
 
 ## 5. Zorunlu Render Öncesi Görsel Doğrulama ve Üretim Komutları
 
-Windows ortamında proje sanal ortamı (`.\.venv\Scripts\python.exe`) ve yerel Node (`.tools\node\npx.cmd`) kullanılır (`build_video.py` `.tools\node` dizinini otomatik ekler); Linux/macOS'ta doğrudan `python3` ve `npx` çalışır.
+Windows ortamında proje sanal ortamı (`.\.venv\Scripts\python.exe`) ve yerel Node (`.tools\node\npx.cmd`) kullanılır.
 
-1. **Varsayılan V4 Üretim (ElevenLabs Klon Ses):**
+1. **Sıfır Kredili Dry-Run Kontrolü (TTS Kredisi Harcamaz):**
    ```powershell
    .\.venv\Scripts\python.exe scripts\generate_script.py --spec data\episodes\<slug>.json
-   .\.venv\Scripts\python.exe scripts\tts.py
+   .\.venv\Scripts\python.exe scripts\tts.py --dry-run --no-drive-cache --max-credits 5200
    ```
-   *(Mevcut ElevenLabs ses/zaman damgalarını API kotası harcamadan güncel V4 loop/callout/SFX zaman çizelgesiyle yeniden paketlemek için `--retime-only` kullanılabilir.)*
-
-2. **İsteğe Bağlı Kendi Sesinle Kayıt + PDF Okuma Rehberi:**
+2. **Zorunlu Görsel Doğrulama (MP4 Render Öncesi):**
+   - `npx.cmd remotion still src/index.ts MechShorts ... --frame=0 --gl=angle` (`f0.png`), orta aksiyon karesi (`fmid.png`) ve `MechThumbnail` (`thumb.png`) karelerini üretip `read_file` ile görsel olarak doğrula.
+3. **Tam Yerel Üretim (`output/shorts/`, `CRF 21`, `AAC 128k`):**
    ```powershell
-   # Tek sayfalık okuma_rehberi.pdf üret (output/<YouTube Başlığı>/ içine)
-   .\.venv\Scripts\python.exe scripts\generate_script.py --spec data\episodes\<slug>.json --pdf
-
-   # Kullanıcı ses.m4a / ses.wav eklediğinde (veya --audio ile verildiğinde) TTS otomatik atlanır:
-   .\.venv\Scripts\python.exe scripts\tts.py --audio <ses.m4a>
+   .\.venv\Scripts\python.exe scripts\build_video.py --spec data\episodes\<slug>.json --output-subdir shorts --crf 21 --audio-bitrate 128k
    ```
-   - `clean_retakes.py` (`0.55s → 0.20s`, tekrar kesme, `-14 LUFS`) ve `faster-whisper` hizalaması çalışarak aynı `CalloutBadge`, `-22 dB SFX`, `DynamicSubtitles` ve `0.7 sn` loop zaman çizelgesini kurar (ElevenLabs'e zorlamak için `--force-tts` verilebilir).
-
-3. **Zorunlu Görsel Doğrulama (Render Öncesi):**
-   - Final `.mp4` render'ını başlatmadan önce `npx remotion still` (Windows: `npx.cmd remotion still`) ile kritik kareleri (`MechShorts`: Dev Vurgu Etiketi girişi, mekanik kesit fazları, loop son karesi vs `0. kare`; ve `MechThumbnail` kapağını) çıkarıp `read_file` ile gözle kontrol et.
-
-4. **Tek Komutla Tam Üretim, Thumbnail ve Yerel Klasör (`./output/<YouTube Başlığı>/`) Teslimi:**
-   ```powershell
-   .\.venv\Scripts\python.exe scripts\build_video.py --spec data\episodes\<slug>.json
-   ```
-   - İnsan sesi ile tek komut: `--audio <ses.m4a>` (veya bölüm klasörüne `ses.m4a` koyup çalıştır; `--pdf` okuma rehberi üretir)
-   - Mevcut ses/senaryoyu tekrar TTS kredisi harcamadan renderlamak için: `--skip-tts`
-   - İsteğe bağlı olarak Google Drive `anti/` klasörüne yüklemek için: `--upload-drive`
-
-5. **Çıktı Doğrulama:** `ffprobe` ile `1080×1920`, `60 fps`, `h264 + aac`; `./output/<YouTube Başlığı>/` altında `<YouTube Başlığı>.mp4`, `thumbnail.png` ve `aciklama.txt` dosyalarının eksiksiz bulunduğunu doğrula.
+   - Kredi harcamadan mevcut sesi yeniden renderlamak için `--skip-tts`; insan sesi (`ses.m4a`) için `--audio <ses.m4a>` (ve teleprompter için `--pdf`).
+4. **Çıktı Doğrulama:** `ffprobe` ile `1080×1920`, `60 fps`, `h264 + aac`; `./output/shorts/<YouTube Başlığı>/` altında `<YouTube Başlığı>.mp4`, `thumbnail.png` ve `aciklama.txt` dosyalarının eksiksiz bulunduğunu doğrula.
 
 ## 6. 16:9 Uzun Video (Belgesel) Kuralları ve Zorunlu Kanca (Hook) Sırası
 

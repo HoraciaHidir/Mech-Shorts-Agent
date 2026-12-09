@@ -1,0 +1,138 @@
+{
+  "pipeline_version": "v5.1",
+  "state_lock": true,
+  "slug": "bmw-n47-arka-zincir",
+  "title": "BMW N47 Arka Zincir Koparsa Ne Olur! 120.000 TL Motor Gerçeği",
+  "youtube_title": "BMW N47 Arka Zincir Koparsa Ne Olur! 120.000 TL Motor Gerçeği",
+  "category": "Kronik Arıza ve Motor Analizi",
+  "scene_component": "BmwN47RearChainScene",
+  "thumbnail": {
+    "frame": 1080,
+    "headline": "N47 ZİNCİR TUZAĞI!"
+  },
+  "camera_rig": {
+    "fault_scene_id": "chain_snap_fault",
+    "fault_scale": 1.28,
+    "fault_translate_x": 0,
+    "fault_translate_y": -30
+  },
+  "impact_cards": [
+    {
+      "value": "30.000 KM",
+      "label": "GEÇ YAĞ BAKIM RİSKİ",
+      "tone": "amber",
+      "trigger_phrase": "30.000",
+      "duration_frames": 92
+    },
+    {
+      "value": "140.000 KM",
+      "label": "ARKA ZİNCİR UZAMA EŞİĞİ",
+      "tone": "danger",
+      "trigger_phrase": "140.000",
+      "duration_frames": 96
+    },
+    {
+      "value": "120.000 TL",
+      "label": "AĞIR MOTOR FATURASI",
+      "tone": "danger",
+      "trigger_phrase": "120.000",
+      "duration_frames": 108
+    }
+  ],
+  "specs": {
+    "engine": "BMW N47 2.0 Dizel",
+    "mechanism": "Şanzıman Tarafına Alınan İnce Arka Zamanlama Zinciri, Gergi Aşınması ve Supap Çakışması",
+    "service_interval_km": 30000,
+    "fault_km": 140000,
+    "repair_cost_tl": 120000
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // BMW N47 ARKA ZİNCİR TUZAĞI",
+      "callout": "ZİNCİR ARKADA!",
+      "callout_tone": "danger",
+      "sfx": "lock",
+      "display_text": "BMW N47 motoru kilitleyen hata değil — şanzımanın arkasına saklanan o zincir!",
+      "cues": [
+        {
+          "phrase": "zincir!",
+          "cue": "n47_hook_lock",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "rear_chain_heat",
+      "phase": "mechanism",
+      "hud_label": "02 // ARKA KONUM VE GERGİ AŞINMASI",
+      "callout": "MOTOR KOMPLE İNER!",
+      "callout_tone": "amber",
+      "sfx": "whoosh_mech",
+      "display_text": "Bu 2.0 dizelde zincir öne değil, motorun arkasına kondu! 30.000 km yağ değişimi gergiyi ısıtıp aşındırır...",
+      "cues": [
+        {
+          "phrase": "aşındırır...",
+          "cue": "n47_tensioner_wear",
+          "sfx": "whoosh_mech"
+        }
+      ]
+    },
+    {
+      "id": "chain_snap_fault",
+      "phase": "mechanism",
+      "hud_label": "03 // 140.000 KM KOPMA VE 120.000 TL",
+      "callout": "ZİNCİR KOPTU!",
+      "callout_tone": "danger",
+      "sfx": "lock",
+      "display_text": "Sonunda 140.000 km civarı zincir uzar, kaydırak kırılır — piston supabı ezer ve 120.000 TL fatura çıkar!",
+      "cues": [
+        {
+          "phrase": "kırılır",
+          "cue": "n47_chain_snap_lock",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "çıkar!",
+          "cue": "n47_rebuild_cost",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "comment_cta",
+      "phase": "decision",
+      "hud_label": "04 // BMW N47 SANAYİ TECRÜBESİ",
+      "callout": "200 BİN DAYANIR MI?",
+      "callout_tone": "amber",
+      "sfx": "whoosh_mech",
+      "display_text": "Peki N47 ile zincir değiştirmeden 200 bini deviren var mı, yoksa erken değişim şart mı? Yoruma yaz!",
+      "cues": [
+        {
+          "phrase": "yaz!",
+          "cue": "n47_comment_cta",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "BMW N47 Arka Zincir Koparsa Ne Olur! 120.000 TL Motor Gerçeği",
+      "BMW 2.0 Dizel N47 Zincir Sesi Neden Korkutur? Şanzıman Arkası Gerçeği",
+      "140 Binde BMW N47 Alanı Bekleyen Tuzak: Zincir Değişim Gerçeği"
+    ],
+    "description": "BMW 1, 3, 5 Serisi ve X modellerindeki 2.0 dizel N47 motorlarda triger zinciri ön kapakta değil, şanzıman ve volan arasındaki arka tarafta yer alır. Uzatılan 30.000 km yağ bakım aralıkları ve ısıl stres plastik kızakları ile gergiyi zayıflatır; 140.000 km civarı zincir şakırtısı başlar. Müdahale gecikirse zincir kopup piston-supap çakışmasına ve 120.000 TL'yi bulan motor rektefiye faturasına yol açar. N47 ile zincir açmadan 200 bini deviren var mı? Tecrübeni yoruma yaz!",
+    "tags": [
+      "#bmw",
+      "#n47",
+      "#trigerzinciri",
+      "#otomobil",
+      "#sanayi",
+      "#mekanik",
+      "#dizel",
+      "#shorts"
+    ]
+  }
+}

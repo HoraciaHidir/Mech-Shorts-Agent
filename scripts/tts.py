@@ -43,12 +43,19 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from generate_script import sanitize_filename  # noqa: E402
-from generate_sfx import ensure_sfx_files  # noqa: E402
+from generate_sfx import ensure_sfx_files, ensure_v51_audio_assets  # noqa: E402
+from tr_phonetics import (  # noqa: E402
+    align_spoken_events_to_display_tokens,
+    normalize_automotive_tts_text,
+    tokenize_automotive_display_and_spoken,
+)
 DEFAULT_PROJECT_PATH = ROOT_DIR / "data" / "current_project.json"
 AUDIO_OUT_DIR = ROOT_DIR / "public" / "audio"
 SRC_GENERATED_DIR = ROOT_DIR / "src" / "generated"
 
 DEFAULT_ELEVENLABS_VOICE = "pNInz6obpgDQGcFmaJgB"
+DEFAULT_LEGACY_VOICE = "jzK0wDIuG03kfMfWlvoa"
+DEFAULT_LEGACY_MIN_CREDITS = 550
 DEFAULT_ELEVENLABS_MODEL = "eleven_multilingual_v2"
 DEFAULT_VOICE_SETTINGS: dict[str, Any] = {
     "stability": 0.35,
@@ -56,6 +63,13 @@ DEFAULT_VOICE_SETTINGS: dict[str, Any] = {
     "style": 0.38,
     "use_speaker_boost": True,
     "speed": 1.05,
+}
+LEGACY_SHORTS_VOICE_SETTINGS: dict[str, Any] = {
+    "stability": 0.30,
+    "similarity_boost": 0.80,
+    "style": 0.45,
+    "use_speaker_boost": True,
+    "speed": 1.08,
 }
 DEFAULT_EDGE_VOICE = "tr-TR-AhmetNeural"
 CACHE_ROOT_DIR = ROOT_DIR / "cache"
@@ -95,7 +109,7 @@ def resolve_elevenlabs_voice_settings(
     use_speaker_boost: bool | None = None,
     speed: float | None = None,
 ) -> dict[str, Any]:
-    """Resolves ElevenLabs voice_settings with precedence: CLI flag > env var > V4 defaults."""
+    """Resolves ElevenLabs voice_settings with precedence: CLI flag > env var > V5.1 primary defaults."""
     return {
         "stability": round(
             stability if stability is not None else _parse_float_env("ELEVENLABS_STABILITY", DEFAULT_VOICE_SETTINGS["stability"]),
@@ -119,6 +133,169 @@ def resolve_elevenlabs_voice_settings(
         "speed": round(
             speed if speed is not None else _parse_float_env("ELEVENLABS_SPEED", DEFAULT_VOICE_SETTINGS["speed"]),
             3,
+        ),
+    }
+
+
+def fetch_elevenlabs_subscription_balance(api_key: str, timeout: int = 12) -> dict[str, Any]:
+    """Queries GET /v1/user/subscription (0 credits) and returns remaining character balance."""
+    url = "https://api.elevenlabs.io/v1/user/subscription"
+    resp = requests.get(
+        url,
+        headers={"xi-api-key": api_key, "Accept": "application/json"},
+        timeout=timeout,
+    )
+    if not resp.ok:
+        detail = resp.text.strip()[:300]
+        raise RuntimeError(f"HTTP {resp.status_code} ({resp.reason}): {detail}")
+    data = resp.json()
+    used = int(data.get("character_count", 0))
+    limit = int(data.get("character_limit", 0))
+    return {
+        "status": str(data.get("status", "")),
+        "tier": str(data.get("tier", "")),
+        "character_count": used,
+        "character_limit": limit,
+        "remaining": max(0, limit - used),
+    }
+
+
+def resolve_elevenlabs_account_profile(
+    is_landscape: bool,
+    stability: float | None = None,
+    similarity_boost: float | None = None,
+    style: float | None = None,
+    use_speaker_boost: bool | None = None,
+    speed: float | None = None,
+    disable_hybrid: bool = False,
+    check_live_balance: bool = True,
+) -> dict[str, Any]:
+    """
+    Hybrid Dual-Account routing rule:
+    - 16:9 Long Videos: always route directly to primary 40,000-credit Starter account
+      (ELEVENLABS_API_KEY + canli H050uCDB0RF0GQqWJGVr, stability=0.35, style=0.38, speed=1.05).
+    - 9:16 Shorts Videos: if ELEVENLABS_HYBRID_SHORTS_ENABLED=true and ELEVENLABS_LEGACY_API_KEY is set,
+      query live GET /v1/user/subscription balance. If remaining >= ELEVENLABS_LEGACY_MIN_CREDITS (550),
+      use legacy account + jzK0wDIuG03kfMfWlvoa (stability=0.30, style=0.45, speed=1.08); otherwise (or on error)
+      automatically switch to the primary 40,000-credit Starter account.
+    """
+    primary_settings = resolve_elevenlabs_voice_settings(
+        stability=stability,
+        similarity_boost=similarity_boost,
+        style=style,
+        use_speaker_boost=use_speaker_boost,
+        speed=speed,
+    )
+    primary_profile = {
+        "role": "primary",
+        "label": "Primary Starter (canli)",
+        "api_key": os.getenv("ELEVENLABS_API_KEY", "").strip(),
+        "voice_id": os.getenv("ELEVENLABS_VOICE_ID", DEFAULT_ELEVENLABS_VOICE).strip() or DEFAULT_ELEVENLABS_VOICE,
+        "voice_settings": primary_settings,
+    }
+
+    hybrid_enabled = _parse_bool_env(os.getenv("ELEVENLABS_HYBRID_SHORTS_ENABLED"), False) and (not disable_hybrid)
+    legacy_key = os.getenv("ELEVENLABS_LEGACY_API_KEY", "").strip()
+    legacy_voice = os.getenv("ELEVENLABS_LEGACY_VOICE_ID", "").strip() or DEFAULT_LEGACY_VOICE
+    legacy_min_credits = int(round(_parse_float_env("ELEVENLABS_LEGACY_MIN_CREDITS", DEFAULT_LEGACY_MIN_CREDITS)))
+
+    legacy_settings = {
+        "stability": round(
+            stability if stability is not None else _parse_float_env("ELEVENLABS_LEGACY_STABILITY", LEGACY_SHORTS_VOICE_SETTINGS["stability"]),
+            3,
+        ),
+        "similarity_boost": round(
+            similarity_boost
+            if similarity_boost is not None
+            else _parse_float_env("ELEVENLABS_LEGACY_SIMILARITY_BOOST", LEGACY_SHORTS_VOICE_SETTINGS["similarity_boost"]),
+            3,
+        ),
+        "style": round(
+            style if style is not None else _parse_float_env("ELEVENLABS_LEGACY_STYLE", LEGACY_SHORTS_VOICE_SETTINGS["style"]),
+            3,
+        ),
+        "use_speaker_boost": (
+            use_speaker_boost
+            if use_speaker_boost is not None
+            else LEGACY_SHORTS_VOICE_SETTINGS["use_speaker_boost"]
+        ),
+        "speed": round(
+            speed if speed is not None else _parse_float_env("ELEVENLABS_LEGACY_SPEED", LEGACY_SHORTS_VOICE_SETTINGS["speed"]),
+            3,
+        ),
+    }
+    legacy_profile = {
+        "role": "legacy",
+        "label": "Legacy Shorts",
+        "api_key": legacy_key,
+        "voice_id": legacy_voice,
+        "voice_settings": legacy_settings,
+    }
+
+    if is_landscape:
+        return {
+            "selected": primary_profile,
+            "fallback": None,
+            "legacy_min_credits": legacy_min_credits,
+            "legacy_balance": None,
+            "reason": "16:9 long video -> direct primary Starter account",
+        }
+    if not hybrid_enabled:
+        return {
+            "selected": primary_profile,
+            "fallback": None,
+            "legacy_min_credits": legacy_min_credits,
+            "legacy_balance": None,
+            "reason": "Hybrid Shorts routing disabled -> primary Starter account",
+        }
+    if not legacy_key:
+        return {
+            "selected": primary_profile,
+            "fallback": None,
+            "legacy_min_credits": legacy_min_credits,
+            "legacy_balance": None,
+            "reason": "ELEVENLABS_LEGACY_API_KEY missing -> primary Starter account",
+        }
+    if not check_live_balance:
+        return {
+            "selected": legacy_profile,
+            "fallback": primary_profile if primary_profile["api_key"] else None,
+            "legacy_min_credits": legacy_min_credits,
+            "legacy_balance": None,
+            "reason": "9:16 Shorts hybrid (live balance check deferred)",
+        }
+
+    try:
+        bal = fetch_elevenlabs_subscription_balance(legacy_key)
+    except Exception as exc:
+        return {
+            "selected": primary_profile,
+            "fallback": None,
+            "legacy_min_credits": legacy_min_credits,
+            "legacy_balance": None,
+            "reason": f"Legacy subscription query failed ({exc}) -> auto-switch to primary Starter account",
+        }
+
+    if bal["remaining"] >= legacy_min_credits:
+        return {
+            "selected": legacy_profile,
+            "fallback": primary_profile if primary_profile["api_key"] else None,
+            "legacy_min_credits": legacy_min_credits,
+            "legacy_balance": bal,
+            "reason": (
+                f"9:16 Shorts hybrid -> Legacy account active "
+                f"(remaining={bal['remaining']} >= min={legacy_min_credits}, voice={legacy_voice})"
+            ),
+        }
+
+    return {
+        "selected": primary_profile,
+        "fallback": None,
+        "legacy_min_credits": legacy_min_credits,
+        "legacy_balance": bal,
+        "reason": (
+            f"Legacy credits below threshold (remaining={bal['remaining']} < min={legacy_min_credits}) "
+            "-> auto-switch to primary Starter account"
         ),
     }
 
@@ -466,11 +643,16 @@ def build_tts_parts(project: dict[str, Any]) -> list[dict[str, Any]]:
 
     parts: list[dict[str, Any]] = []
     for idx, grp in enumerate(grouped, start=1):
-        part_tts = " ".join(str(s.get("tts_text") or "").strip() for s in grp if str(s.get("tts_text") or "").strip())
+        raw_part_tts = " ".join(str(s.get("tts_text") or s.get("display_text") or "").strip() for s in grp if str(s.get("tts_text") or s.get("display_text") or "").strip())
+        part_tts = normalize_automotive_tts_text(raw_part_tts)
         part_words: list[str] = []
         for s in grp:
             for tok in s.get("tokens", []):
-                part_words.extend(tok.get("tts_words", []))
+                if tok.get("tts_words"):
+                    part_words.extend(tok["tts_words"])
+                elif tok.get("display"):
+                    _, spk, _ = tokenize_automotive_display_and_spoken(str(tok["display"]), 0)
+                    part_words.extend(spk)
         parts.append(
             {
                 "part_index": idx,
@@ -963,13 +1145,14 @@ def synthesize_elevenlabs(
     voice_settings: dict[str, Any] | None = None,
     model_id: str = DEFAULT_ELEVENLABS_MODEL,
 ) -> tuple[list[dict[str, Any]], float]:
+    spoken_text = normalize_automotive_tts_text(text)
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps"
     headers = {
         "xi-api-key": api_key,
         "Content-Type": "application/json",
         "Accept": "application/json",
     }
-    body = build_elevenlabs_request_body(text=text, voice_settings=voice_settings, model_id=model_id)
+    body = build_elevenlabs_request_body(text=spoken_text, voice_settings=voice_settings, model_id=model_id)
     resp = requests.post(url, headers=headers, json=body, timeout=90)
     if not resp.ok:
         detail = resp.text.strip()[:500]
@@ -1065,9 +1248,18 @@ def align_events_to_project(
 ) -> dict[str, Any]:
     fps = int(project.get("video", {}).get("fps", 60))
     expected_words: list[str] = []
+    word_cursor = 0
     for seg in project["segments"]:
+        if not seg.get("tokens") or any(not tok.get("tts_words") for tok in seg.get("tokens", [])):
+            rebuilt_tokens, _, rebuilt_tts = tokenize_automotive_display_and_spoken(str(seg.get("display_text", "")), word_cursor)
+            seg["tokens"] = rebuilt_tokens
+            if not seg.get("tts_text"):
+                seg["tts_text"] = rebuilt_tts
         for tok in seg["tokens"]:
-            expected_words.extend(tok["tts_words"])
+            t_words = tok["tts_words"]
+            tok["tts_word_range"] = [word_cursor, word_cursor + len(t_words) - 1]
+            word_cursor += len(t_words)
+            expected_words.extend(t_words)
 
     # If WordBoundary count matches expected spoken word count directly, use 1-to-1 mapping.
     # Otherwise align via normalized greedy pointer with monotonic fallback.
@@ -1334,6 +1526,7 @@ def export_ts_module(project: dict[str, Any], out_ts: Path) -> None:
 def main() -> int:
     load_dotenv(ROOT_DIR / ".env")
     ensure_sfx_files(force=False)
+    ensure_v51_audio_assets(force=False)
 
     parser = argparse.ArgumentParser(description="Synthesize TTS audio and word-level timestamps.")
     parser.add_argument("--project", default=str(DEFAULT_PROJECT_PATH), help="Path to current_project.json")
@@ -1412,25 +1605,78 @@ def main() -> int:
         default=ELEVENLABS_REQUEST_DELAY_SEC,
         help=f"Sequential wait seconds between ElevenLabs API calls (default: {ELEVENLABS_REQUEST_DELAY_SEC})",
     )
+    parser.add_argument(
+        "--no-hybrid",
+        action="store_true",
+        help="Disable legacy Shorts hybrid routing and force primary Starter account",
+    )
     args = parser.parse_args()
 
     project_path = Path(args.project)
     project = json.loads(project_path.read_text(encoding="utf-8"))
 
-    tts_text = project["tts_text"]
+    tts_text = normalize_automotive_tts_text(project["tts_text"])
     slug = project["slug"]
     is_landscape = project.get("format") == "16:9" or int(project.get("video", {}).get("width", 1080)) > int(project.get("video", {}).get("height", 1920))
     use_chunked = args.chunked or args.dry_run or is_landscape or len(tts_text) > 600 or len(project.get("segments", [])) > 5
     out_mp3 = AUDIO_OUT_DIR / f"{slug}.mp3"
     audio_public_rel = "" if args.dry_run else f"audio/{slug}.mp3"
-    resolved_settings = resolve_elevenlabs_voice_settings(
-        stability=args.stability,
-        similarity_boost=args.similarity_boost,
-        style=args.style,
-        use_speaker_boost=args.speaker_boost,
-        speed=args.speed,
-    )
     applied_voice_settings: dict[str, Any] | None = None
+
+    def _run_with_account_profile(profile: dict[str, Any]) -> tuple[list[dict[str, Any]], float, str, str, dict[str, Any] | None]:
+        p_key = str(profile.get("api_key", "")).strip()
+        p_voice = str(profile.get("voice_id", DEFAULT_ELEVENLABS_VOICE)).strip() or DEFAULT_ELEVENLABS_VOICE
+        p_settings = dict(profile["voice_settings"])
+        if use_chunked:
+            w_ev, dur, eng, v_name, _sum = synthesize_chunked_cached(
+                project=project,
+                out_mp3=out_mp3,
+                api_key=p_key,
+                voice_id=p_voice,
+                voice_settings=p_settings,
+                model_id=args.model,
+                max_credits=args.max_credits,
+                dry_run=args.dry_run,
+                drive_cache=bool(args.drive_cache and is_landscape),
+                edge_rate=args.rate,
+                allow_edge_fallback=args.allow_edge_fallback,
+                request_delay_sec=args.request_delay,
+            )
+            return w_ev, dur, eng, v_name, p_settings
+
+        if not p_key:
+            if not args.allow_edge_fallback:
+                raise RuntimeError(
+                    "ELEVENLABS_API_KEY tanimli degil ve sessiz edge-tts yedeklemesi devre disi (--allow-edge-fallback olmadan durduruldu)."
+                )
+            print(f"[tts] ELEVENLABS_API_KEY not set — using fallback edge-tts ({DEFAULT_EDGE_VOICE}, rate={args.rate})")
+            w_ev, dur = synthesize_edge_tts(tts_text, out_mp3, DEFAULT_EDGE_VOICE, args.rate)
+            return w_ev, dur, "edge-tts", DEFAULT_EDGE_VOICE, None
+
+        total_credits = int(math.ceil(len(tts_text) * estimate_credit_multiplier(args.model)))
+        if total_credits > args.max_credits:
+            raise ValueError(
+                f"Kredi limiti asildi: {total_credits} > {args.max_credits} kredi. API istegi ATILMADI."
+            )
+        print(
+            f"[tts] Using {profile['label']} (model={args.model}, voice={p_voice}, settings={p_settings})"
+        )
+        try:
+            w_ev, dur = synthesize_elevenlabs(
+                tts_text,
+                out_mp3,
+                p_key,
+                p_voice,
+                voice_settings=p_settings,
+                model_id=args.model,
+            )
+            return w_ev, dur, f"elevenlabs:{args.model}", p_voice, p_settings
+        except Exception as exc:
+            if not args.allow_edge_fallback or (profile.get("role") == "legacy"):
+                raise RuntimeError(f"ElevenLabs API hatasi ({exc})") from exc
+            print(f"[tts] ElevenLabs request failed ({exc}); falling back to edge-tts ({DEFAULT_EDGE_VOICE})")
+            w_ev, dur = synthesize_edge_tts(tts_text, out_mp3, DEFAULT_EDGE_VOICE, args.rate)
+            return w_ev, dur, "edge-tts", DEFAULT_EDGE_VOICE, None
 
     if args.retime_only:
         if not out_mp3.exists():
@@ -1449,30 +1695,8 @@ def main() -> int:
         voice_name = existing_audio.get("voice", DEFAULT_ELEVENLABS_VOICE)
         applied_voice_settings = existing_audio.get("voice_settings")
         print(f"[tts] Retiming existing project from {out_mp3} ({dur_sec:.3f}s) without calling TTS API.")
-    elif use_chunked:
-        api_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
-        voice_id = os.getenv("ELEVENLABS_VOICE_ID", DEFAULT_ELEVENLABS_VOICE).strip() or DEFAULT_ELEVENLABS_VOICE
-        try:
-            word_events, dur_sec, engine_name, voice_name, _summary = synthesize_chunked_cached(
-                project=project,
-                out_mp3=out_mp3,
-                api_key=api_key,
-                voice_id=voice_id,
-                voice_settings=resolved_settings,
-                model_id=args.model,
-                max_credits=args.max_credits,
-                dry_run=args.dry_run,
-                drive_cache=bool(args.drive_cache and is_landscape),
-                edge_rate=args.rate,
-                allow_edge_fallback=args.allow_edge_fallback,
-                request_delay_sec=args.request_delay,
-            )
-            applied_voice_settings = resolved_settings
-        except Exception as err:
-            print(f"[tts] HATA: {err}", file=sys.stderr)
-            return 2
     else:
-        human_found = None if args.force_tts else _resolve_human_audio_source(project, explicit_audio=args.audio)
+        human_found = None if (args.force_tts or use_chunked) else _resolve_human_audio_source(project, explicit_audio=args.audio)
         if human_found is not None:
             src_audio, ep_dir = human_found
             print(f"[tts] Human recording found ({src_audio}) — running clean_retakes + faster-whisper (TTS skipped)")
@@ -1484,52 +1708,40 @@ def main() -> int:
                 model_size=args.whisper_model,
             )
         else:
-            api_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
-            voice_id = os.getenv("ELEVENLABS_VOICE_ID", DEFAULT_ELEVENLABS_VOICE).strip() or DEFAULT_ELEVENLABS_VOICE
-
-            if api_key:
-                total_credits = int(math.ceil(len(tts_text) * estimate_credit_multiplier(args.model)))
-                if total_credits > args.max_credits:
+            routing = resolve_elevenlabs_account_profile(
+                is_landscape=is_landscape,
+                stability=args.stability,
+                similarity_boost=args.similarity_boost,
+                style=args.style,
+                use_speaker_boost=args.speaker_boost,
+                speed=args.speed,
+                disable_hybrid=args.no_hybrid,
+                check_live_balance=True,
+            )
+            selected_profile = routing["selected"]
+            fallback_profile = routing.get("fallback")
+            print(f"[tts] Account routing: {routing['reason']}")
+            try:
+                word_events, dur_sec, engine_name, voice_name, applied_voice_settings = _run_with_account_profile(selected_profile)
+            except Exception as err:
+                if (
+                    selected_profile.get("role") == "legacy"
+                    and fallback_profile is not None
+                    and not args.dry_run
+                    and "Kredi limiti asildi" not in str(err)
+                ):
                     print(
-                        f"[tts] Kredi limiti asildi: {total_credits} > {args.max_credits} kredi. API istegi ATILMADI.",
+                        f"[tts] WARNING: Legacy account error ({err}); automatically switching to Primary Starter account ({fallback_profile['voice_id']})...",
                         file=sys.stderr,
                     )
-                    return 2
-                print(f"[tts] Using ElevenLabs API (model={args.model}, voice={voice_id}, settings={resolved_settings})")
-                try:
-                    word_events, dur_sec = synthesize_elevenlabs(
-                        tts_text,
-                        out_mp3,
-                        api_key,
-                        voice_id,
-                        voice_settings=resolved_settings,
-                        model_id=args.model,
-                    )
-                    engine_name = f"elevenlabs:{args.model}"
-                    voice_name = voice_id
-                    applied_voice_settings = resolved_settings
-                except Exception as exc:
-                    if not args.allow_edge_fallback:
-                        print(
-                            f"[tts] HATA: ElevenLabs API hatasi ({exc}); sessiz edge-tts yedeklemesi devre disi. Islem durduruldu.",
-                            file=sys.stderr,
-                        )
+                    try:
+                        word_events, dur_sec, engine_name, voice_name, applied_voice_settings = _run_with_account_profile(fallback_profile)
+                    except Exception as fb_err:
+                        print(f"[tts] HATA: Primary Starter account hatasi ({fb_err}); sessiz edge-tts yedeklemesi devre disi.", file=sys.stderr)
                         return 3
-                    print(f"[tts] ElevenLabs request failed ({exc}); falling back to edge-tts ({DEFAULT_EDGE_VOICE})")
-                    word_events, dur_sec = synthesize_edge_tts(tts_text, out_mp3, DEFAULT_EDGE_VOICE, args.rate)
-                    engine_name = "edge-tts"
-                    voice_name = DEFAULT_EDGE_VOICE
-            else:
-                if not args.allow_edge_fallback:
-                    print(
-                        "[tts] HATA: ELEVENLABS_API_KEY tanimli degil ve sessiz edge-tts yedeklemesi devre disi (--allow-edge-fallback olmadan durduruldu).",
-                        file=sys.stderr,
-                    )
-                    return 3
-                print(f"[tts] ELEVENLABS_API_KEY not set — using fallback edge-tts ({DEFAULT_EDGE_VOICE}, rate={args.rate})")
-                word_events, dur_sec = synthesize_edge_tts(tts_text, out_mp3, DEFAULT_EDGE_VOICE, args.rate)
-                engine_name = "edge-tts"
-                voice_name = DEFAULT_EDGE_VOICE
+                else:
+                    print(f"[tts] HATA: {err}", file=sys.stderr)
+                    return 2 if use_chunked else 3
 
     updated = align_events_to_project(
         project=project,
@@ -1561,9 +1773,9 @@ def main() -> int:
         f"{len(updated['timeline']['callouts'])} callouts, "
         f"{len(updated['timeline']['cues'])} cues, {len(updated['timeline']['sfx_events'])} SFX events (-22 dB)."
     )
-    if not is_landscape and updated["audio"]["total_duration_sec"] > 28.5:
+    if not is_landscape and updated["audio"]["total_duration_sec"] > 32.5:
         print(
-            f"[tts] WARNING: total_duration_sec={updated['audio']['total_duration_sec']}s exceeds the V4 25-28s target lock.",
+            f"[tts] WARNING: total_duration_sec={updated['audio']['total_duration_sec']}s exceeds the V5 25-32s target lock.",
             file=sys.stderr,
         )
     return 0
