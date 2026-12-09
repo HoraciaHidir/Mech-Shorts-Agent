@@ -1,7 +1,7 @@
 import {Easing} from 'remotion';
 import type {EpisodeData} from '../types/episode';
 
-export const LOOP_TAIL_SECONDS = 0.7;
+export const LOOP_TAIL_SECONDS = 0.35;
 
 export interface LoopTailState {
   loopTailFrames: number;
@@ -24,10 +24,16 @@ export function resolveLoopDurationFrames(episode: EpisodeData, fallbackFps = 60
 } {
   const fps = episode.video?.fps ?? fallbackFps;
   const defaultTailFrames = Math.round(LOOP_TAIL_SECONDS * fps);
-  const loopTailFrames =
+  const rawTailFrames =
     episode.audio?.loop_tail_frames ??
     episode.timeline?.loop_tail_frames ??
     defaultTailFrames;
+  const isLandscape =
+    episode.format === '16:9' ||
+    (episode.video?.width ?? 1080) > (episode.video?.height ?? 1920);
+  const loopTailFrames = isLandscape
+    ? rawTailFrames
+    : Math.min(rawTailFrames, defaultTailFrames);
 
   const speechEndFrame =
     episode.audio?.loop_tail_start_frame ??

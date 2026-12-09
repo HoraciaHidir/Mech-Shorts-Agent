@@ -57,6 +57,7 @@ import {DualMassFlywheelScene} from './DualMassFlywheelScene';
 import {PureTechWetBeltScene} from './PureTechWetBeltScene';
 import {DsgDq200MechatronicScene} from './DsgDq200MechatronicScene';
 import {BmwN47RearChainScene} from './BmwN47RearChainScene';
+import {DciInjectorRailScene} from './DciInjectorRailScene';
 import {EPISODE_DATA} from '../generated/episodeData';
 import {getLoopTailState} from '../utils/loopTail';
 
@@ -116,6 +117,7 @@ const SCENE_REGISTRY: Record<string, React.FC<{episode: EpisodeData}>> = {
   PureTechWetBeltScene,
   DsgDq200MechatronicScene,
   BmwN47RearChainScene,
+  DciInjectorRailScene,
 };
 
 const LEGACY_TOP_HEADER_SCENES = new Set([
@@ -296,10 +298,17 @@ export const EpisodeComposition: React.FC<EpisodeCompositionProps> = ({
       ? 0.35 + 0.25 * (0.5 + 0.5 * Math.cos(frame * 0.28))
       : 0;
 
+  const narratorEndFadeStart = Math.max(1, durationInFrames - 6);
+  const narratorVolume = (f: number) =>
+    interpolate(f, [narratorEndFadeStart, Math.max(narratorEndFadeStart + 1, durationInFrames - 1)], [1, 0], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+
   return (
     <div style={{position: 'relative', width: '100%', height: '100%', backgroundColor: isLandscape ? '#0D1117' : '#070A0F', overflow: 'hidden'}}>
-      {/* Main narrator voiceover kept cleanly at 0 dB reference */}
-      {episode.audio?.file && <Audio src={staticFile(episode.audio.file)} volume={1.0} />}
+      {/* Main narrator voiceover kept cleanly at 0 dB reference with micro end-clip fade */}
+      {episode.audio?.file && <Audio src={staticFile(episode.audio.file)} volume={narratorVolume} />}
 
       {/* V5.1 low-level dark tension bed (-22 to -24 dB under narrator, 0.3s fade-in / 0.5s fade-out) */}
       {!isLandscape && (

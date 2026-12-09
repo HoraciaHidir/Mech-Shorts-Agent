@@ -52,6 +52,7 @@ import {DualMassFlywheelScene} from './DualMassFlywheelScene';
 import {PureTechWetBeltScene} from './PureTechWetBeltScene';
 import {DsgDq200MechatronicScene} from './DsgDq200MechatronicScene';
 import {BmwN47RearChainScene} from './BmwN47RearChainScene';
+import {DciInjectorRailScene} from './DciInjectorRailScene';
 import {EPISODE_DATA} from '../generated/episodeData';
 
 interface ThumbnailViewProps {
@@ -110,6 +111,7 @@ const SCENE_REGISTRY: Record<string, React.FC<{episode: EpisodeData; overrideFra
   PureTechWetBeltScene,
   DsgDq200MechatronicScene,
   BmwN47RearChainScene,
+  DciInjectorRailScene,
 };
 
 export const ThumbnailView: React.FC<ThumbnailViewProps> = ({

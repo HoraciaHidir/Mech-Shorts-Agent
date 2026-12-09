@@ -12,8 +12,8 @@ const easeInOutSine = Easing.inOut(Easing.sin);
 
 /**
  * Reusable V5.1 phase-based Dynamic Camera Rig for 9:16 Shorts:
- * - 0:00-0:03 Hook Zoom: slow inward focus (1.0 -> 1.08) toward the failure source.
- * - Mechanism Phase: fluid drift (1.08 -> 1.14) avoiding static framing.
+ * - 0:00-0:03 Hook Zoom: brisk inward focus (1.0 -> 1.14) toward the failure source.
+ * - Mechanism Phase (0:03-Fault): fluid push (1.14 -> 1.20) keeping 0:00-0:14 dynamic.
  * - Fault Impact Phase: smooth focus zoom (1.25..1.38 + target pan) + 0.25s damped micro-shake.
  * - Closing State Lock: stays on sharp fault framing rather than zooming back out to healthy baseline.
  */
@@ -71,7 +71,7 @@ export const DynamicCameraRig: React.FC<DynamicCameraRigProps> = ({
   const scale = interpolate(
     frame,
     inputStops,
-    [1.0, 1.08, 1.14, faultScale, faultScale * 0.97, 1.12],
+    [1.0, 1.14, 1.2, faultScale, faultScale * 0.97, 1.14],
     {
       easing: easeInOutSine,
       extrapolateLeft: 'clamp',
@@ -93,7 +93,7 @@ export const DynamicCameraRig: React.FC<DynamicCameraRigProps> = ({
   const tyBase = interpolate(
     frame,
     inputStops,
-    [0, -18, -36, faultTy, faultTy * 0.85, -42],
+    [0, -24, -46, faultTy, faultTy * 0.85, -42],
     {
       easing: easeInOutSine,
       extrapolateLeft: 'clamp',

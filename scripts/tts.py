@@ -69,7 +69,7 @@ LEGACY_SHORTS_VOICE_SETTINGS: dict[str, Any] = {
     "similarity_boost": 0.80,
     "style": 0.45,
     "use_speaker_boost": True,
-    "speed": 1.08,
+    "speed": 1.04,
 }
 DEFAULT_EDGE_VOICE = "tr-TR-AhmetNeural"
 CACHE_ROOT_DIR = ROOT_DIR / "cache"
@@ -79,7 +79,7 @@ TARGET_PART_MAX_CHARS = 850
 HARD_PART_MAX_CHARS = 950
 INTER_PART_GAP_SEC = 0.18
 ELEVENLABS_REQUEST_DELAY_SEC = 1.5
-LOOP_TAIL_SEC = 0.70  # 42 frames @ 60 FPS for seamless return to frame 0
+LOOP_TAIL_SEC = 0.35  # 21 frames @ 60 FPS tight loop cut after final spoken word
 SFX_VOLUME_DB_22 = 0.08  # ~ -22 dB (strictly non-intrusive under narration)
 LOCK_CUE_RE = re.compile(r"(lock|clamp|brake|clash|impact|snap|latch|danger|service|warn)", re.IGNORECASE)
 
@@ -176,9 +176,10 @@ def resolve_elevenlabs_account_profile(
       (ELEVENLABS_API_KEY + canli H050uCDB0RF0GQqWJGVr, stability=0.35, style=0.38, speed=1.05).
     - 9:16 Shorts Videos: if ELEVENLABS_HYBRID_SHORTS_ENABLED=true and ELEVENLABS_LEGACY_API_KEY is set,
       query live GET /v1/user/subscription balance. If remaining >= ELEVENLABS_LEGACY_MIN_CREDITS (550),
-      use legacy account + jzK0wDIuG03kfMfWlvoa (stability=0.30, style=0.45, speed=1.08); otherwise (or on error)
+      use legacy account + jzK0wDIuG03kfMfWlvoa (stability=0.30, style=0.45, speed=1.04); otherwise (or on error)
       automatically switch to the primary 40,000-credit Starter account.
     """
+    load_dotenv(ROOT_DIR / ".env")
     primary_settings = resolve_elevenlabs_voice_settings(
         stability=stability,
         similarity_boost=similarity_boost,
@@ -1426,13 +1427,25 @@ def align_events_to_project(
             scene_entry["stat_badge"] = str(seg["stat_badge"]).strip()
         scenes_timeline.append(scene_entry)
 
-    # Seamless Loop Tail: 0.7s (42 frames @ 60 FPS) after audio & final word completion
-    speech_end_frame = max(
-        int(round(duration_sec * fps)),
-        int(math.ceil((last_word_end_ms / 1000.0) * fps)),
+    # Tight Loop Cut: at most 0.35s (21 frames @ 60 FPS) after final spoken word
+    last_word_frame = (
+        int(math.ceil((last_word_end_ms / 1000.0) * fps))
+        if last_word_end_ms > 0
+        else int(round(duration_sec * fps))
     )
+    raw_speech_end = max(int(round(duration_sec * fps)), last_word_frame)
     loop_tail_frames = int(round(LOOP_TAIL_SEC * fps))
-    duration_in_frames = speech_end_frame + loop_tail_frames
+    is_landscape_proj = (
+        project.get("format") == "16:9"
+        or int(project.get("video", {}).get("width", 1080))
+        > int(project.get("video", {}).get("height", 1920))
+    )
+    if not is_landscape_proj and last_word_end_ms > 0:
+        duration_in_frames = min(raw_speech_end + loop_tail_frames, last_word_frame + loop_tail_frames)
+        speech_end_frame = max(last_word_frame, duration_in_frames - loop_tail_frames)
+    else:
+        speech_end_frame = raw_speech_end
+        duration_in_frames = speech_end_frame + loop_tail_frames
     total_duration_sec = round(duration_in_frames / fps, 3)
 
     sfx_events.sort(key=lambda item: item["start_frame"])

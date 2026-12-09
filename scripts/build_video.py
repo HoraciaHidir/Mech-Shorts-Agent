@@ -33,7 +33,8 @@ from generate_script import (
     write_copy_paste_description,
 )
 from generate_sfx import ensure_sfx_files, ensure_v51_audio_assets
-from tts import MAX_LONG_CREDITS, resolve_elevenlabs_account_profile, write_srt_subtitles
+from track_credits_sheet import sync_after_render
+from tts import LOOP_TAIL_SEC, MAX_LONG_CREDITS, resolve_elevenlabs_account_profile, write_srt_subtitles
 from upload_drive import upload_episode_package
 
 OUTPUT_DIR = ROOT_DIR / "output"
@@ -147,6 +148,7 @@ def main() -> int:
     parser.add_argument("--style", type=float, default=None, help="Optional ElevenLabs style override for tts.py")
     parser.add_argument("--speed", type=float, default=None, help="Optional ElevenLabs speed override for tts.py")
     parser.add_argument("--no-hybrid", action="store_true", help="Bypass legacy Shorts account and route directly to primary Starter account")
+    parser.add_argument("--no-sheet-sync", action="store_true", help="Disable automatic Google Sheets ElevenLabs credit sync after render")
     args = parser.parse_args()
 
     load_dotenv(ROOT_DIR / ".env")
@@ -230,6 +232,26 @@ def main() -> int:
     vid_fps = int(project.get("video", {}).get("fps", 60))
     is_landscape = project.get("format") == "16:9" or vid_w > vid_h
     comp_id = "MechLongDoc" if is_landscape else "MechShorts"
+
+    if not is_landscape:
+        max_tail_frames = int(round(LOOP_TAIL_SEC * vid_fps))
+        tokens_tl = (project.get("timeline") or {}).get("tokens") or []
+        if tokens_tl:
+            last_word_end_ms = max(float(t.get("end_ms", 0.0)) for t in tokens_tl)
+            last_word_frame = int(__import__("math").ceil((last_word_end_ms / 1000.0) * vid_fps))
+            max_total_frames = last_word_frame + max_tail_frames
+            cur_total = int((project.get("audio") or {}).get("duration_in_frames", max_total_frames))
+            if cur_total > max_total_frames:
+                project["audio"]["loop_tail_frames"] = max_tail_frames
+                project["audio"]["duration_in_frames"] = max_total_frames
+                project["audio"]["total_duration_sec"] = round(max_total_frames / vid_fps, 3)
+                project["timeline"]["loop_tail_frames"] = max_tail_frames
+                project["timeline"]["duration_in_frames"] = max_total_frames
+                project["timeline"]["total_duration_sec"] = round(max_total_frames / vid_fps, 3)
+                PROJECT_PATH.write_text(json.dumps(project, ensure_ascii=False, indent=2), encoding="utf-8")
+                from tts import export_ts_module, SRC_GENERATED_DIR
+                export_ts_module(project, SRC_GENERATED_DIR / "episodeData.ts")
+        print(f"[build_video] V5.1 Tight Loop Cut: <= {LOOP_TAIL_SEC:.2f}s ({max_tail_frames} frames @ {vid_fps}fps)")
 
     eff_output_subdir = (
         args.output_subdir
@@ -327,6 +349,18 @@ def main() -> int:
 
     update_topic_history(project, mp4_path, thumb_path, desc_path, drive_info=drive_info)
 
+    sheet_sync_res = None
+    if not args.no_sheet_sync and os.getenv("ELEVENLABS_TRACKER_SHEET_ID", "").strip():
+        try:
+            spent_override = 0 if (args.skip_tts or args.audio) else None
+            sheet_sync_res = sync_after_render(project=project, spent_chars=spent_override)
+        except Exception as sheet_exc:
+            print(
+                f"[build_video] WARNING: Google Sheets kredi takibi güncellenemedi ({sheet_exc}); "
+                "yerel MP4/kapak çıktıları etkilenmedi.",
+                file=sys.stderr,
+            )
+
     print("\n============================================================")
     print("[build_video] SUCCESS!")
     print(f"[build_video] Title Folder : {episode_dir}")
@@ -338,6 +372,12 @@ def main() -> int:
         print(f"[build_video] Drive Video  : {drive_info['video']['url']}")
         print(f"[build_video] Drive Thumb  : {drive_info['thumbnail']['url']}")
         print(f"[build_video] Drive Desc   : {drive_info['description']['url']}")
+    if sheet_sync_res:
+        sb = sheet_sync_res["balances"]
+        print(
+            f"[build_video] Sheet Sync   : {sheet_sync_res['url']} "
+            f"(Legacy={sb['legacy']['remaining']}, Starter={sb['primary']['remaining']}, Toplam={sb['total_remaining']})"
+        )
     print(f"[build_video] Duration     : {project['audio']['total_duration_sec']}s ({project['audio']['duration_in_frames']} frames @ 60fps)")
     print(f"[build_video] History      : updated {HISTORY_PATH}")
     print("============================================================\n")

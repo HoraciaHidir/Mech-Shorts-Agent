@@ -1,0 +1,139 @@
+{
+  "pipeline_version": "v5.1",
+  "state_lock": true,
+  "slug": "dci-1-5-enjektor-ariza",
+  "title": "1.5 dCi Enjektör Arızası Ne Olur! 2000 Bar Yakıt Rayı Gerçeği",
+  "youtube_title": "1.5 dCi Enjektör Arızası Ne Olur! 2000 Bar Yakıt Rayı Gerçeği",
+  "category": "Kronik Arıza ve Motor Analizi",
+  "scene_component": "DciInjectorRailScene",
+  "thumbnail": {
+    "frame": 1000,
+    "headline": "1.5 dCi TUZAĞI!"
+  },
+  "camera_rig": {
+    "fault_scene_id": "injector_leak_fault",
+    "fault_scale": 1.28,
+    "fault_translate_x": 0,
+    "fault_translate_y": -30
+  },
+  "impact_cards": [
+    {
+      "value": "2000 BAR",
+      "label": "COMMON RAİL YAKIT BASINCI",
+      "tone": "amber",
+      "trigger_phrase": "2000",
+      "duration_frames": 90
+    },
+    {
+      "value": "150.000 KM",
+      "label": "POMPA ÇAPAK RİSK EŞİĞİ",
+      "tone": "danger",
+      "trigger_phrase": "150.000",
+      "duration_frames": 94
+    },
+    {
+      "value": "85.000 TL",
+      "label": "4 ENJEKTÖR VE POMPA SETİ",
+      "tone": "danger",
+      "trigger_phrase": "85.000",
+      "duration_frames": 100
+    }
+  ],
+  "specs": {
+    "engine": "Renault / Dacia K9K 1.5 dCi",
+    "mechanism": "Mazot Pompası Mikro Çapağının 2000 Bar Enjektör Geri Dönüş Valfini Çizmesi",
+    "rail_pressure_bar": 2000,
+    "fault_km": 150000,
+    "repair_cost_tl": 85000
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "phase": "hook",
+      "hud_label": "01 // 1.5 dCi 2000 BAR ÇAPAK TUZAĞI",
+      "callout": "UCUZ MAZOT DEĞİL!",
+      "callout_tone": "danger",
+      "sfx": "lock",
+      "display_text": "1.5 dCi motoru yakan ucuz mazot değil — 2000 bar raydaki metal çapağı!",
+      "cues": [
+        {
+          "phrase": "çapağı!",
+          "cue": "dci_hook_lock",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "pump_shavings_wear",
+      "phase": "mechanism",
+      "hud_label": "02 // POMPA AŞINMASI VE ÇAPAK",
+      "callout": "POMPA ÇAPAK ATAR!",
+      "callout_tone": "amber",
+      "sfx": "whoosh_mech",
+      "display_text": "Yüksek basınç pompası zamanla aşınır! Kopan mikro çapaklar 150.000 km civarı enjektör valflerini çizer...",
+      "cues": [
+        {
+          "phrase": "çizer...",
+          "cue": "dci_valve_score",
+          "sfx": "whoosh_mech"
+        }
+      ]
+    },
+    {
+      "id": "injector_leak_fault",
+      "phase": "mechanism",
+      "hud_label": "03 // GERİ DÖNÜŞ KAÇAĞI VE 85.000 TL",
+      "callout": "RAY BASINCI ÇÖKTÜ!",
+      "callout_tone": "danger",
+      "sfx": "lock",
+      "display_text": "Yakıt geri dönüşe kaçar, ray basıncı çöker — sabah marş almaz ve 85.000 TL set faturası çıkar!",
+      "cues": [
+        {
+          "phrase": "çöker",
+          "cue": "dci_rail_drop_fault",
+          "sfx": "lock"
+        },
+        {
+          "phrase": "çıkar!",
+          "cue": "dci_set_cost",
+          "sfx": "lock"
+        }
+      ]
+    },
+    {
+      "id": "comment_cta",
+      "phase": "decision",
+      "hud_label": "04 // 1.5 dCi KİLOMETRE TECRÜBESİ",
+      "callout": "300 BİN GÖREN VAR MI?",
+      "callout_tone": "amber",
+      "sfx": "whoosh_mech",
+      "display_text": "Peki 1.5 dCi ile orijinal enjektörle 300 bini gören var mı? Kilometreni yoruma yaz!",
+      "cues": [
+        {
+          "phrase": "yaz!",
+          "cue": "dci_comment_cta",
+          "sfx": "lock"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "titles": [
+      "1.5 dCi Enjektör Arızası Ne Olur! 2000 Bar Yakıt Rayı Gerçeği",
+      "1.5 dCi Sabah Marş Almıyorsa Ne Olur? Enjektör Geri Dönüş Gerçeği",
+      "150 Binde 1.5 dCi Pompa Çapağı Atarsa Ne Olur! 85.000 TL Set Gerçeği"
+    ],
+    "description": "Renault, Dacia ve Nissan modellerindeki 1.5 dCi (K9K) dizel motorlarda enjektör arızasının başlıca kaynağı çoğu zaman tek başına yakıt kalitesi değil, yüksek basınçlı mazot pompasının zamanla ürettiği mikro metal çapaklardır. 2000 bar yakıt rayından geçen bu çapaklar enjektör geri dönüş valflerini çizerek basıncın düşmesine, sabah geç çalışmaya ve 85.000 TL'ye kadar çıkan pompa + enjektör set masrafına yol açar. 1.5 dCi ile orijinal enjektörle 300 bini deviren var mı? Kilometreni yoruma yaz!",
+    "tags": [
+      "#15dci",
+      "#renault",
+      "#dacia",
+      "#enjektör",
+      "#commonrail",
+      "#dizel",
+      "#otomobil",
+      "#mekanik",
+      "#shorts"
+    ]
+  }
+}

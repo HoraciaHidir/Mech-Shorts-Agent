@@ -116,6 +116,8 @@ AUTOMOTIVE_PRONUNCIATION_MAP: dict[str, list[str]] = {
     "atf": ["A", "Te", "Fe"],
     "dci": ["De", "Ce", "İ"],
     "dci'da": ["De", "Ce", "İde"],
+    "dci'yı": ["De", "Ce", "İyi"],
+    "dci'nın": ["De", "Ce", "İnin"],
     "tdi": ["Te", "De", "İ"],
     "multijet": ["Maltijet"],
     "multijet'te": ["Maltijette"],
