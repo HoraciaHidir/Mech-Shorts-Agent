@@ -118,3 +118,8 @@ ELEVENLABS_SPEED=1.05
 ## Lisans
 
 Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
+
+## Geliştirici
+
+**Ahmet Hıdır** — Makine Mühendisliği Öğrencisi · Otomotiv, HPDC & Mühendislik AI Otomasyonu  
+[Portföy (`mrhidir.com.tr`)](https://mrhidir.com.tr) · [LinkedIn](https://www.linkedin.com/in/ahmet-hidir-1266a7262) · [GitHub (`@HoraciaHidir`)](https://github.com/HoraciaHidir)

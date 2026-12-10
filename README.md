@@ -126,3 +126,8 @@ Mech-Shorts-Agent/
 ## 6. License
 
 Licensed under the [MIT License](LICENSE).
+
+## 7. Author
+
+**Ahmet Hıdır** — Mechanical Engineering Student · Automotive, HPDC & Engineering AI Tooling  
+[Portfolio (`mrhidir.com.tr`)](https://mrhidir.com.tr) · [LinkedIn](https://www.linkedin.com/in/ahmet-hidir-1266a7262) · [GitHub (`@HoraciaHidir`)](https://github.com/HoraciaHidir)
