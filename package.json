@@ -1,6 +1,7 @@
 {
   "name": "mech-shorts-pipeline",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "description": "Code-driven parametric mechanical engineering YouTube Shorts generator using Remotion + TTS word-level synchronization",
   "scripts": {

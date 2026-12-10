@@ -74,3 +74,7 @@ ELEVENLABS_SPEED=1.05
 - `scripts/generate_sfx.py` & `scripts/clean_retakes.py`: Sentetik mekanik SFX ve insan sesi temizleyici
 - `src/scenes/`: Remotion 9:16 ve 16:9 React + SVG mekanik sahneleri
 - `data/episodes/`: Örnek Shorts ve uzun video senaryo şablonları
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
